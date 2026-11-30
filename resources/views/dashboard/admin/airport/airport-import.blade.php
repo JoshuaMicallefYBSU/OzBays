@@ -32,7 +32,7 @@
     </form>
 
     <h4 class="mt-5">File Format</h4>
-    <p class="text-muted"><code>"Navigraph"</code> is optional: the stand's exact Navigraph name, used by VATSIM Radar. Each name can only be used once per airport. The Navigraph Names page on each airport can fill these in for you.</p>
+    <p class="text-muted"><code>"Navigraph"</code> is optional: the stand's exact Navigraph name, used by VATSIM Radar. Two bays can only share a name when they are more than 100 m apart. The Navigraph Names page on each airport can fill these in for you.</p>
     <pre class="p-3" style="background: rgba(0,0,0,0.3); border-radius: 6px;"><code>{
     "icao": "YPAD",
     "name": "Adelaide",

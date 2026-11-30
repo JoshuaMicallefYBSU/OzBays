@@ -155,6 +155,67 @@ class NavigraphNamesTest extends TestCase
             ->assertRedirect(route('dashboard.admin.airport.import'));
     }
 
+    public function test_stands_sharing_a_name_are_kept_apart_by_position(): void
+    {
+        $matcher = new NavigraphMatcher;
+
+        // Sydney-like: an international and a domestic "1" - and the domestic one listed twice
+        $gates = $matcher->parseGates(json_encode(['gates' => [
+            ['name' => '1', 'lat' => -33.9287, 'lon' => 151.1683],
+            ['name' => '1', 'lat' => -33.9319, 'lon' => 151.1807],
+            ['name' => '1', 'lat' => -33.93191, 'lon' => 151.1807],
+            ['name' => '2', 'lat' => -33.9318, 'lon' => 151.1802],
+        ]]));
+        $this->assertCount(3, $gates);
+
+        $bays = [
+            'I1' => ['lat' => -33.9286, 'lon' => 151.1682, 'type' => 'FRT'],
+            'D1' => ['lat' => -33.9323, 'lon' => 151.1807, 'type' => 'DOM'], // 45 m away - further than "nearest" allows
+        ];
+        $rows = $matcher->match($bays, $gates);
+
+        $this->assertSame(['1', 0, 'number', false], [$rows['I1']['name'], $rows['I1']['gate'], $rows['I1']['method'], $rows['I1']['duplicate']]);
+        $this->assertSame(['1', 1, 'number', false], [$rows['D1']['name'], $rows['D1']['gate'], $rows['D1']['method'], $rows['D1']['duplicate']]);
+        $this->assertSame(['near I1 (FRT)', 'near D1 (DOM)', null], $matcher->gateLabels($gates, $bays));
+
+        // With only one of them in OzBays, the other is still offered as a new bay
+        $rows = $matcher->match(['D1' => $bays['D1']], $gates);
+        $missing = $matcher->unmatchedGates($rows, $gates, ['D1']);
+        $this->assertSame([0, 2], array_column($missing, 'gate'));
+
+        // Bays well apart may share a name, bays close together may not
+        $file = fn ($lat) => $this->airport(['I1' => ['Navigraph' => '1'], 'D1' => ['Navigraph' => '1', 'lat' => $lat]]);
+        $this->assertSame([], app(AirportImporter::class)->validate($file(-34.91)));
+        $this->assertCount(1, app(AirportImporter::class)->validate($file(-34.9002)));
+    }
+
+    public function test_both_stands_sharing_a_name_are_in_the_dropdown(): void
+    {
+        $user = $this->developer();
+        $this->writeFile($this->airport(['I1' => ['Type' => 'INTL'], 'D1' => ['lat' => -34.95, 'Type' => 'DOM']]));
+
+        $this->actingAs($user)->post(route('dashboard.admin.airport.navigraph.match', 'YAAA'), [
+            'gates' => json_encode(['gates' => [['name' => '1', 'lat' => -34.9, 'lon' => 138.5], ['name' => '1', 'lat' => -34.95, 'lon' => 138.5]]]),
+        ])->assertOk()
+            ->assertSee('label="1 - near I1 (INTL)"', false)
+            ->assertSee('label="1 - near D1 (DOM)"', false)
+            ->assertDontSee('Also suggested for another bay');
+    }
+
+    public function test_stand_dropdown_is_in_natural_order(): void
+    {
+        $user = $this->developer();
+        $this->writeFile($this->airport(['D1' => []]));
+
+        $names = ['B2', '10', '7A', '2', 'A1', '7', '8', '1'];
+        $page = $this->actingAs($user)->post(route('dashboard.admin.airport.navigraph.match', 'YAAA'), [
+            'gates' => json_encode(['gates' => array_map(fn ($name) => ['name' => $name], $names)]),
+        ])->assertOk()->getContent();
+
+        preg_match_all('/<option value="([^"]+)"/', $page, $m);
+        $this->assertSame(['1', '2', '7', '7A', '8', '10', 'A1', 'B2'], $m[1]);
+    }
+
     public function test_stands_without_a_bay_are_listed_as_new_bays(): void
     {
         $gates = [
@@ -162,7 +223,7 @@ class NavigraphNamesTest extends TestCase
             ['name' => 'R 10', 'lat' => -33.1, 'lon' => 151.1],
             ['name' => 'D2', 'lat' => -33.2, 'lon' => 151.2],
         ];
-        $rows = ['D1' => ['name' => 'D1'], 'X' => ['name' => null]];
+        $rows = ['D1' => ['name' => 'D1', 'gate' => 0], 'X' => ['name' => null, 'gate' => null]];
 
         $missing = (new NavigraphMatcher)->unmatchedGates($rows, $gates, ['D1', 'X', 'd2']);
 

@@ -58,13 +58,21 @@ class AirportImporter
                 }
             }
 
-            // VATSIM Radar picks stands by Navigraph name, so each name may only belong to one bay
+            // VATSIM Radar picks stands by Navigraph name. Two stands can really have the same name (e.g. Sydney's
+            // international and domestic "1") and are told apart by position, so only bays close together can't share one.
             $navigraph = is_array($bay) && isset($bay['Navigraph']) ? strtoupper(trim((string) $bay['Navigraph'])) : '';
             if ($navigraph !== '') {
-                if (isset($navigraphNames[$navigraph])) {
-                    $errors[] = "Bays {$navigraphNames[$navigraph]} and {$bayCode} have the same Navigraph name \"{$bay['Navigraph']}\".";
+                foreach ($navigraphNames[$navigraph] ?? [] as $otherCode) {
+                    $other = $airport['parking'][$otherCode];
+                    $apart = is_numeric($bay['lat'] ?? null) && is_numeric($bay['lon'] ?? null) && is_numeric($other['lat'] ?? null) && is_numeric($other['lon'] ?? null)
+                        && NavigraphMatcher::metres((float) $bay['lat'], (float) $bay['lon'], (float) $other['lat'], (float) $other['lon']) > NavigraphMatcher::SAME_NAME_METRES;
+
+                    if (! $apart) {
+                        $errors[] = "Bays {$otherCode} and {$bayCode} have the same Navigraph name \"{$bay['Navigraph']}\".";
+                        break;
+                    }
                 }
-                $navigraphNames[$navigraph] ??= (string) $bayCode;
+                $navigraphNames[$navigraph][] = $bayCode;
             }
         }
 

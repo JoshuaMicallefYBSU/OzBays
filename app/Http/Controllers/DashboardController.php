@@ -183,8 +183,11 @@ class DashboardController extends Controller
 
         $bays = [];
         foreach ($airport['parking'] as $bayCode => $bay) {
-            $bays[(string) $bayCode] = ['lat' => $bay['lat'] ?? null, 'lon' => $bay['lon'] ?? null, 'current' => $bay['Navigraph'] ?? null];
+            $bays[(string) $bayCode] = ['lat' => $bay['lat'] ?? null, 'lon' => $bay['lon'] ?? null, 'current' => $bay['Navigraph'] ?? null, 'type' => $bay['Type'] ?? null];
         }
+
+        // Dropdown order - 1, 2, 7, 7A, 8, 10, then letters
+        usort($gates, fn ($a, $b) => strnatcasecmp($a['name'], $b['name']));
 
         $rows = $matcher->match($bays, $gates, $arinc);
         uksort($rows, 'strnatcasecmp');
@@ -197,7 +200,15 @@ class DashboardController extends Controller
             'rows' => $rows,
             'gateCount' => count($gates),
             'gateNames' => array_column($gates, 'name'),
-            'arincUsed' => $arinc !== null,
+            'gateLabels' => $matcher->gateLabels($gates, $bays),
+            // Lets the page re-check a bay as soon as a different stand is chosen
+            'checkData' => [
+                'gates' => $gates,
+                'arinc' => $arinc === null ? null : array_column($arinc, 'name'),
+                'nearestMetres' => NavigraphMatcher::NEAREST_METRES,
+                'sameNameMetres' => NavigraphMatcher::SAME_NAME_METRES,
+            ],
+            'bays' => $bays,
             'missing' => $missing,
         ]);
     }
