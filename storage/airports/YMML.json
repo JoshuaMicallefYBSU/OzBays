@@ -11,7 +11,7 @@
         "update_time_utc": "0,1,2,3,4,5,6,7,8,9,10,11,12,20,22,23",
         "controller_prefix": "ML"
     },
-    "long_name": {},
+    "long_name": [],
     "parking": {
         "B21": {
             "lat": -37.667953,
@@ -20,7 +20,8 @@
             "Terminal": "T1",
             "AC": "A333",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "B21"
         },
         "B22": {
             "lat": -37.668156,
@@ -29,7 +30,8 @@
             "Terminal": "T1",
             "AC": "A321/B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "B22"
         },
         "B23": {
             "lat": -37.667328,
@@ -38,7 +40,8 @@
             "Terminal": "T1",
             "AC": "A333",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "B23"
         },
         "B24": {
             "lat": -37.667739,
@@ -47,7 +50,8 @@
             "Terminal": "T1",
             "AC": "A321/B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "B24"
         },
         "B25": {
             "lat": -37.6667583333,
@@ -56,7 +60,8 @@
             "Terminal": "T1",
             "AC": "A321/B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "B25"
         },
         "B25A": {
             "lat": -37.6665861111,
@@ -65,7 +70,8 @@
             "Terminal": "T1",
             "AC": "A333/B789",
             "Type": "DOM",
-            "Priority": 2
+            "Priority": 2,
+            "Navigraph": "B25A"
         },
         "B26": {
             "lat": -37.667308,
@@ -74,7 +80,8 @@
             "Terminal": "T1",
             "AC": "A321/B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "B26"
         },
         "B27": {
             "lat": -37.666375,
@@ -83,7 +90,8 @@
             "Terminal": "T1",
             "AC": "A321/B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "B27"
         },
         "B28": {
             "lat": -37.666928,
@@ -92,7 +100,8 @@
             "Terminal": "T1",
             "AC": "A321/B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "B28"
         },
         "B30": {
             "lat": -37.666539,
@@ -101,7 +110,8 @@
             "Terminal": "T1",
             "AC": "A321/B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "B30"
         },
         "C1": {
             "lat": -37.668278,
@@ -110,7 +120,8 @@
             "Terminal": "T1",
             "AC": "A321/B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "C1"
         },
         "C3": {
             "lat": -37.667656,
@@ -119,7 +130,8 @@
             "Terminal": "T1",
             "AC": "A321/B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "C3"
         },
         "C4": {
             "lat": -37.66795451,
@@ -128,7 +140,8 @@
             "Terminal": "T1",
             "AC": "B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "C4"
         },
         "C6": {
             "lat": -37.66754496,
@@ -137,7 +150,8 @@
             "Terminal": "T1",
             "AC": "B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "C6"
         },
         "C7": {
             "lat": -37.666936,
@@ -146,7 +160,8 @@
             "Terminal": "T1",
             "AC": "A321/B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "C7"
         },
         "C8": {
             "lat": -37.66714435,
@@ -155,7 +170,8 @@
             "Terminal": "T1",
             "AC": "B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "C8"
         },
         "C9": {
             "lat": -37.666519,
@@ -164,7 +180,8 @@
             "Terminal": "T1",
             "AC": "A321/B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "C9"
         },
         "C10": {
             "lat": -37.66674907,
@@ -173,7 +190,8 @@
             "Terminal": "T1",
             "AC": "A321/B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "C10"
         },
         "C11": {
             "lat": -37.666358,
@@ -182,7 +200,8 @@
             "Terminal": "T1",
             "AC": "A333/B789",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "C11"
         },
         "D1": {
             "lat": -37.668495,
@@ -191,7 +210,8 @@
             "Terminal": "T2",
             "AC": "A321/B38M",
             "Type": "INTL",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "D1"
         },
         "D2": {
             "lat": -37.6694,
@@ -200,7 +220,8 @@
             "Terminal": "T2",
             "AC": "A321/B38M",
             "Type": "INTL",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "D2"
         },
         "D4": {
             "lat": -37.668989,
@@ -209,7 +230,8 @@
             "Terminal": "T2",
             "AC": "A359/B773",
             "Type": "INTL",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "D4"
         },
         "D4A": {
             "lat": -37.669145,
@@ -218,7 +240,8 @@
             "Terminal": "T2",
             "AC": "A321/B38M",
             "Type": "INTL",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "D4A"
         },
         "D5": {
             "lat": -37.667761,
@@ -227,7 +250,8 @@
             "Terminal": "T2",
             "AC": "B744/B773",
             "Type": "INTL",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "D5"
         },
         "D6": {
             "lat": -37.669144,
@@ -236,7 +260,8 @@
             "Terminal": "T2",
             "AC": "A359",
             "Type": "INTL",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "D6"
         },
         "D7": {
             "lat": -37.667403,
@@ -245,7 +270,8 @@
             "Terminal": "T2",
             "AC": "B772/B78X",
             "Type": "INTL",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "D7"
         },
         "D8": {
             "lat": -37.66899838,
@@ -254,7 +280,8 @@
             "Terminal": "T2",
             "AC": "A346/B744",
             "Type": "INTL",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "D8"
         },
         "D9": {
             "lat": -37.66765,
@@ -263,7 +290,8 @@
             "Terminal": "T2",
             "AC": "A346/A388",
             "Type": "INTL",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "D9"
         },
         "D9A": {
             "lat": -37.667364,
@@ -272,7 +300,8 @@
             "Terminal": "T2",
             "AC": "A321/B38M",
             "Type": "INTL",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "D9A"
         },
         "D9B": {
             "lat": -37.667558,
@@ -281,7 +310,8 @@
             "Terminal": "T2",
             "AC": "A321/B38M",
             "Type": "INTL",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "D9B"
         },
         "D10": {
             "lat": -37.667936,
@@ -290,7 +320,8 @@
             "Terminal": "T2",
             "AC": "A346/B744",
             "Type": "INTL",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "D10"
         },
         "D11": {
             "lat": -37.667761,
@@ -299,7 +330,8 @@
             "Terminal": "T2",
             "AC": "A388/B773",
             "Type": "INTL",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "D11"
         },
         "D11A": {
             "lat": -37.667517,
@@ -308,7 +340,8 @@
             "Terminal": "T2",
             "AC": "A321/B38M",
             "Type": "INTL",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "D11A"
         },
         "D11B": {
             "lat": -37.667637,
@@ -317,7 +350,8 @@
             "Terminal": "T2",
             "AC": "A321/B38M",
             "Type": "INTL",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "D11B"
         },
         "D12": {
             "lat": -37.669267,
@@ -326,7 +360,8 @@
             "Terminal": "T2",
             "AC": "B77W",
             "Type": "INTL",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "D12"
         },
         "D13": {
             "lat": -37.665581,
@@ -335,7 +370,8 @@
             "Terminal": "T2",
             "AC": "A388/B773",
             "Type": null,
-            "Priority": 2
+            "Priority": 2,
+            "Navigraph": "D13"
         },
         "D13A": {
             "lat": -37.665834,
@@ -344,7 +380,8 @@
             "Terminal": "T2",
             "AC": "A321/B739",
             "Type": null,
-            "Priority": 2
+            "Priority": 2,
+            "Navigraph": "D13A"
         },
         "D13B": {
             "lat": -37.665778,
@@ -353,7 +390,8 @@
             "Terminal": "T2",
             "AC": "A321/B739",
             "Type": null,
-            "Priority": 2
+            "Priority": 2,
+            "Navigraph": "D13B"
         },
         "D14": {
             "lat": -37.669439,
@@ -362,7 +400,8 @@
             "Terminal": "T2",
             "AC": "B744/B773",
             "Type": "INTL",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "D14"
         },
         "D15": {
             "lat": -37.665472,
@@ -371,7 +410,8 @@
             "Terminal": "T2",
             "AC": "A388/B773",
             "Type": null,
-            "Priority": 2
+            "Priority": 2,
+            "Navigraph": "D15"
         },
         "D15A": {
             "lat": -37.665722,
@@ -380,7 +420,8 @@
             "Terminal": "T2",
             "AC": "A321/B739",
             "Type": null,
-            "Priority": 2
+            "Priority": 2,
+            "Navigraph": "D15A"
         },
         "D15B": {
             "lat": -37.665654,
@@ -389,7 +430,8 @@
             "Terminal": "T2",
             "AC": "A321/B739",
             "Type": null,
-            "Priority": 2
+            "Priority": 2,
+            "Navigraph": "D15B"
         },
         "D16": {
             "lat": -37.668944,
@@ -398,7 +440,8 @@
             "Terminal": "T2",
             "AC": "A388/B773",
             "Type": "INTL",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "D16"
         },
         "D16A": {
             "lat": -37.668783,
@@ -407,7 +450,8 @@
             "Terminal": "T2",
             "AC": "A321/B38M",
             "Type": "INTL",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "D16A"
         },
         "D16B": {
             "lat": -37.668989,
@@ -416,7 +460,8 @@
             "Terminal": "T2",
             "AC": "A321/B38M",
             "Type": "INTL",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "D16B"
         },
         "D17": {
             "lat": -37.665611,
@@ -425,7 +470,8 @@
             "Terminal": "T2",
             "AC": "A321/B39M",
             "Type": null,
-            "Priority": 2
+            "Priority": 2,
+            "Navigraph": "D17"
         },
         "D18": {
             "lat": -37.668228,
@@ -434,7 +480,8 @@
             "Terminal": "T2",
             "AC": "B744/B773",
             "Type": "INTL",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "D18"
         },
         "D18A": {
             "lat": -37.667972,
@@ -443,7 +490,8 @@
             "Terminal": "T2",
             "AC": "A321/B38M",
             "Type": "INTL",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "D18A"
         },
         "D18B": {
             "lat": -37.668161,
@@ -452,7 +500,8 @@
             "Terminal": "T2",
             "AC": "A388/B748",
             "Type": "INTL",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "D18B"
         },
         "D18C": {
             "lat": -37.668256,
@@ -461,7 +510,8 @@
             "Terminal": "T2",
             "AC": "A321/B38M",
             "Type": "INTL",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "D18C"
         },
         "D19": {
             "lat": -37.665579,
@@ -470,7 +520,8 @@
             "Terminal": "T2",
             "AC": "A321/B39M",
             "Type": null,
-            "Priority": 2
+            "Priority": 2,
+            "Navigraph": "D19"
         },
         "D20": {
             "lat": -37.667583,
@@ -479,7 +530,8 @@
             "Terminal": "T2",
             "AC": "B744/B773",
             "Type": "INTL",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "D20"
         },
         "D20A": {
             "lat": -37.66755,
@@ -488,7 +540,8 @@
             "Terminal": "T2",
             "AC": "B762",
             "Type": "INTL",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "D20A"
         },
         "E1": {
             "lat": -37.670675,
@@ -497,7 +550,8 @@
             "Terminal": "T3",
             "AC": "B38M",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "E1"
         },
         "E2": {
             "lat": -37.671311,
@@ -506,7 +560,8 @@
             "Terminal": "T3",
             "AC": "B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "E2"
         },
         "E3": {
             "lat": -37.670728,
@@ -515,7 +570,8 @@
             "Terminal": "T3",
             "AC": "B38M",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "E3"
         },
         "E4": {
             "lat": -37.671094,
@@ -524,7 +580,8 @@
             "Terminal": "T3",
             "AC": "B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "E4"
         },
         "E5": {
             "lat": -37.670793,
@@ -533,7 +590,8 @@
             "Terminal": "T3",
             "AC": "B38M",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "E5"
         },
         "E6": {
             "lat": -37.671093,
@@ -542,7 +600,8 @@
             "Terminal": "T3",
             "AC": "B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "E6"
         },
         "E7": {
             "lat": -37.670843,
@@ -551,7 +610,8 @@
             "Terminal": "T3",
             "AC": "B38M",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "E7"
         },
         "E8": {
             "lat": -37.671197,
@@ -560,7 +620,8 @@
             "Terminal": "T3",
             "AC": "B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "E8"
         },
         "E9": {
             "lat": -37.670875,
@@ -569,7 +630,8 @@
             "Terminal": "T3",
             "AC": "B38M",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "E9"
         },
         "E10": {
             "lat": -37.671253,
@@ -578,7 +640,8 @@
             "Terminal": "T3",
             "AC": "B38M",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "E10"
         },
         "F11": {
             "lat": -37.672672,
@@ -587,7 +650,8 @@
             "Terminal": "T3",
             "AC": "B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "F11"
         },
         "F12": {
             "lat": -37.67325,
@@ -596,7 +660,8 @@
             "Terminal": "T3",
             "AC": "A321/B39M",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "F12"
         },
         "F13": {
             "lat": -37.6727,
@@ -605,7 +670,8 @@
             "Terminal": "T3",
             "AC": "B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "F13"
         },
         "F14": {
             "lat": -37.673228,
@@ -614,7 +680,8 @@
             "Terminal": "T3",
             "AC": "B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "F14"
         },
         "F15": {
             "lat": -37.672756,
@@ -623,7 +690,8 @@
             "Terminal": "T3",
             "AC": "B38M",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "F15"
         },
         "F16": {
             "lat": -37.673347,
@@ -632,7 +700,8 @@
             "Terminal": "T3",
             "AC": "B739",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "F16"
         },
         "F17": {
             "lat": -37.6728,
@@ -641,7 +710,8 @@
             "Terminal": "T3",
             "AC": "B38M",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "F17"
         },
         "F18": {
             "lat": -37.673403,
@@ -650,7 +720,8 @@
             "Terminal": "T3",
             "AC": "B39M",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "F16F"
         },
         "F19": {
             "lat": -37.672856,
@@ -659,7 +730,8 @@
             "Terminal": "T3",
             "AC": "B38M",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "F19"
         },
         "F20": {
             "lat": -37.673456,
@@ -668,7 +740,8 @@
             "Terminal": "T3",
             "AC": "A321/B39M",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "F16K"
         },
         "F21": {
             "lat": -37.6729194444,
@@ -677,7 +750,8 @@
             "Terminal": "T3",
             "AC": "B38M",
             "Type": null,
-            "Priority": 2
+            "Priority": 2,
+            "Navigraph": "F21"
         },
         "F21A": {
             "lat": -37.6731722222,
@@ -686,7 +760,8 @@
             "Terminal": "T3",
             "AC": "A359",
             "Type": null,
-            "Priority": 2
+            "Priority": 2,
+            "Navigraph": "F21A"
         },
         "F22": {
             "lat": -37.6735305556,
@@ -695,7 +770,8 @@
             "Terminal": "T3",
             "AC": "B77L/B78X",
             "Type": null,
-            "Priority": 2
+            "Priority": 2,
+            "Navigraph": "F22"
         },
         "F22A": {
             "lat": -37.6735416667,
@@ -704,7 +780,8 @@
             "Terminal": "T3",
             "AC": "A321/B39M",
             "Type": null,
-            "Priority": 2
+            "Priority": 2,
+            "Navigraph": "F22A"
         },
         "F22B": {
             "lat": -37.6737472222,
@@ -713,7 +790,8 @@
             "Terminal": "T3",
             "AC": "A321/B39M",
             "Type": null,
-            "Priority": 2
+            "Priority": 2,
+            "Navigraph": "F22B"
         },
         "F23": {
             "lat": -37.6728611111,
@@ -722,7 +800,8 @@
             "Terminal": "T3",
             "AC": "B38M",
             "Type": null,
-            "Priority": 2
+            "Priority": 2,
+            "Navigraph": "F23"
         },
         "F24": {
             "lat": -37.6736277778,
@@ -731,7 +810,8 @@
             "Terminal": "T3",
             "AC": "A35K/B77W",
             "Type": null,
-            "Priority": 2
+            "Priority": 2,
+            "Navigraph": "F24"
         },
         "F24A": {
             "lat": -37.6735861111,
@@ -740,7 +820,8 @@
             "Terminal": "T3",
             "AC": "A321/B39M",
             "Type": null,
-            "Priority": 2
+            "Priority": 2,
+            "Navigraph": "F24A"
         },
         "F24B": {
             "lat": -37.6737222222,
@@ -749,7 +830,8 @@
             "Terminal": "T3",
             "AC": "A321/B39M",
             "Type": null,
-            "Priority": 2
+            "Priority": 2,
+            "Navigraph": "F24B"
         },
         "F25": {
             "lat": -37.6731305556,
@@ -758,7 +840,8 @@
             "Terminal": "T3",
             "AC": "B748",
             "Type": null,
-            "Priority": 2
+            "Priority": 2,
+            "Navigraph": "F25"
         },
         "F25A": {
             "lat": -37.6728638889,
@@ -767,7 +850,8 @@
             "Terminal": "T3",
             "AC": "A321/B39M",
             "Type": null,
-            "Priority": 2
+            "Priority": 2,
+            "Navigraph": "F25A"
         },
         "F25B": {
             "lat": -37.6731027778,
@@ -776,7 +860,8 @@
             "Terminal": "T3",
             "AC": "A321/B39M",
             "Type": null,
-            "Priority": 2
+            "Priority": 2,
+            "Navigraph": "F25B"
         },
         "G41": {
             "lat": -37.6752583333,
@@ -785,7 +870,8 @@
             "Terminal": "T4",
             "AC": "A321/B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "G41"
         },
         "G42": {
             "lat": -37.6760777778,
@@ -794,7 +880,8 @@
             "Terminal": "T4",
             "AC": "A321",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "G42"
         },
         "G42A": {
             "lat": -37.67620867,
@@ -803,7 +890,8 @@
             "Terminal": "T4",
             "AC": "A332/B788",
             "Type": null,
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "G42A"
         },
         "G43": {
             "lat": -37.6754,
@@ -812,7 +900,8 @@
             "Terminal": "T4",
             "AC": "A321/B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "G43"
         },
         "G44": {
             "lat": -37.6761833333,
@@ -821,7 +910,8 @@
             "Terminal": "T4",
             "AC": "A321",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "G44"
         },
         "G45": {
             "lat": -37.6753138889,
@@ -830,7 +920,8 @@
             "Terminal": "T4",
             "AC": "A321/B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "G45"
         },
         "G46": {
             "lat": -37.6761583333,
@@ -839,7 +930,8 @@
             "Terminal": "T4",
             "AC": "A321",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "G46"
         },
         "G46A": {
             "lat": -37.67628347,
@@ -848,7 +940,8 @@
             "Terminal": "T4",
             "AC": "A332/B788",
             "Type": null,
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "G46A"
         },
         "G47": {
             "lat": -37.6754583333,
@@ -857,7 +950,8 @@
             "Terminal": "T4",
             "AC": "A321/B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "G47"
         },
         "G48": {
             "lat": -37.6763694444,
@@ -866,7 +960,8 @@
             "Terminal": "T4",
             "AC": "A321/B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "G48"
         },
         "G49": {
             "lat": -37.675325,
@@ -875,7 +970,8 @@
             "Terminal": "T4",
             "AC": "A321/B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "G49"
         },
         "G50": {
             "lat": -37.6764055556,
@@ -884,7 +980,8 @@
             "Terminal": "T4",
             "AC": "A321/B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "G50"
         },
         "G51": {
             "lat": -37.6756972222,
@@ -893,7 +990,8 @@
             "Terminal": "T4",
             "AC": "A321/B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "G51"
         },
         "G52": {
             "lat": -37.6760722222,
@@ -902,7 +1000,8 @@
             "Terminal": "T4",
             "AC": "A321/B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "G52"
         },
         "G54": {
             "lat": -37.6774472222,
@@ -911,7 +1010,8 @@
             "Terminal": null,
             "AC": "A321/B739",
             "Type": null,
-            "Priority": 5
+            "Priority": 5,
+            "Navigraph": "G54"
         },
         "G54A": {
             "lat": -37.6771055556,
@@ -920,7 +1020,8 @@
             "Terminal": null,
             "AC": "B748",
             "Type": null,
-            "Priority": 5
+            "Priority": 5,
+            "Navigraph": "G54A"
         },
         "G56": {
             "lat": -37.6770611111,
@@ -929,7 +1030,8 @@
             "Terminal": null,
             "AC": "A321/B739",
             "Type": null,
-            "Priority": 5
+            "Priority": 5,
+            "Navigraph": "G56"
         },
         "G57": {
             "lat": -37.6755472222,
@@ -938,7 +1040,8 @@
             "Terminal": null,
             "AC": "A321/C130",
             "Type": null,
-            "Priority": 5
+            "Priority": 5,
+            "Navigraph": "G57"
         },
         "G57A": {
             "lat": -37.6757222222,
@@ -947,7 +1050,8 @@
             "Terminal": null,
             "AC": "B748",
             "Type": null,
-            "Priority": 5
+            "Priority": 5,
+            "Navigraph": "G57A"
         },
         "G57B": {
             "lat": -37.6757972222,
@@ -956,7 +1060,8 @@
             "Terminal": "T4",
             "AC": "SF34",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "G57B"
         },
         "G57C": {
             "lat": -37.6758944444,
@@ -965,7 +1070,8 @@
             "Terminal": "T4",
             "AC": "SF34",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "G57C"
         },
         "G57D": {
             "lat": -37.6755083333,
@@ -974,7 +1080,8 @@
             "Terminal": "T4",
             "AC": "SF34",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "G57D"
         },
         "G57E": {
             "lat": -37.6753777778,
@@ -983,7 +1090,8 @@
             "Terminal": "T4",
             "AC": "SF34",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "G57E"
         },
         "G57F": {
             "lat": -37.6754472222,
@@ -992,7 +1100,8 @@
             "Terminal": "T4",
             "AC": "SF34",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "G57F"
         },
         "G57G": {
             "lat": -37.6753083333,
@@ -1001,7 +1110,8 @@
             "Terminal": "T4",
             "AC": "SF34",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "G57G"
         },
         "G58": {
             "lat": -37.6766222222,
@@ -1010,7 +1120,8 @@
             "Terminal": null,
             "AC": "A321/B738",
             "Type": null,
-            "Priority": 5
+            "Priority": 5,
+            "Navigraph": "G58"
         },
         "G59": {
             "lat": -37.6758472222,
@@ -1019,7 +1130,8 @@
             "Terminal": null,
             "AC": "A321/B738",
             "Type": null,
-            "Priority": 5
+            "Priority": 5,
+            "Navigraph": "G59"
         },
         "G60": {
             "lat": -37.6762333333,
@@ -1028,7 +1140,8 @@
             "Terminal": null,
             "AC": "A321/B738",
             "Type": null,
-            "Priority": 5
+            "Priority": 5,
+            "Navigraph": "G60"
         },
         "G60A": {
             "lat": -37.6767444444,
@@ -1037,7 +1150,8 @@
             "Terminal": null,
             "AC": "A124/A346",
             "Type": null,
-            "Priority": 6
+            "Priority": 6,
+            "Navigraph": "G60A"
         },
         "G60B": {
             "lat": -37.6762305556,
@@ -1046,7 +1160,8 @@
             "Terminal": "T4",
             "AC": "SF34",
             "Type": "DOM",
-            "Priority": 6
+            "Priority": 6,
+            "Navigraph": "G60B"
         },
         "G60C": {
             "lat": -37.6761555556,
@@ -1055,7 +1170,8 @@
             "Terminal": "T4",
             "AC": "SF34",
             "Type": "DOM",
-            "Priority": 6
+            "Priority": 6,
+            "Navigraph": "G60C"
         },
         "G60D": {
             "lat": -37.6765638889,
@@ -1064,7 +1180,8 @@
             "Terminal": "T4",
             "AC": "SF34",
             "Type": "DOM",
-            "Priority": 6
+            "Priority": 6,
+            "Navigraph": "G60D"
         },
         "G60E": {
             "lat": -37.6764416667,
@@ -1073,7 +1190,8 @@
             "Terminal": "T4",
             "AC": "SF34",
             "Type": "DOM",
-            "Priority": 6
+            "Priority": 6,
+            "Navigraph": "G60E"
         },
         "G60F": {
             "lat": -37.6767194444,
@@ -1082,7 +1200,8 @@
             "Terminal": "T4",
             "AC": "SF34",
             "Type": "DOM",
-            "Priority": 6
+            "Priority": 6,
+            "Navigraph": "G60F"
         },
         "G60G": {
             "lat": -37.6767416667,
@@ -1091,7 +1210,8 @@
             "Terminal": "T4",
             "AC": "SF34",
             "Type": "DOM",
-            "Priority": 6
+            "Priority": 6,
+            "Navigraph": "G60G"
         },
         "H1": {
             "lat": -37.6783055556,
@@ -1100,7 +1220,8 @@
             "Terminal": null,
             "AC": "A346/B748",
             "Type": "FRT",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "H1"
         },
         "H1A": {
             "lat": -37.6781222222,
@@ -1109,7 +1230,8 @@
             "Terminal": null,
             "AC": "A320/B739",
             "Type": "FRT",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "H1A"
         },
         "H1B": {
             "lat": -37.6780277778,
@@ -1118,7 +1240,8 @@
             "Terminal": null,
             "AC": "A320/B739",
             "Type": "FRT",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "H1B"
         },
         "H2": {
             "lat": -37.6783416667,
@@ -1127,7 +1250,8 @@
             "Terminal": null,
             "AC": "B748",
             "Type": "FRT",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "H2"
         },
         "H2A": {
             "lat": -37.6783444444,
@@ -1136,7 +1260,8 @@
             "Terminal": null,
             "AC": "A346/B748",
             "Type": "FRT",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "H2A"
         },
         "H3": {
             "lat": -37.6783583333,
@@ -1145,7 +1270,8 @@
             "Terminal": null,
             "AC": "B748",
             "Type": "FRT",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "H3"
         },
         "H3A": {
             "lat": -37.6780972222,
@@ -1154,7 +1280,8 @@
             "Terminal": null,
             "AC": "A320/B738",
             "Type": "FRT",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "H3A"
         },
         "H3B": {
             "lat": -37.678425,
@@ -1163,7 +1290,8 @@
             "Terminal": null,
             "AC": "A320/B738",
             "Type": "FRT",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "H3B"
         }
     }
 }
