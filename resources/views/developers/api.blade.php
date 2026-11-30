@@ -18,15 +18,15 @@
     $flights = ['flights' => ['VOZ123' => [
         'callsign' => 'VOZ123', 'cid' => 1234567, 'departure' => 'YMML', 'arrival' => 'YSSY', 'aircraft' => 'B738',
         'type' => 'DOM', 'status' => 'On Approach', 'distance' => 80, 'eibt' => '2026-11-26T09:41:00+00:00',
-        'assigned_bay' => ['bay' => 'D57A', 'navigraph' => '57A', 'name' => 'Domestic 57A (D57A)'],
+        'assigned_bay' => ['bay' => 'D57A', 'navigraph' => '57A', 'name' => 'Domestic 57A (D57A)', 'lat' => -33.9351, 'lon' => 151.1763],
     ]]];
 
     $bays = ['airports' => ['YSSY' => [
-        ['bay' => 'D57A', 'navigraph' => '57A', 'status' => 'reserved', 'callsign' => 'VOZ123', 'arrival' => [
+        ['bay' => 'D57A', 'navigraph' => '57A', 'lat' => -33.9351, 'lon' => 151.1763, 'status' => 'reserved', 'callsign' => 'VOZ123', 'arrival' => [
             'callsign' => 'VOZ123', 'aircraft' => 'B738', 'departure' => 'YMML', 'eibt' => '2026-11-26T09:41:00+00:00',
         ]],
-        ['bay' => 'D58', 'navigraph' => '58', 'status' => 'occupied', 'callsign' => 'QFA456', 'arrival' => null],
-        ['bay' => 'D59', 'navigraph' => '59', 'status' => 'available', 'callsign' => null, 'arrival' => null],
+        ['bay' => 'D58', 'navigraph' => '58', 'lat' => -33.9359, 'lon' => 151.1774, 'status' => 'occupied', 'callsign' => 'QFA456', 'arrival' => null],
+        ['bay' => 'D59', 'navigraph' => '59', 'lat' => -33.9360, 'lon' => 151.1769, 'status' => 'available', 'callsign' => null, 'arrival' => null],
     ]]];
 
     $airport = [
@@ -59,7 +59,7 @@
         'options' => [$option],
     ];
 
-    $put = ['callsign' => 'VOZ123', 'bays' => ['57A', '58', '59']];
+    $put = ['callsign' => 'VOZ123', 'bays' => [['navigraph' => '57A', 'lat' => -33.9351, 'lon' => 151.1763], '58']];
 @endphp
 
 <div class="oz-api">
@@ -71,6 +71,10 @@
     <p>
         Stands are matched to Navigraph using each bay's <code>navigraph</code> field - the stand's Navigraph (AMDB) <code>name</code>.
         A bay without one has <code>navigraph: null</code>.
+    </p>
+    <p>
+        <strong>Names can repeat at one airport</strong> - Sydney has an international and a domestic "1". Match on <code>navigraph</code> and
+        take the closest by <code>lat</code>/<code>lon</code>. These are OzBays positions, so expect them to be some metres off.
     </p>
 
     <h4>Public endpoints</h4>
@@ -115,7 +119,7 @@
     </table>
 
     <h5><span class="oz-method oz-put">PUT</span><code>/pilots/{cid}/bay-requests</code></h5>
-    <p>Replaces the pilot's choices. Bays are named by their <strong>Navigraph name</strong>, first choice first. Send an empty list to clear them.</p>
+    <p>Replaces the pilot's choices. Bays are named by their <strong>Navigraph name</strong>, first choice first. Send the stand's <code>lat</code> and <code>lon</code> with it (recommended) so the right one is picked where names repeat: the closest OzBays bay with that name within 200 m is used. A plain name works when only one bay has it. Send an empty list to clear them.</p>
     <x-json :data="$put" />
     <p>Returns the same body as GET.</p>
 
@@ -128,11 +132,13 @@
         <tr><th>401</th><td><code>unauthorized</code></td><td>Missing or wrong token.</td></tr>
         <tr><th>404</th><td><code>not_tracked</code></td><td>OzBays isn't tracking a flight for that CID.</td></tr>
         <tr><th>409</th><td><code>callsign_mismatch</code></td><td>The CID is flying under a different callsign.</td></tr>
-        <tr><th>422</th><td><code>unknown_bay</code></td><td>No stand at the arrival airport has that Navigraph name - see <code>unknown_bays</code>.</td></tr>
+        <tr><th>422</th><td><code>unknown_bay</code></td><td>No stand at the arrival airport has that Navigraph name - see <code>unknown_bays</code>. Also returned when a position was sent and no bay with that name is within 200 m.</td></tr>
+        <tr><th>422</th><td><code>ambiguous_bay</code></td><td>More than one bay has that name and no position was sent - see <code>ambiguous_bays</code>.</td></tr>
+        <tr><th>422</th><td><code>invalid</code></td><td>The same bay was sent twice.</td></tr>
         <tr><th>422</th><td><code>not_allowed</code></td><td>The aircraft doesn't fit one of the stands.</td></tr>
         <tr><th>422</th><td><code>locked</code></td><td>A bay is already assigned, or the aircraft has landed.</td></tr>
         <tr><th>422</th><td><code>not_ozbays_airport</code></td><td>The flight isn't arriving at an OzBays airport.</td></tr>
-        <tr><th>422</th><td><em>(validation)</em></td><td>Bad body - more than 3 bays, duplicates, missing callsign. Laravel's <code>errors</code> object lists each problem.</td></tr>
+        <tr><th>422</th><td><em>(validation)</em></td><td>Bad body - more than 3 bays, a malformed bay, missing callsign. Laravel's <code>errors</code> object lists each problem.</td></tr>
         <tr><th>429</th><td></td><td>Rate limit reached.</td></tr>
     </table>
 </div>

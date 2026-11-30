@@ -7,7 +7,8 @@
     .oz-nav-table input { min-width: 140px; }
     .oz-nav-badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
     .oz-nav-current, .oz-nav-exact { background: rgba(40, 167, 69, 0.18); color: #6fdc8c; }
-    .oz-nav-normalised { background: rgba(23, 162, 184, 0.18); color: #6fd3e3; }
+    .oz-nav-normalised, .oz-nav-number { background: rgba(23, 162, 184, 0.18); color: #6fd3e3; }
+    .oz-nav-manual { background: rgba(111, 66, 193, 0.25); color: #c9a9ff; }
     .oz-nav-nearest { background: rgba(255, 199, 44, 0.18); color: var(--oz-amber-soft); }
     .oz-nav-none, .oz-nav-warn { background: rgba(220, 53, 69, 0.18); color: #f28b95; }
     .oz-nav-paste { font-family: monospace; font-size: 12px; min-height: 140px; }
@@ -73,7 +74,7 @@
 @else
     @php
         $labels = [
-            'current' => 'Already in file', 'exact' => 'Same name', 'normalised' => 'Similar name',
+            'current' => 'Already in file', 'exact' => 'Same name', 'normalised' => 'Similar name', 'number' => 'Same number',
             'nearest' => 'Nearest stand', 'none' => 'No match',
         ];
         $matched = collect($rows)->whereNotNull('name')->count();
@@ -82,6 +83,7 @@
     <p>
         {{ $gateCount }} Navigraph stands read. <strong>{{ $matched }} of {{ count($rows) }}</strong> bays have a suggested name.
         Check the suggestions - especially <em>Nearest stand</em> ones - and fill in or clear any that are wrong.
+        Where stands share a name (e.g. an international and a domestic "1"), a bay always uses the one closest to it.
         Saving takes you to the normal import review, so nothing changes until you confirm it there.
     </p>
 
@@ -89,8 +91,8 @@
         @csrf
 
         <datalist id="navigraph-gates">
-            @foreach($gateNames as $gateName)
-                <option value="{{ $gateName }}">
+            @foreach($gateNames as $index => $gateName)
+                <option value="{{ $gateName }}" @if($gateLabels[$index]) label="{{ $gateName }} - {{ $gateLabels[$index] }}" @endif>
             @endforeach
         </datalist>
 
@@ -105,18 +107,19 @@
             </thead>
             <tbody>
                 @foreach($rows as $bayCode => $row)
-                    <tr>
+                    <tr class="oz-nav-row" data-bay="{{ $bayCode }}" data-current="{{ $bays[$bayCode]['current'] }}"
+                        data-lat="{{ $bays[$bayCode]['lat'] }}" data-lon="{{ $bays[$bayCode]['lon'] }}">
                         <td><strong>{{ $bayCode }}</strong></td>
                         <td>
                             <input type="text" class="form-control form-control-sm" name="names[{{ $bayCode }}]" value="{{ $row['name'] }}" list="navigraph-gates" maxlength="32">
                         </td>
-                        <td>
+                        <td class="oz-nav-how">
                             <span class="oz-nav-badge oz-nav-{{ $row['method'] }}">{{ $labels[$row['method']] }}</span>
                             @if($row['distance'] !== null)
                                 <small class="text-muted">{{ $row['distance'] }} m</small>
                             @endif
                         </td>
-                        <td>
+                        <td class="oz-nav-notes">
                             @if($row['duplicate'])
                                 <span class="oz-nav-badge oz-nav-warn">Also suggested for another bay</span>
                             @endif
@@ -166,13 +169,19 @@
                         @foreach($missing as $gate)
                             @php($positioned = $gate['lat'] !== null && $gate['lon'] !== null)
                             <tr class="{{ $positioned && ! $gate['clash'] ? '' : 'is-excluded' }}"
-                                data-navigraph="{{ $gate['name'] }}" data-lat="{{ $gate['lat'] }}" data-lon="{{ $gate['lon'] }}">
+                                data-navigraph="{{ $gate['name'] }}" data-gate="{{ $gate['gate'] }}" data-lat="{{ $gate['lat'] }}" data-lon="{{ $gate['lon'] }}">
                                 <td><input type="checkbox" class="oz-new-include" aria-label="Add {{ $gate['name'] }}" @checked($positioned && ! $gate['clash']) @disabled(! $positioned)></td>
-                                <td><strong>{{ $gate['name'] }}</strong></td>
+                                <td>
+                                    <strong>{{ $gate['name'] }}</strong>
+                                    @if($gateLabels[$gate['gate']])
+                                        <small class="text-muted">{{ $gateLabels[$gate['gate']] }}</small>
+                                    @endif
+                                    <span class="oz-nav-badge oz-nav-warn oz-new-used d-none"></span>
+                                </td>
                                 <td>
                                     <input type="text" class="form-control form-control-sm oz-new-bay" value="{{ $gate['bay'] }}" maxlength="32">
                                     @if($gate['clash'])
-                                        <span class="oz-nav-badge oz-nav-warn">A bay called {{ $gate['bay'] }} already exists - rename it to add</span>
+                                        <span class="oz-nav-badge oz-nav-warn">The code {{ $gate['bay'] }} is already used - rename it to add</span>
                                     @endif
                                 </td>
                                 <td><input type="text" class="form-control form-control-sm oz-new-aircraft" value="B738" maxlength="60"></td>
@@ -213,12 +222,171 @@
 
             rows().forEach(row => row.querySelector('.oz-new-include').addEventListener('change', () => sync(row)));
 
+            // ---------- Re-check every bay whenever a name is changed ----------
+            const check = @json($checkData);
+            const labels = @json($labels);
+            labels.manual = 'Chosen by hand';
+
+            const key = name => name.trim().toUpperCase();
+            const gates = new Map(); // name -> every stand with that name
+            check.gates.forEach((gate, index) => {
+                const list = gates.get(key(gate.name)) || [];
+                gates.set(key(gate.name), list.concat(Object.assign({ index: index }, gate)));
+            });
+            const arinc = check.arinc === null ? null : new Set(check.arinc.map(key));
+            const bayRows = Array.from(document.querySelectorAll('.oz-nav-row'));
+
+            // Same rules as NavigraphMatcher::normalise
+            function normalise(name) {
+                return name.toUpperCase()
+                    .replace(/^(BAY|STAND|GATE|PARKING|PARK|STD)\s*/, '')
+                    .replace(/[^A-Z0-9]/g, '')
+                    .replace(/(^|[^0-9])0+(?=[0-9])/g, '$1');
+            }
+
+            // Metres from a bay row to a stand, or to another bay row
+            function metres(row, point) {
+                if (!point || point.lat === null || point.lon === null || point.lat === '' || point.lon === ''
+                    || row.dataset.lat === '' || row.dataset.lon === '') return null;
+                const rad = Math.PI / 180;
+                const lat = Number(row.dataset.lat), lon = Number(row.dataset.lon);
+                const lat2 = Number(point.lat), lon2 = Number(point.lon);
+                const a = Math.sin((lat2 - lat) * rad / 2) ** 2
+                    + Math.cos(lat * rad) * Math.cos(lat2 * rad) * Math.sin((lon2 - lon) * rad / 2) ** 2;
+                return Math.round(6371000 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+            }
+
+            // The stand a bay gets for a name - the closest one when several share it
+            function standFor(row, name) {
+                let best = null, bestMetres = null;
+                (gates.get(name) || []).forEach(gate => {
+                    const distance = metres(row, gate);
+                    if (best === null || (distance !== null && (bestMetres === null || distance < bestMetres))) {
+                        best = gate;
+                        bestMetres = distance;
+                    }
+                });
+                return best;
+            }
+
+            function badge(type, text) {
+                const node = document.createElement('span');
+                node.className = 'oz-nav-badge oz-nav-' + type;
+                node.textContent = text;
+                return node;
+            }
+
+            // New bay codes can't repeat - a problem here would otherwise only show after the form is sent
+            function checkCodes() {
+                const taken = new Map();
+                bayRows.forEach(row => taken.set(key(row.dataset.bay), 1));
+                const ticked = rows().filter(row => row.querySelector('.oz-new-include').checked);
+                ticked.forEach(row => {
+                    const code = key(row.querySelector('.oz-new-bay').value);
+                    taken.set(code, (taken.get(code) || 0) + 1);
+                });
+                rows().forEach(row => {
+                    const input = row.querySelector('.oz-new-bay');
+                    const clash = ticked.includes(row) && taken.get(key(input.value)) > 1;
+                    input.setCustomValidity(clash ? 'The code ' + key(input.value) + ' is already used - choose another' : '');
+                });
+            }
+
+            rows().forEach(row => {
+                row.querySelector('.oz-new-include').addEventListener('change', checkCodes);
+                row.querySelector('.oz-new-bay').addEventListener('input', checkCodes);
+            });
+
+            function recheck() {
+                const picks = bayRows.map(row => {
+                    const name = key(row.querySelector('input').value);
+                    return { row: row, bay: row.dataset.bay, name: name, gate: standFor(row, name) };
+                });
+
+                // Bays using the same stand, or the same name too close together to tell apart
+                function conflicts(pick) {
+                    if (!pick.name) return [];
+                    return picks.filter(other => {
+                        if (other === pick || other.name !== pick.name) return false;
+                        if ((pick.gate && pick.gate.index) === (other.gate && other.gate.index)) return true;
+                        const apart = metres(pick.row, other.row.dataset);
+                        return apart === null || apart <= check.sameNameMetres;
+                    }).map(other => other.bay);
+                }
+
+                picks.forEach(pick => {
+                    const row = pick.row, name = pick.name, gate = pick.gate;
+                    const input = row.querySelector('input');
+                    const distance = metres(row, gate);
+
+                    let method = 'manual';
+                    if (!name) method = 'none';
+                    else if (name === key(row.dataset.current)) method = 'current';
+                    else if (name === key(row.dataset.bay)) method = 'exact';
+                    else if (normalise(name) === normalise(row.dataset.bay)) method = 'normalised';
+                    else if (name === row.dataset.suggested && row.dataset.method) method = row.dataset.method;
+
+                    const how = row.querySelector('.oz-nav-how');
+                    how.replaceChildren(badge(method, labels[method]));
+                    if (distance !== null && ['manual', 'nearest', 'number'].includes(method)) {
+                        const small = document.createElement('small');
+                        small.className = 'text-muted';
+                        small.textContent = ' ' + (distance < 1000 ? distance + ' m' : (distance / 1000).toFixed(1) + ' km');
+                        how.appendChild(small);
+                    }
+
+                    const others = conflicts(pick);
+                    const notes = [];
+                    if (others.length) notes.push(badge('warn', 'Also used for ' + others.join(', ')));
+                    if (name && !gate) notes.push(badge('warn', 'Not in this Navigraph list'));
+                    if (method === 'manual' && distance !== null && distance > check.nearestMetres * 3) notes.push(badge('warn', 'Far from this bay'));
+                    if (name && arinc !== null && !arinc.has(name)) notes.push(badge('nearest', 'Not in ARINC list'));
+                    row.querySelector('.oz-nav-notes').replaceChildren(...notes);
+
+                    // The import refuses repeated names, so stop it here rather than losing the edits
+                    input.setCustomValidity(others.length ? 'This Navigraph name is also used for ' + others.join(', ') : '');
+                });
+
+                // A stand now given to an existing bay can't also become a new bay
+                rows().forEach(row => {
+                    const box = row.querySelector('.oz-new-include');
+                    const note = row.querySelector('.oz-new-used');
+                    const usedBy = picks.filter(pick => pick.gate && String(pick.gate.index) === row.dataset.gate).map(pick => pick.bay);
+
+                    if (usedBy.length) {
+                        if (!('wasTicked' in row.dataset)) row.dataset.wasTicked = box.checked ? '1' : '';
+                        box.checked = false;
+                        box.disabled = true;
+                        note.textContent = 'Now used for ' + usedBy.join(', ');
+                    } else if ('wasTicked' in row.dataset) {
+                        box.disabled = row.dataset.lat === '' || row.dataset.lon === '';
+                        box.checked = row.dataset.wasTicked === '1';
+                        delete row.dataset.wasTicked;
+                    }
+                    note.classList.toggle('d-none', !usedBy.length);
+                    sync(row);
+                });
+
+                checkCodes();
+            }
+
+            bayRows.forEach(row => {
+                const input = row.querySelector('input');
+                row.dataset.suggested = key(input.defaultValue);
+                const shown = row.querySelector('.oz-nav-how .oz-nav-badge').classList;
+                row.dataset.method = ['number', 'nearest'].find(method => shown.contains('oz-nav-' + method)) || '';
+                input.addEventListener('input', recheck);
+                input.addEventListener('change', recheck);
+            });
+            recheck();
+
             document.querySelectorAll('[data-new-tick]').forEach(button => button.addEventListener('click', () => {
                 rows().forEach(row => {
                     const box = row.querySelector('.oz-new-include');
                     if (!box.disabled) box.checked = button.dataset.newTick === '1';
                     sync(row);
                 });
+                checkCodes();
             }));
 
             const applyAll = document.getElementById('new-aircraft-apply');

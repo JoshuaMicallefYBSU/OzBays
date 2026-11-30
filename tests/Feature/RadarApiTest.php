@@ -73,7 +73,7 @@ class RadarApiTest extends TestCase
         $this->getJson('/api/v1/radar/flights')
             ->assertOk()
             ->assertJsonPath('flights.JST511.arrival', 'YSSY')
-            ->assertJsonPath('flights.JST511.assigned_bay', ['bay' => 'D57A', 'navigraph' => 'ND57A', 'name' => 'D57A'])
+            ->assertJsonPath('flights.JST511.assigned_bay', ['bay' => 'D57A', 'navigraph' => 'ND57A', 'name' => 'D57A', 'lat' => -33.95, 'lon' => 151.15])
             ->assertJsonPath('flights.QFA1.assigned_bay', null);
     }
 
@@ -202,10 +202,33 @@ class RadarApiTest extends TestCase
 
         // More than 3, duplicates, no callsign
         $this->radar()->putJson($this->url(), ['callsign' => 'JST511', 'bays' => ['N1', 'N2', 'N3', 'N4']])->assertStatus(422)->assertJsonValidationErrors('bays');
-        $this->radar()->putJson($this->url(), ['callsign' => 'JST511', 'bays' => ['N1', 'n1']])->assertStatus(422)->assertJsonValidationErrors('bays.0');
+        $this->radar()->putJson($this->url(), ['callsign' => 'JST511', 'bays' => ['N1', 'n1']])->assertStatus(422)->assertJson(['error' => 'invalid']);
+        $this->radar()->putJson($this->url(), ['callsign' => 'JST511', 'bays' => [['navigraph' => 'N1']]])->assertStatus(422)->assertJsonValidationErrors('bays.0');
+        $this->radar()->putJson($this->url(), ['callsign' => 'JST511', 'bays' => [5]])->assertStatus(422)->assertJsonValidationErrors('bays.0');
         $this->radar()->putJson($this->url(), ['bays' => ['N1']])->assertStatus(422)->assertJsonValidationErrors('callsign');
 
         $this->assertSame(0, BayRequest::count());
+    }
+
+    public function test_stands_sharing_a_navigraph_name_are_picked_by_position(): void
+    {
+        $this->flight();
+        $intl = $this->bay('I1', ['navigraph' => '1', 'lat' => '-33.9287', 'lon' => '151.1683']);
+        $dom = $this->bay('D1', ['navigraph' => '1', 'lat' => '-33.9319', 'lon' => '151.1807']);
+
+        $this->radar()->putJson($this->url(), ['callsign' => 'JST511', 'bays' => ['1']])
+            ->assertStatus(422)->assertJson(['error' => 'ambiguous_bay', 'ambiguous_bays' => ['1']]);
+
+        // Radar's position is a little off the OzBays one
+        $this->radar()->putJson($this->url(), ['callsign' => 'JST511', 'bays' => [
+            ['navigraph' => '1', 'lat' => -33.9321, 'lon' => 151.1806],
+            ['navigraph' => '1', 'lat' => -33.9288, 'lon' => 151.1682],
+        ]])->assertOk();
+        $this->assertSame([$dom->id, $intl->id], BayRequest::orderBy('position')->pluck('bay_id')->all());
+
+        // A stand with that name OzBays doesn't have is never swapped for another one
+        $this->radar()->putJson($this->url(), ['callsign' => 'JST511', 'bays' => [['navigraph' => '1', 'lat' => -33.95, 'lon' => 151.15]]])
+            ->assertStatus(422)->assertJson(['error' => 'unknown_bay']);
     }
 
     public function test_the_pilot_must_have_a_tracked_flight_with_that_callsign(): void

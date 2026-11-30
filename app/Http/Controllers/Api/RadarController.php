@@ -9,6 +9,7 @@ use App\Models\Bays;
 use App\Models\Flights;
 use App\Services\AircraftSizes;
 use App\Services\BayRequestManager;
+use App\Services\NavigraphMatcher;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -25,6 +26,9 @@ class RadarController extends Controller
 {
     // Airports OzBays is running live allocation for
     private const LIVE_STATUSES = ['active', 'testing'];
+
+    // How far a stand position sent by Radar may be from the OzBays bay it means
+    private const STAND_METRES = 200;
 
     public function __construct(private BayRequestManager $requests, private AircraftSizes $sizes)
     {
@@ -108,6 +112,8 @@ class RadarController extends Controller
             $result[$bay->airport][] = [
                 'bay' => $bay->bay,
                 'navigraph' => $bay->navigraph,
+                'lat' => $this->coord($bay->lat),
+                'lon' => $this->coord($bay->lon),
                 'status' => $status,
                 'callsign' => $bay->callsign,
                 // A planned arrival (reserved bay) - for the "arrival assigned" dot
@@ -154,13 +160,21 @@ class RadarController extends Controller
         return $flight instanceof JsonResponse ? $flight : response()->json($this->pilotState($flight));
     }
 
-    // PUT /api/v1/radar/pilots/{cid}/bay-requests  {"callsign": "VOZ123", "bays": ["D57A", "D58"]}
+    // PUT /api/v1/radar/pilots/{cid}/bay-requests  {"callsign": "VOZ123", "bays": [{"navigraph": "1", "lat": -33.93, "lon": 151.18}, "58"]}
+    // Stand names can repeat at an airport, so a position picks between them. A plain name works when only one bay has it.
     public function saveRequests(Request $request, int $cid): JsonResponse
     {
         $data = $request->validate([
             'callsign' => 'required|string|max:12',
             'bays' => 'present|array|max:'.BayRequest::MAX_REQUESTS,
-            'bays.*' => 'required|string|max:32|distinct:ignore_case',
+            'bays.*' => ['required', function ($attribute, $value, $fail) {
+                $name = is_array($value) ? ($value['navigraph'] ?? null) : $value;
+                if (! is_string($name) || trim($name) === '' || strlen($name) > 32) {
+                    $fail('Each bay needs a Navigraph name.');
+                } elseif (is_array($value) && (! is_numeric($value['lat'] ?? null) || ! is_numeric($value['lon'] ?? null))) {
+                    $fail('A bay sent as an object needs a lat and lon.');
+                }
+            }],
         ]);
 
         $flight = $this->trackedFlight($cid, $data['callsign']);
@@ -168,23 +182,38 @@ class RadarController extends Controller
             return $flight;
         }
 
-        // Navigraph name -> bay, at the flight's arrival airport
+        // Navigraph name -> bays, at the flight's arrival airport
         $byName = Bays::where('airport', $flight->arr)->whereNotNull('navigraph')->get()
-            ->keyBy(fn (Bays $bay) => strtoupper(trim($bay->navigraph)));
+            ->groupBy(fn (Bays $bay) => strtoupper(trim($bay->navigraph)));
 
         $bayIds = [];
         $unknown = [];
-        foreach ($data['bays'] as $name) {
-            $bay = $byName->get(strtoupper(trim($name)));
-            if ($bay === null) {
+        $ambiguous = [];
+        foreach ($data['bays'] as $choice) {
+            $name = trim(is_array($choice) ? $choice['navigraph'] : $choice);
+            $matches = $byName->get(strtoupper($name), collect());
+
+            if (is_array($choice)) {
+                $matches = $matches->filter(fn (Bays $bay) => $this->metresTo($bay, $choice) <= self::STAND_METRES)
+                    ->sortBy(fn (Bays $bay) => $this->metresTo($bay, $choice))
+                    ->take(1);
+            }
+
+            if ($matches->isEmpty()) {
                 $unknown[] = $name;
+            } elseif ($matches->count() > 1) {
+                $ambiguous[] = $name;
             } else {
-                $bayIds[] = $bay->id;
+                $bayIds[] = $matches->first()->id;
             }
         }
 
         if ($unknown !== []) {
             return $this->error('unknown_bay', 'No stand at '.$flight->arr.' has the Navigraph name '.implode(', ', $unknown).'.', 422, $this->pilotState($flight) + ['unknown_bays' => $unknown]);
+        }
+
+        if ($ambiguous !== []) {
+            return $this->error('ambiguous_bay', 'More than one stand at '.$flight->arr.' is called '.implode(', ', $ambiguous).' - send its lat and lon too.', 422, $this->pilotState($flight) + ['ambiguous_bays' => $ambiguous]);
         }
 
         return $this->saveFor($flight, $bayIds);
@@ -294,7 +323,17 @@ class RadarController extends Controller
             'bay' => $bay->bay,
             'navigraph' => $bay->navigraph,
             'name' => $bay->display_name,
+            // Stand names can repeat at an airport - the position tells them apart
+            'lat' => $this->coord($bay->lat),
+            'lon' => $this->coord($bay->lon),
         ];
+    }
+
+    private function metresTo(Bays $bay, array $point): float
+    {
+        return is_numeric($bay->lat) && is_numeric($bay->lon)
+            ? NavigraphMatcher::metres((float) $bay->lat, (float) $bay->lon, (float) $point['lat'], (float) $point['lon'])
+            : INF;
     }
 
     private function coord($value): ?float
