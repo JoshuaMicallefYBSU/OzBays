@@ -104,6 +104,16 @@ return [
             200426385863344129,  // Server owner
         ],
 
-    ]
+    ],
+
+    // VATSIM Radar back2back integration - Radar sends this as a Bearer token to set pilots' bay requests
+    'radar' => [
+        'token' => env('RADAR_API_TOKEN'),
+    ],
+
+    // Public (pk.) Mapbox token for the live map and the dashboard bay picker
+    'mapbox' => [
+        'token' => env('MAPBOX_TOKEN', 'pk.eyJ1Ijoiam9zaHVhbWljYWxsZWZ5YnN1IiwiYSI6ImNsb241cndobzB6Y2oyam5ya3JvdzVndGMifQ.EEFitNQf_9gmMdnQO4ywXw'),
+    ],
 
 ];

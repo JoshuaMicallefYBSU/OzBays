@@ -50,11 +50,21 @@ class AirportImporter
             return $errors;
         }
 
+        $navigraphNames = [];
         foreach ($airport['parking'] as $bayCode => $bay) {
             foreach (['lat', 'lon', 'AC'] as $field) {
                 if (! is_array($bay) || ! isset($bay[$field]) || $bay[$field] === '') {
                     $errors[] = "Bay {$bayCode} is missing \"{$field}\".";
                 }
+            }
+
+            // VATSIM Radar picks stands by Navigraph name, so each name may only belong to one bay
+            $navigraph = is_array($bay) && isset($bay['Navigraph']) ? strtoupper(trim((string) $bay['Navigraph'])) : '';
+            if ($navigraph !== '') {
+                if (isset($navigraphNames[$navigraph])) {
+                    $errors[] = "Bays {$navigraphNames[$navigraph]} and {$bayCode} have the same Navigraph name \"{$bay['Navigraph']}\".";
+                }
+                $navigraphNames[$navigraph] ??= (string) $bayCode;
             }
         }
 
@@ -115,6 +125,7 @@ class AirportImporter
     public const BAY_FIELDS = [
         'long_name' => 'Long Name', 'lat' => 'Latitude', 'lon' => 'Longitude', 'aircraft' => 'Aircraft',
         'pax_type' => 'Type', 'operators' => 'Operators', 'priority' => 'Priority', 'terminal' => 'Terminal', 'gate' => 'Gate',
+        'navigraph' => 'Navigraph Name',
     ];
 
     /**
@@ -197,6 +208,8 @@ class AirportImporter
                 'terminal'  => $bay['Terminal'] ?? null,
                 // IRL gate(s) this stand is reached from - e.g. "2" or "1,2" (see LiveBaysJob gate groups)
                 'gate'      => isset($bay['Gate']) && $bay['Gate'] !== '' ? (string) $bay['Gate'] : null,
+                // The stand's Navigraph (AMDB) name - VATSIM Radar matches stands on it
+                'navigraph' => isset($bay['Navigraph']) && trim((string) $bay['Navigraph']) !== '' ? trim((string) $bay['Navigraph']) : null,
             ];
         }
 
