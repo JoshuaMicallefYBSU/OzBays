@@ -186,6 +186,8 @@ class RadarController extends Controller
         $byName = Bays::where('airport', $flight->arr)->whereNotNull('navigraph')->get()
             ->groupBy(fn (Bays $bay) => strtoupper(trim($bay->navigraph)));
 
+        $fitting = $this->requests->options()->options($flight); // best match first
+
         $bayIds = [];
         $unknown = [];
         $ambiguous = [];
@@ -196,16 +198,37 @@ class RadarController extends Controller
             if (is_array($choice)) {
                 $matches = $matches->filter(fn (Bays $bay) => $this->metresTo($bay, $choice) <= self::STAND_METRES)
                     ->sortBy(fn (Bays $bay) => $this->metresTo($bay, $choice))
-                    ->take(1);
+                    ->values();
             }
 
-            if ($matches->isEmpty()) {
+            $first = $matches->first();
+            if ($first === null) {
                 $unknown[] = $name;
-            } elseif ($matches->count() > 1) {
-                $ambiguous[] = $name;
-            } else {
-                $bayIds[] = $matches->first()->id;
+                continue;
             }
+
+            // The bays on the same stand as the closest one
+            $stand = $matches->filter(fn (Bays $bay) => $bay->id === $first->id
+                || (is_numeric($first->lat) && is_numeric($first->lon)
+                    && $this->metresTo($bay, ['lat' => $first->lat, 'lon' => $first->lon]) <= NavigraphMatcher::SAME_NAME_METRES));
+
+            if (! is_array($choice) && $stand->count() < $matches->count()) {
+                $ambiguous[] = $name;
+                continue;
+            }
+
+            // An OzBays position (as sent back by GET) means exactly that bay
+            if (is_array($choice) && $this->metresTo($first, $choice) <= 1) {
+                $bayIds[] = $first->id;
+                continue;
+            }
+
+            // Otherwise the best bay on the stand that the aircraft fits - free ones first, then in dashboard order.
+            // Sending the stand again takes its next bay.
+            $left = $stand->reject(fn (Bays $bay) => in_array($bay->id, $bayIds, true));
+            $usable = $fitting->whereIn('id', $left->pluck('id'));
+            $best = $usable->first(fn ($bay) => $bay['status'] === 'available') ?? $usable->first();
+            $bayIds[] = $best['id'] ?? ($left->first() ?? $first)->id;
         }
 
         if ($unknown !== []) {

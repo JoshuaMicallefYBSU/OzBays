@@ -206,7 +206,6 @@ class DashboardController extends Controller
                 'gates' => $gates,
                 'arinc' => $arinc === null ? null : array_column($arinc, 'name'),
                 'nearestMetres' => NavigraphMatcher::NEAREST_METRES,
-                'sameNameMetres' => NavigraphMatcher::SAME_NAME_METRES,
             ],
             'bays' => $bays,
             'missing' => $missing,

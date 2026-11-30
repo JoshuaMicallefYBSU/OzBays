@@ -84,6 +84,7 @@
         {{ $gateCount }} Navigraph stands read. <strong>{{ $matched }} of {{ count($rows) }}</strong> bays have a suggested name.
         Check the suggestions - especially <em>Nearest stand</em> ones - and fill in or clear any that are wrong.
         Where stands share a name (e.g. an international and a domestic "1"), a bay always uses the one closest to it.
+        Several bays can use the same stand.
         Saving takes you to the normal import review, so nothing changes until you confirm it there.
     </p>
 
@@ -121,7 +122,7 @@
                         </td>
                         <td class="oz-nav-notes">
                             @if($row['duplicate'])
-                                <span class="oz-nav-badge oz-nav-warn">Also suggested for another bay</span>
+                                <span class="oz-nav-badge oz-nav-nearest">Also used for another bay</span>
                             @endif
                             @if($row['name'] !== null && ! $row['in_list'])
                                 <span class="oz-nav-badge oz-nav-warn">Not in this Navigraph list</span>
@@ -303,15 +304,10 @@
                     return { row: row, bay: row.dataset.bay, name: name, gate: standFor(row, name) };
                 });
 
-                // Bays using the same stand, or the same name too close together to tell apart
-                function conflicts(pick) {
-                    if (!pick.name) return [];
-                    return picks.filter(other => {
-                        if (other === pick || other.name !== pick.name) return false;
-                        if ((pick.gate && pick.gate.index) === (other.gate && other.gate.index)) return true;
-                        const apart = metres(pick.row, other.row.dataset);
-                        return apart === null || apart <= check.sameNameMetres;
-                    }).map(other => other.bay);
+                // Other bays on the same stand - allowed, shown so a mistake is easy to spot
+                function sharedWith(pick) {
+                    return picks.filter(other => other !== pick && pick.name && other.name === pick.name
+                        && (pick.gate && pick.gate.index) === (other.gate && other.gate.index)).map(other => other.bay);
                 }
 
                 picks.forEach(pick => {
@@ -328,6 +324,12 @@
 
                     const how = row.querySelector('.oz-nav-how');
                     how.replaceChildren(badge(method, labels[method]));
+                    if (distance === null && method === 'manual') {
+                        const small = document.createElement('small');
+                        small.className = 'text-muted';
+                        small.textContent = ' distance unknown - ' + (gate ? 'no position' : 'no such stand');
+                        how.appendChild(small);
+                    }
                     if (distance !== null && ['manual', 'nearest', 'number'].includes(method)) {
                         const small = document.createElement('small');
                         small.className = 'text-muted';
@@ -335,16 +337,13 @@
                         how.appendChild(small);
                     }
 
-                    const others = conflicts(pick);
+                    const others = sharedWith(pick);
                     const notes = [];
-                    if (others.length) notes.push(badge('warn', 'Also used for ' + others.join(', ')));
+                    if (others.length) notes.push(badge('nearest', 'Also used for ' + others.join(', ')));
                     if (name && !gate) notes.push(badge('warn', 'Not in this Navigraph list'));
                     if (method === 'manual' && distance !== null && distance > check.nearestMetres * 3) notes.push(badge('warn', 'Far from this bay'));
                     if (name && arinc !== null && !arinc.has(name)) notes.push(badge('nearest', 'Not in ARINC list'));
                     row.querySelector('.oz-nav-notes').replaceChildren(...notes);
-
-                    // The import refuses repeated names, so stop it here rather than losing the edits
-                    input.setCustomValidity(others.length ? 'This Navigraph name is also used for ' + others.join(', ') : '');
                 });
 
                 // A stand now given to an existing bay can't also become a new bay

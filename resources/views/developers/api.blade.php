@@ -76,6 +76,10 @@
         <strong>Names can repeat at one airport</strong> - Sydney has an international and a domestic "1". Match on <code>navigraph</code> and
         take the closest by <code>lat</code>/<code>lon</code>. These are OzBays positions, so expect them to be some metres off.
     </p>
+    <p>
+        <strong>Several bays can be on one stand</strong> - e.g. OzBays I6, I6A and I6B are all Navigraph stand 6, so each has <code>navigraph: "6"</code>.
+        When showing one status for a stand, use the busiest of its bays: occupied, then reserved, then available.
+    </p>
 
     <h4>Public endpoints</h4>
     <p>No token needed. Limited to 120 requests a minute per IP. Data refreshes about once a minute.</p>
@@ -119,7 +123,7 @@
     </table>
 
     <h5><span class="oz-method oz-put">PUT</span><code>/pilots/{cid}/bay-requests</code></h5>
-    <p>Replaces the pilot's choices. Bays are named by their <strong>Navigraph name</strong>, first choice first. Send the stand's <code>lat</code> and <code>lon</code> with it (recommended) so the right one is picked where names repeat: the closest OzBays bay with that name within 200 m is used. A plain name works when only one bay has it. Send an empty list to clear them.</p>
+    <p>Replaces the pilot's choices. Bays are named by their <strong>Navigraph name</strong>, first choice first. Send the stand's <code>lat</code> and <code>lon</code> with it (recommended) so the right one is picked where names repeat: the closest OzBays stand with that name within 200 m is used. A plain name works when only one stand has it. If several bays are on the stand, OzBays takes the best free one the aircraft fits; to choose a particular bay, send the <code>lat</code>/<code>lon</code> that <code>options</code> gives for it. Send an empty list to clear them.</p>
     <x-json :data="$put" />
     <p>Returns the same body as GET.</p>
 
@@ -133,7 +137,7 @@
         <tr><th>404</th><td><code>not_tracked</code></td><td>OzBays isn't tracking a flight for that CID.</td></tr>
         <tr><th>409</th><td><code>callsign_mismatch</code></td><td>The CID is flying under a different callsign.</td></tr>
         <tr><th>422</th><td><code>unknown_bay</code></td><td>No stand at the arrival airport has that Navigraph name - see <code>unknown_bays</code>. Also returned when a position was sent and no bay with that name is within 200 m.</td></tr>
-        <tr><th>422</th><td><code>ambiguous_bay</code></td><td>More than one bay has that name and no position was sent - see <code>ambiguous_bays</code>.</td></tr>
+        <tr><th>422</th><td><code>ambiguous_bay</code></td><td>More than one stand has that name and no position was sent - see <code>ambiguous_bays</code>.</td></tr>
         <tr><th>422</th><td><code>invalid</code></td><td>The same bay was sent twice.</td></tr>
         <tr><th>422</th><td><code>not_allowed</code></td><td>The aircraft doesn't fit one of the stands.</td></tr>
         <tr><th>422</th><td><code>locked</code></td><td>A bay is already assigned, or the aircraft has landed.</td></tr>
