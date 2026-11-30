@@ -7,6 +7,15 @@
         'message' => "NOTE: Information on this page is not yet editable. This is for viewing purposes only."
     ])
 
+    @can('import airports')
+        @if(session('airport_file_updated') && $hasSiteFile)
+            <div class="alert alert-info d-flex align-items-center justify-content-between flex-wrap">
+                <span><i class="fa-solid fa-file-code"></i> {{$airport->icao}}.json has been rebuilt with these changes. Download it to update the copy on GitHub.</span>
+                <a href="{{route('dashboard.admin.airport.download', $airport->icao)}}" class="btn btn-sm btn-primary mt-1 mt-md-0"><i class="fa-solid fa-download"></i> Download {{$airport->icao}}.json</a>
+            </div>
+        @endif
+    @endcan
+
     <div class="row">
         <div class="col-md-7">
             <h1>Airport Info - {{$airport->name}} ({{$airport->icao}})</h1>
@@ -14,6 +23,12 @@
 
             <div class="pb-3">
                 <a href="{{route('dashboard.admin.airport.all')}}"> <i class="fas fa-arrow-left"></i> See All Airports</a>
+                @can('import airports')
+                    <a href="{{route('dashboard.admin.airport.navigraph', $airport->icao)}}" class="ml-3"><i class="fa-solid fa-map-pin"></i> Navigraph Names</a>
+                    @if($hasSiteFile)
+                        <a href="{{route('dashboard.admin.airport.download', $airport->icao)}}" class="ml-3"><i class="fa-solid fa-download"></i> Download {{$airport->icao}}.json</a>
+                    @endif
+                @endcan
             </div>
         </div>
     </div>
@@ -102,6 +117,7 @@
                             <th scope="col">Operator</th>
                             <th scope="col">Bay Type</th>
                             <th scope="col">IRL Gate</th>
+                            <th scope="col">Navigraph</th>
                             <th scope="col">Action</th>
                         </tr>
                     </thead>
@@ -113,6 +129,7 @@
                                 <td>{{$bay->operators ?? 'all operators'}}</td>
                                 <td>{{$bay->pax_type ?? 'all types'}}</td>
                                 <td>{{$bay->gate ?? '—'}}</td>
+                                <td>{{$bay->navigraph ?? '—'}}</td>
                                 <td><a href="{{route('dashboard.admin.bay.view', [$airport->icao, $bay->bay])}}">View Info</a></td>
                             </tr>
                         @endforeach

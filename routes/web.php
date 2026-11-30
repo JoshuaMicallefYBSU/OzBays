@@ -37,6 +37,9 @@ Route::prefix('policy')->group(function () {
     Route::get('credits', [PagesController::class, 'Credits'])->name('policy.credits');
 });
 
+// API docs (VATSIM Radar integration)
+Route::view('/developers/api', 'developers.api')->name('developers.api');
+
 // Changelog
 Route::get('/changelog', [ChangelogController::class, 'index'])->name('changelog.index');
 
@@ -67,6 +70,11 @@ Route::prefix('admin')->group(function () {
         Route::post('airport/import', [DashboardController::class, 'airportImportStore'])->name('dashboard.admin.airport.import.store');
         Route::get('airport/import/{token}', [DashboardController::class, 'airportImportReview'])->name('dashboard.admin.airport.import.review');
         Route::post('airport/import/{token}', [DashboardController::class, 'airportImportConfirm'])->name('dashboard.admin.airport.import.confirm');
+        // Navigraph stand names for VATSIM Radar
+        Route::get('airport/{icao}/navigraph', [DashboardController::class, 'airportNavigraph'])->name('dashboard.admin.airport.navigraph');
+        Route::post('airport/{icao}/navigraph/match', [DashboardController::class, 'airportNavigraphMatch'])->name('dashboard.admin.airport.navigraph.match');
+        Route::post('airport/{icao}/navigraph', [DashboardController::class, 'airportNavigraphApply'])->name('dashboard.admin.airport.navigraph.apply');
+        Route::get('airport/{icao}/download', [DashboardController::class, 'airportDownload'])->name('dashboard.admin.airport.download');
     });
     Route::get('airport/{icao}', [DashboardController::class, 'airportView'])->middleware(['auth', 'can:view admin'])->name('dashboard.admin.airport.view');
     Route::delete('airport/{icao}', [DashboardController::class, 'deleteAirport'])->middleware(['auth', 'can:delete airports'])->name('dashboard.admin.airport.delete');

@@ -29,6 +29,7 @@ class Bays extends Model
         'check_exist',
         'terminal',
         'gate',
+        'navigraph',
     ];
 
     // Gates this stand is reached from - "1,2" -> ['1', '2']

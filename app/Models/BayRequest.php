@@ -9,12 +9,22 @@ class BayRequest extends Model
     // Most bays a pilot can request for one flight
     public const MAX_REQUESTS = 3;
 
+    // Where a pilot can set their requests, and how each is named to them
+    public const SOURCE_DASHBOARD = 'dashboard';
+    public const SOURCE_RADAR = 'radar';
+
+    public const SOURCES = [
+        self::SOURCE_DASHBOARD => 'OzBays',
+        self::SOURCE_RADAR => 'VATSIM Radar',
+    ];
+
     protected $fillable = [
         'user_id',
         'callsign',
         'airport',
         'bay_id',
         'position',
+        'source', // where the choices were last set - see SOURCES
     ];
 
     protected $casts = [

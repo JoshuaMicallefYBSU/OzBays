@@ -2790,3 +2790,18 @@ button.oz-baymap-choice-name:hover { color: var(--oz-amber); }
     .oz-bayreq-add { flex-wrap: wrap; }
     .oz-bayreq-add .custom-select { flex: 1 1 100%; }
 }
+
+/* Bay requests - where the list was last changed (dashboard or VATSIM Radar) */
+.oz-bayreq-source { font-size: 12px; color: var(--oz-text-muted); margin: 4px 0 10px; }
+.oz-bayreq-source i { margin-right: 4px; }
+.oz-bayreq-source.is-radar { color: var(--oz-amber-soft); }
+
+/* Code blocks - Bootstrap's default text colour is near-black */
+pre, pre code { color: var(--oz-text); }
+
+/* JSON examples (components/json.blade.php) */
+.oz-json { background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 6px; padding: 14px 16px; font-size: 13px; line-height: 1.55; max-height: 520px; overflow: auto; }
+.oz-json-key { color: #7cc7ff; }
+.oz-json-string { color: #9be28f; }
+.oz-json-number { color: #ffc27a; }
+.oz-json-word { color: #d6a5ff; }

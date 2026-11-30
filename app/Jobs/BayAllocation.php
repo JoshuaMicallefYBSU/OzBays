@@ -767,6 +767,7 @@ class BayAllocation implements ShouldQueue
 
             AssignmentLog::record($info->arr, $info->callsign, 'requested_bay_match', 'Matched to pilot requested bay '.$bay->bay.' (choice '.$request->position.')', [
                 'position' => $request->position,
+                'source' => $request->source, // dashboard or radar
                 'skipped' => $skipped,
                 'selected_bay' => $bay->only(['id', 'bay', 'aircraft', 'operators', 'pax_type', 'priority']),
             ], $info->cid);
@@ -775,6 +776,7 @@ class BayAllocation implements ShouldQueue
         }
 
         AssignmentLog::record($info->arr, $info->callsign, 'requested_bay_unavailable', 'None of the pilot requested bays are available - using normal allocation', [
+            'source' => $requests->first()->source,
             'skipped' => $skipped,
         ], $info->cid);
 

@@ -27,6 +27,7 @@
 
                 <ol class="oz-bayreq-list" id="bay-req-list" aria-label="Requested bays, first choice first"></ol>
                 <p class="oz-bayreq-empty d-none" id="bay-req-empty">No bays requested yet. OzBays will choose one for you.</p>
+                <p class="oz-bayreq-source d-none" id="bay-req-source"></p>
 
                 <div class="oz-bayreq-controls" id="bay-req-controls">
                     <div class="oz-bayreq-add">
@@ -400,9 +401,33 @@
                 lock.classList.add('d-none');
             }
 
+            renderSource();
             renderList();
             renderSelect();
             document.getElementById('bay-req-controls').classList.toggle('d-none', state.locked);
+        }
+
+        // Where the list was last changed - it can also be set from VATSIM Radar
+        function renderSource() {
+            const note = document.getElementById('bay-req-source');
+            const change = state.last_change;
+            if (!change || !order.length) {
+                note.classList.add('d-none');
+                return;
+            }
+
+            let when = '';
+            const at = Date.parse(change.at);
+            if (!isNaN(at)) {
+                const minutes = Math.max(0, Math.round((Date.now() - at) / 60000));
+                when = minutes < 1 ? ' · just now' : (minutes < 60 ? ' · ' + minutes + ' min ago' : ' · ' + Math.round(minutes / 60) + ' h ago');
+            }
+
+            note.replaceChildren();
+            note.appendChild(el('i', change.source === 'radar' ? 'fa-solid fa-satellite-dish' : 'fa-solid fa-square-parking'));
+            note.appendChild(document.createTextNode(' Last changed on ' + change.source_label + when));
+            note.classList.toggle('is-radar', change.source === 'radar');
+            note.classList.remove('d-none');
         }
 
         function renderList() {

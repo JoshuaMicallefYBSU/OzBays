@@ -14,6 +14,7 @@ use App\Models\MissingAircraftType;
 use App\Models\User;
 use App\Models\UserPreference;
 use App\Services\AirportImporter;
+use App\Services\NavigraphMatcher;
 use Spatie\Permission\Models\Role;
 
 class DashboardController extends Controller
@@ -139,7 +140,169 @@ class DashboardController extends Controller
             ? "{$airport['name']} ({$icao}) imported with ".count($airport['parking']).' bays!'
             : "{$airport['name']} ({$icao}) updated - ".count($diff['added']).' bays added, '.count($diff['changed']).' changed, '.count($diff['removed']).' removed.';
 
-        return redirect()->route('dashboard.admin.airport.view', $icao)->with('success', $message);
+        return redirect()->route('dashboard.admin.airport.view', $icao)->with('success', $message)->with('airport_file_updated', true);
+    }
+
+    // ---------- Navigraph stand names (VATSIM Radar matches OzBays bays on them) ----------
+
+    public function airportNavigraph(string $icao)
+    {
+        $airport = $this->siteAirportFile($icao);
+        if ($airport === null) {
+            return $this->noSiteFile($icao);
+        }
+
+        return view('dashboard.admin.airport.airport-navigraph', ['airport' => $airport, 'rows' => null, 'gateCount' => 0]);
+    }
+
+    // Suggest a Navigraph name for every bay from the pasted gate list(s)
+    public function airportNavigraphMatch(Request $request, NavigraphMatcher $matcher, string $icao)
+    {
+        $airport = $this->siteAirportFile($icao);
+        if ($airport === null) {
+            return $this->noSiteFile($icao);
+        }
+
+        $request->validate([
+            'gates' => 'required|string|max:5000000',
+            'arinc' => 'nullable|string|max:5000000',
+        ]);
+
+        $gates = $matcher->parseGates($request->input('gates'));
+        if ($gates === null) {
+            return back()->withInput()->withErrors(['gates' => 'No gate list was found in that JSON. Paste the whole response from the layout=1 link.']);
+        }
+
+        $arinc = null;
+        if (filled($request->input('arinc'))) {
+            $arinc = $matcher->parseGates($request->input('arinc'));
+            if ($arinc === null) {
+                return back()->withInput()->withErrors(['arinc' => 'No gate list was found in the ARINC JSON.']);
+            }
+        }
+
+        $bays = [];
+        foreach ($airport['parking'] as $bayCode => $bay) {
+            $bays[(string) $bayCode] = ['lat' => $bay['lat'] ?? null, 'lon' => $bay['lon'] ?? null, 'current' => $bay['Navigraph'] ?? null];
+        }
+
+        $rows = $matcher->match($bays, $gates, $arinc);
+        uksort($rows, 'strnatcasecmp');
+
+        // Optionally offer every Navigraph stand without an OzBays bay as a new bay
+        $missing = $request->boolean('create_missing') ? $matcher->unmatchedGates($rows, $gates, array_keys($airport['parking'])) : null;
+
+        return view('dashboard.admin.airport.airport-navigraph', [
+            'airport' => $airport,
+            'rows' => $rows,
+            'gateCount' => count($gates),
+            'gateNames' => array_column($gates, 'name'),
+            'arincUsed' => $arinc !== null,
+            'missing' => $missing,
+        ]);
+    }
+
+    // Write the chosen names into the airport file - through the normal import review, so nothing changes until confirmed
+    public function airportNavigraphApply(Request $request, AirportImporter $importer, string $icao)
+    {
+        $airport = $this->siteAirportFile($icao);
+        if ($airport === null) {
+            return $this->noSiteFile($icao);
+        }
+
+        $data = $request->validate([
+            'names' => 'present|array',
+            'names.*' => 'nullable|string|max:32',
+            'new_bays' => 'nullable|json',
+        ]);
+        $names = $data['names'];
+
+        foreach ($airport['parking'] as $bayCode => $bay) {
+            $name = trim((string) ($names[(string) $bayCode] ?? ''));
+
+            if ($name === '') {
+                unset($airport['parking'][$bayCode]['Navigraph']);
+            } else {
+                $airport['parking'][$bayCode]['Navigraph'] = $name;
+            }
+        }
+
+        // New bays for Navigraph stands OzBays didn't have (only the ones left ticked are sent)
+        $errors = [];
+        foreach ((array) json_decode($data['new_bays'] ?? '[]', true) as $new) {
+            $code = strtoupper(trim((string) ($new['bay'] ?? '')));
+            $navigraph = trim((string) ($new['navigraph'] ?? ''));
+            $label = $navigraph !== '' ? "Navigraph stand {$navigraph}" : 'A new bay';
+
+            if ($code === '' || strlen($code) > 32 || ! preg_match('/^[A-Z0-9\-]+$/', $code)) {
+                $errors[] = "{$label} needs a bay code (letters, numbers and - only).";
+                continue;
+            }
+            if (collect(array_keys($airport['parking']))->contains(fn ($existing) => strtoupper((string) $existing) === $code)) {
+                $errors[] = "{$label}: a bay called {$code} already exists.";
+                continue;
+            }
+            if (trim((string) ($new['aircraft'] ?? '')) === '' || ! is_numeric($new['lat'] ?? null) || ! is_numeric($new['lon'] ?? null)) {
+                $errors[] = "Bay {$code} needs an aircraft type and a position.";
+                continue;
+            }
+
+            $airport['parking'][$code] = [
+                'lat' => (float) $new['lat'],
+                'lon' => (float) $new['lon'],
+                'Operator' => null,
+                'Terminal' => trim((string) ($new['terminal'] ?? '')) ?: null,
+                'AC' => strtoupper(trim((string) $new['aircraft'])),
+                'Type' => null,
+                'Priority' => 5,
+                'Navigraph' => $navigraph !== '' ? $navigraph : null,
+            ];
+        }
+
+        $errors = array_merge($errors, $importer->validate($airport));
+        if (! empty($errors)) {
+            return redirect()->route('dashboard.admin.airport.navigraph', $airport['icao'])->withErrors(['names' => $errors]);
+        }
+
+        $this->clearOldPendingImports();
+        $token = (string) Str::uuid();
+        File::ensureDirectoryExists($this->pendingImportDirectory());
+        File::put($this->pendingImportPath($token), json_encode($airport));
+        $request->session()->put("airport_import.{$token}", $airport['icao']);
+
+        return redirect()->route('dashboard.admin.airport.import.review', $token);
+    }
+
+    // The airport's file as it is on the site now - to put back on GitHub
+    public function airportDownload(string $icao)
+    {
+        $icao = strtoupper($icao);
+        if ($this->siteAirportFile($icao) === null) {
+            return $this->noSiteFile($icao);
+        }
+
+        return response()->download(AirportImporter::directory().'/'.$icao.'.json', $icao.'.json', ['Content-Type' => 'application/json']);
+    }
+
+    // The airport's file as uploaded to the site, or null when there isn't one
+    private function siteAirportFile(string $icao): ?array
+    {
+        $icao = strtoupper($icao);
+        $path = AirportImporter::directory().'/'.$icao.'.json';
+
+        if (! preg_match('/^[A-Z]{4}$/', $icao) || ! File::exists($path)) {
+            return null;
+        }
+
+        $airport = json_decode(File::get($path), true);
+
+        return is_array($airport) && ! empty($airport['parking']) ? $airport : null;
+    }
+
+    private function noSiteFile(string $icao)
+    {
+        return redirect()->route('dashboard.admin.airport.import')
+            ->withErrors(['airport_file' => ['There is no airport file on the site for '.strtoupper($icao).' yet - import it first, then add Navigraph names.']]);
     }
 
     private function pendingImportDirectory(): string
@@ -180,7 +343,9 @@ class DashboardController extends Controller
             return redirect()->route('dashboard.admin.airport.all')->with('error', 'No airport definition has been made for '.$icao.'. Please select from the below airport options.');
         }
 
-        return view('dashboard.admin.airport.airport-view', compact('airport'));
+        $hasSiteFile = File::exists(AirportImporter::directory().'/'.$airport->icao.'.json');
+
+        return view('dashboard.admin.airport.airport-view', compact('airport', 'hasSiteFile'));
     }
 
     public function bayView($icao, $bay_url)
