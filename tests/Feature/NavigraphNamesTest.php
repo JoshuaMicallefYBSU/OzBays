@@ -59,7 +59,7 @@ class NavigraphNamesTest extends TestCase
         return $user;
     }
 
-    public function test_navigraph_names_are_imported_and_must_be_unique(): void
+    public function test_navigraph_names_are_imported_and_bays_can_share_a_stand(): void
     {
         $this->writeFile($this->airport(['D1' => ['Navigraph' => ' 1 '], 'D2' => []]));
         (new AerodromeUpdates)->handle();
@@ -67,8 +67,7 @@ class NavigraphNamesTest extends TestCase
         $this->assertSame('1', Bays::where('bay', 'D1')->value('navigraph'));
         $this->assertNull(Bays::where('bay', 'D2')->value('navigraph'));
 
-        $errors = app(AirportImporter::class)->validate($this->airport(['D1' => ['Navigraph' => '1'], 'D2' => ['Navigraph' => '1']]));
-        $this->assertSame(['Bays D1 and D2 have the same Navigraph name "1".'], $errors);
+        $this->assertSame([], app(AirportImporter::class)->validate($this->airport(['D1' => ['Navigraph' => '1'], 'D2' => ['Navigraph' => '1']])));
     }
 
     public function test_gate_lists_are_read_in_different_shapes(): void
@@ -142,14 +141,15 @@ class NavigraphNamesTest extends TestCase
         $this->assertSame('D1', json_decode(File::get($this->storagePath.'/app/airports/YAAA.json'), true)['parking']['D1']['Navigraph']);
     }
 
-    public function test_duplicate_names_are_refused_and_an_airport_needs_a_site_file(): void
+    public function test_bays_can_share_a_stand_and_an_airport_needs_a_site_file(): void
     {
         $user = $this->developer();
         $this->writeFile($this->airport(['D1' => [], 'D2' => []]));
 
-        $this->actingAs($user)->post(route('dashboard.admin.airport.navigraph.apply', 'YAAA'), ['names' => ['D1' => 'X', 'D2' => 'x']])
-            ->assertRedirect(route('dashboard.admin.airport.navigraph', 'YAAA'))
-            ->assertSessionHasErrors('names');
+        $review = $this->actingAs($user)->post(route('dashboard.admin.airport.navigraph.apply', 'YAAA'), ['names' => ['D1' => '6', 'D2' => '6']])
+            ->assertSessionHasNoErrors();
+        $this->actingAs($user)->post($review->headers->get('Location'))->assertRedirect(route('dashboard.admin.airport.view', 'YAAA'));
+        $this->assertSame(['6', '6'], Bays::where('airport', 'YAAA')->pluck('navigraph')->all());
 
         $this->actingAs($user)->get(route('dashboard.admin.airport.navigraph', 'YBBB'))
             ->assertRedirect(route('dashboard.admin.airport.import'));
@@ -182,11 +182,6 @@ class NavigraphNamesTest extends TestCase
         $rows = $matcher->match(['D1' => $bays['D1']], $gates);
         $missing = $matcher->unmatchedGates($rows, $gates, ['D1']);
         $this->assertSame([0, 2], array_column($missing, 'gate'));
-
-        // Bays well apart may share a name, bays close together may not
-        $file = fn ($lat) => $this->airport(['I1' => ['Navigraph' => '1'], 'D1' => ['Navigraph' => '1', 'lat' => $lat]]);
-        $this->assertSame([], app(AirportImporter::class)->validate($file(-34.91)));
-        $this->assertCount(1, app(AirportImporter::class)->validate($file(-34.9002)));
     }
 
     public function test_both_stands_sharing_a_name_are_in_the_dropdown(): void
@@ -199,7 +194,7 @@ class NavigraphNamesTest extends TestCase
         ])->assertOk()
             ->assertSee('label="1 - near I1 (INTL)"', false)
             ->assertSee('label="1 - near D1 (DOM)"', false)
-            ->assertDontSee('Also suggested for another bay');
+            ->assertDontSee('Also used for another bay');
     }
 
     public function test_stand_dropdown_is_in_natural_order(): void

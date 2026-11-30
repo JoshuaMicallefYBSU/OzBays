@@ -231,6 +231,34 @@ class RadarApiTest extends TestCase
             ->assertStatus(422)->assertJson(['error' => 'unknown_bay']);
     }
 
+    public function test_several_bays_on_one_stand(): void
+    {
+        $this->flight();
+        $i6 = $this->bay('I6', ['navigraph' => '6', 'lat' => '-33.932465', 'lon' => '151.167857', 'status' => 2, 'callsign' => 'QFA1']);
+        $i6a = $this->bay('I6A', ['navigraph' => '6', 'lat' => '-33.932411', 'lon' => '151.168263', 'aircraft' => 'E190']); // too small
+        $i6b = $this->bay('I6B', ['navigraph' => '6', 'lat' => '-33.932993', 'lon' => '151.167926']);
+        $ids = fn () => BayRequest::orderBy('position')->pluck('bay_id')->all();
+
+        // One stand, so the plain name is fine - takes the free bay that fits
+        $this->radar()->putJson($this->url(), ['callsign' => 'JST511', 'bays' => ['6']])->assertOk();
+        $this->assertSame([$i6b->id], $ids());
+
+        // The same with Navigraph's position, nearest to the bay that's too small. Sent again, it takes the next bay.
+        $stand = ['navigraph' => '6', 'lat' => -33.93245, 'lon' => 151.16820];
+        $this->radar()->putJson($this->url(), ['callsign' => 'JST511', 'bays' => [$stand, $stand]])->assertOk();
+        $this->assertSame([$i6b->id, $i6->id], $ids());
+
+        // What GET returns can be sent straight back
+        $sent = collect($this->radar()->getJson($this->url())->json('requests'))->reverse()
+            ->map(fn ($bay) => ['navigraph' => $bay['navigraph'], 'lat' => $bay['lat'], 'lon' => $bay['lon']])->values()->all();
+        $this->radar()->putJson($this->url(), ['callsign' => 'JST511', 'bays' => $sent])->assertOk();
+        $this->assertSame([$i6->id, $i6b->id], $ids());
+
+        // Asking for the small bay itself is still refused
+        $this->radar()->putJson($this->url(), ['callsign' => 'JST511', 'bays' => [['navigraph' => '6', 'lat' => -33.932411, 'lon' => 151.168263]]])
+            ->assertStatus(422)->assertJson(['error' => 'not_allowed']);
+    }
+
     public function test_the_pilot_must_have_a_tracked_flight_with_that_callsign(): void
     {
         $this->radar()->getJson($this->url())->assertNotFound()->assertJson(['error' => 'not_tracked']);

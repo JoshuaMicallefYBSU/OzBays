@@ -18,8 +18,8 @@ class NavigraphMatcher
     // "D1" is matched to the stand called "1" when it is within this distance
     public const NUMBER_METRES = 150;
 
-    // Names aren't unique at an airport (e.g. Sydney has an international and a domestic "1"). Two bays may share
-    // a name when they are further apart than this.
+    // Names aren't unique at an airport (e.g. Sydney has an international and a domestic "1"), and several bays can be
+    // on one stand. Bays with the same name this close together are on the same stand.
     public const SAME_NAME_METRES = 100;
 
     // Entries with the same name closer than this are the same stand listed twice
