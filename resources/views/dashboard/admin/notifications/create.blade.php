@@ -23,8 +23,8 @@
             <div id="role-checkboxes" class="mt-2">
                 @foreach($roles as $role)
                     <div class="form-check form-check-inline">
-                        <input class="form-check-input recipient-role-checkbox" type="checkbox" name="roles[]" id="role-{{$role->id}}" value="{{$role->id}}" {{ in_array($role->id, old('roles', [])) ? 'checked' : '' }}>
-                        <label class="form-check-label" for="role-{{$role->id}}">{{$role->name}}</label>
+                        <input class="form-check-input recipient-role-checkbox" type="checkbox" name="roles[]" id="role-{{ Str::slug($role) }}" value="{{ $role }}" {{ in_array($role, old('roles', [])) ? 'checked' : '' }}>
+                        <label class="form-check-label" for="role-{{ Str::slug($role) }}">{{ $role }}</label>
                     </div>
                 @endforeach
             </div>

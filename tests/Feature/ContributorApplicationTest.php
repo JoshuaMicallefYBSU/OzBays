@@ -14,28 +14,9 @@ class ContributorApplicationTest extends TestCase
 {
     use RefreshDatabase;
 
-    protected function setUp(): void
-    {
-        parent::setUp();
-
-        // Maintainer/Contributor/Pilot only exist via DatabaseSeeder, which doesn't run against sqlite
-        foreach (['Maintainer', 'Contributor', 'Pilot'] as $roleName) {
-            Role::firstOrCreate(['name' => $roleName]);
-        }
-        Role::findByName('Maintainer')->givePermissionTo(Permission::firstOrCreate(['name' => 'review applications']));
-    }
-
     private function createUser(int $id, string $roleName): User
     {
-        DB::table('users')->insert([
-            'id' => $id, 'fname' => 'Test', 'lname' => "User{$id}", 'email' => "user{$id}@example.com",
-            'created_at' => now(), 'updated_at' => now(),
-        ]);
-
-        $user = User::find($id);
-        $user->assignRole($roleName);
-
-        return $user;
+        return $this->member($id, $roleName);
     }
 
     public function test_pilot_can_submit_an_application(): void
@@ -91,7 +72,7 @@ class ContributorApplicationTest extends TestCase
         $application->refresh();
         $this->assertSame('approved', $application->status);
         $this->assertSame($reviewer->id, $application->reviewed_by);
-        $this->assertTrue($pilot->fresh()->hasRole('Contributor'));
+        $this->assertFalse($pilot->fresh()->hasRole('Contributor')); // given in OzSystems
     }
 
     public function test_reviewer_can_reject_and_the_user_can_apply_again(): void
@@ -113,7 +94,6 @@ class ContributorApplicationTest extends TestCase
     {
         $pilot = $this->createUser(1, 'Pilot');
         $reviewer = $this->createUser(2, 'Maintainer');
-        Role::findByName('Maintainer')->givePermissionTo(Permission::firstOrCreate(['name' => 'view data']));
 
         $this->actingAs($pilot)->get(route('dashboard.index'))->assertOk()->assertSee('Apply to Contribute');
 

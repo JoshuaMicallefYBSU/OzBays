@@ -61,7 +61,7 @@ class FeedbackController extends Controller
         abort_unless($feedback->user_id === auth()->id(), 403);
 
         return view('feedback.my-show', [
-            'feedback' => $feedback->load('replies.user'),
+            'feedback' => $feedback->load('replies'),
             'questions' => Feedback::QUESTIONS,
         ]);
     }
@@ -90,7 +90,7 @@ class FeedbackController extends Controller
     ### ADMIN - View Feedback
     public function index()
     {
-        $feedback = Feedback::with('user')->latest()->get();
+        $feedback = Feedback::latest()->get();
 
         return view('dashboard.admin.feedback.index', ['feedback' => $feedback, 'questions' => Feedback::QUESTIONS]);
     }
@@ -98,7 +98,7 @@ class FeedbackController extends Controller
     public function show(Feedback $feedback)
     {
         return view('dashboard.admin.feedback.show', [
-            'feedback' => $feedback->load('user', 'replies.user'),
+            'feedback' => $feedback->load('replies'),
             'questions' => Feedback::QUESTIONS,
         ]);
     }

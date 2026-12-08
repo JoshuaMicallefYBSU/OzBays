@@ -154,10 +154,6 @@ use Carbon\Carbon;
                     @if($pendingApplications > 0)<span class="badge badge-pill badge-warning">{{$pendingApplications}}</span>@endif
                   </a>
                 @endcan
-
-                @can('view users')
-                  <a class="dropdown-item" href="{{route('dashboard.admin.users.list')}}">View All Users</a>
-                @endcan
               </div>
             </li>
           @endcanany

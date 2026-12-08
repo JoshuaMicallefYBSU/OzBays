@@ -3,7 +3,6 @@
 use Illuminate\Support\Facades\Schedule;
 use App\Jobs\AerodromeUpdates;
 use App\Jobs\BayAllocation;
-use App\Jobs\DiscordRoleSync;
 use App\Jobs\FlightData;
 use App\Jobs\LiveBaysJob;
 
@@ -18,5 +17,7 @@ Schedule::job(new BayAllocation)->everyMinute();
 // so an airport scheduled for e.g. "22" in live_update_times gets refreshed at both 22:05 and 22:35
 Schedule::job(new LiveBaysJob)->cron('5,35 * * * *');
 
-// Sync Discord roles/nicknames with website roles and news preferences
-Schedule::job(new DiscordRoleSync)->cron('10 * * * *');
+
+### EVERY FIVE MINUTES
+// The temporary copy of accounts from OzSystems
+Schedule::command('ozsystems:sync')->everyFiveMinutes()->when(fn () => \App\Services\OzSystems\OzSystemsClient::connected());

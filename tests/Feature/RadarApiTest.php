@@ -151,10 +151,7 @@ class RadarApiTest extends TestCase
         $this->assertSame(['radar'], BayRequest::distinct()->pluck('source')->all());
 
         // The pilot's dashboard shows the same list and where it came from
-        DB::table('users')->insert(['id' => self::CID, 'fname' => 'T', 'lname' => 'U', 'email' => 'u@example.com', 'created_at' => now(), 'updated_at' => now()]);
-        Role::firstOrCreate(['name' => 'Pilot']);
-        $user = User::find(self::CID);
-        $user->assignRole('Pilot');
+        $user = $this->member(self::CID);
 
         $this->actingAs($user)->getJson(route('dashboard.bayRequests.show'))
             ->assertJson(['requests' => [$b->id, $a->id], 'last_change' => ['source' => 'radar']]);

@@ -7,7 +7,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use App\Models\User;
 use App\Notifications\SystemNotification;
-use Spatie\Permission\Models\Role;
+use App\Services\OzSystems\Members;
+use Illuminate\Validation\Rule;
 
 class NotificationController extends Controller
 {
@@ -128,10 +129,10 @@ class NotificationController extends Controller
 
         $readAtByUserId = $query->pluck('read_at', 'notifiable_id');
 
-        $recipients = User::whereIn('id', $readAtByUserId->keys())
-            ->orderBy('fname')
-            ->orderBy('lname')
-            ->get()
+        $recipients = $readAtByUserId->keys()
+            ->map(fn ($cid) => User::find($cid))
+            ->filter()
+            ->sortBy(fn (User $user) => $user->fullName('FL'))
             ->map(fn ($user) => (object) [
                 'user' => $user,
                 'read_at' => $readAtByUserId[$user->id],
@@ -146,17 +147,16 @@ class NotificationController extends Controller
 
     public function create()
     {
-        $roles = Role::orderBy('name')->get();
+        $members = app(Members::class)->active();
+        $roles = app(Members::class)->roles();
 
         // Per-role user id lists let the form compute an exact (non-duplicated)
         // recipient count client-side as roles are checked/unchecked.
         $roleUserIds = $roles->mapWithKeys(fn ($role) => [
-            $role->id => User::where('deleted', false)
-                ->whereHas('roles', fn ($query) => $query->where('roles.id', $role->id))
-                ->pluck('id'),
+            $role => $members->filter(fn (User $user) => $user->hasRole($role))->pluck('id')->values(),
         ]);
 
-        $allUserCount = User::where('deleted', false)->count();
+        $allUserCount = $members->count();
 
         return view('dashboard.admin.notifications.create', compact('roles', 'roleUserIds', 'allUserCount'));
     }
@@ -166,7 +166,7 @@ class NotificationController extends Controller
         $data = $request->validate([
             'recipient_mode' => 'required|in:all,roles',
             'roles' => 'required_if:recipient_mode,roles|array',
-            'roles.*' => 'exists:roles,id',
+            'roles.*' => Rule::in(app(Members::class)->roles()->all()),
             'sender_type' => 'required|in:name_role,system',
             'title' => 'required|string|max:255',
             'message' => 'required|string|max:255',
@@ -179,12 +179,8 @@ class NotificationController extends Controller
             ? 'System'
             : $request->user()->fullName('FL') . ', ' . $request->user()->highestRole()->name;
 
-        $recipients = User::where('deleted', false)
-            ->when(
-                $data['recipient_mode'] === 'roles',
-                fn ($query) => $query->whereHas('roles', fn ($q) => $q->whereIn('roles.id', $data['roles']))
-            )
-            ->get();
+        $recipients = app(Members::class)->active()
+            ->filter(fn (User $user) => $data['recipient_mode'] === 'all' || $user->hasAnyRole($data['roles']));
 
         Notification::send($recipients, new SystemNotification(
             title: $data['title'],

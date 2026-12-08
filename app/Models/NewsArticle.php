@@ -15,9 +15,9 @@ class NewsArticle extends Model
         'user_id',
     ];
 
-    public function user()
+    public function getUserAttribute(): ?User
     {
-        return $this->belongsTo(User::class, 'user_id', 'id');
+        return User::find($this->user_id);
     }
 
     public function getExcerptAttribute(?string $value): string

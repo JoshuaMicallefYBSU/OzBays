@@ -11,7 +11,6 @@ use App\Models\Bays;
 use App\Models\FlightLogs;
 use App\Models\Flights;
 use App\Models\User;
-use App\Models\UserPreference;
 use App\Services\VATSIMClient;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -61,13 +60,7 @@ class TrialBugFixesTest extends TestCase
 
     private function user(int $id, ?string $role = null): User
     {
-        DB::table('users')->insert(['id' => $id, 'fname' => 'Test', 'lname' => "User{$id}", 'email' => "u{$id}@example.com", 'created_at' => now(), 'updated_at' => now()]);
-        $user = User::find($id);
-        if ($role) {
-            $user->assignRole(Role::firstOrCreate(['name' => $role]));
-        }
-
-        return $user;
+        return $this->member($id, $role ?? 'Pilot');
     }
 
     // ---- FlightData ----
@@ -162,21 +155,6 @@ class TrialBugFixesTest extends TestCase
 
     // ---- Routes, settings, API ----
 
-    public function test_settings_are_always_saved_for_the_logged_in_user(): void
-    {
-        $attacker = $this->user(1);
-        $victim = $this->user(2);
-        UserPreference::firstOrCreate(['user_id' => 2])->update(['hoppie_usage' => 1]);
-
-        $this->actingAs($attacker)->post(route('dashboard.settings.save'), [
-            'id' => 2, 'name_format' => 1, 'hoppie_usage' => 0, 'email_feedback' => 0,
-            'news_notifications' => 0, 'news_general' => 0, 'ozbays_updates' => 0,
-        ])->assertRedirect();
-
-        $this->assertSame(1, (int) UserPreference::where('user_id', 2)->value('hoppie_usage'));
-        $this->assertSame(0, (int) UserPreference::where('user_id', 1)->value('hoppie_usage'));
-    }
-
     public function test_job_trigger_routes_are_not_public(): void
     {
         $this->get('/update/airports')->assertRedirect(route('auth.sso.login'));
@@ -188,9 +166,7 @@ class TrialBugFixesTest extends TestCase
 
     public function test_admin_airport_pages_need_an_admin_role(): void
     {
-        Permission::firstOrCreate(['name' => 'view data']);
         $admin = $this->user(1, 'Maintainer');
-        Role::findByName('Maintainer')->givePermissionTo('view data');
 
         foreach (['/admin/airport', '/admin/airport/YSSY', '/admin/aircraft'] as $url) {
             $this->get($url)->assertRedirect(route('auth.sso.login'));

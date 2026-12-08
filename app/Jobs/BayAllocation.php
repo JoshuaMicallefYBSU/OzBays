@@ -13,7 +13,9 @@ use App\Models\FlightLiveBays;
 use App\Models\FlightLogs;
 use App\Models\Flights;
 use App\Models\MissingAircraftType;
-use App\Models\UserPreference;
+use App\Models\User;
+use App\Services\OzSystems\Members;
+use App\Services\OzSystems\OzSystemsClient;
 use App\Services\AircraftSizes;
 use App\Services\AirportFlightState;
 use App\Services\DiscordClient;
@@ -1048,9 +1050,15 @@ class BayAllocation implements ShouldQueue
         ];
 
         $cid = (int) $cid;
-        $user_preferences = UserPreference::where('user_id', $cid)->first();
 
-        if ($user_preferences !== null && $user_preferences->hoppie_usage == 0) {
+        // Nobody's choice is known, so nobody is messaged who might have turned it off
+        if (OzSystemsClient::connected() && ! app(Members::class)->available()) {
+            AssignmentLog::record($arr, $flight, 'hoppie', 'Hoppie message skipped - accounts are not available from OzSystems', ['version' => $version], $cid);
+
+            return null;
+        }
+
+        if (User::find($cid)?->setting('hoppie_usage', 1) === 0) {
             // User preference section exists and it is set as do not do...
             echo 'Cancel Hoppie Message - User has it disabled';
 

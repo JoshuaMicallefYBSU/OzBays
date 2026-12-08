@@ -46,13 +46,7 @@ class TrackPageViewTest extends TestCase
 
     public function test_visiting_the_dashboard_records_a_page_view(): void
     {
-        \Spatie\Permission\Models\Role::firstOrCreate(['name' => 'Pilot']);
-
-        DB::table('users')->insert([
-            'id' => 888, 'fname' => 'Test', 'lname' => 'Pilot', 'email' => 'pilot888@example.com',
-            'created_at' => now(), 'updated_at' => now(),
-        ]);
-
+        $this->member(888);
         $this->actingAs(User::find(888))->get(route('dashboard.index'))->assertOk();
 
         $this->assertSame(1, PageView::where('page', 'dashboard')->count());
@@ -110,10 +104,7 @@ class TrackPageViewTest extends TestCase
 
     public function test_logged_in_visit_records_the_users_cid(): void
     {
-        DB::table('users')->insert([
-            'id' => 777, 'fname' => 'Test', 'lname' => 'Pilot', 'email' => 'pilot777@example.com',
-            'created_at' => now(), 'updated_at' => now(),
-        ]);
+        $this->member(777);
         $user = User::find(777);
 
         $this->actingAs($user)->get(route('home'))->assertOk();

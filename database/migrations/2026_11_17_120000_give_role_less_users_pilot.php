@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\User;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Migrations\Migration;
 use Spatie\Permission\Models\Role;
 
@@ -11,11 +11,16 @@ return new class extends Migration
      */
     public function up(): void
     {
-        if (! Role::where('name', 'Pilot')->exists()) {
+        $pilot = Role::where('name', 'Pilot')->first();
+
+        if ($pilot === null) {
             return;
         }
 
-        User::doesntHave('roles')->each(fn (User $user) => $user->assignRole('Pilot'));
+        $hasRole = DB::table('model_has_roles')->where('model_type', 'App\\Models\\User')->select('model_id');
+
+        DB::table('model_has_roles')->insert(DB::table('users')->whereNotIn('id', $hasRole)->pluck('id')
+            ->map(fn ($id) => ['role_id' => $pilot->id, 'model_type' => 'App\\Models\\User', 'model_id' => $id])->all());
 
         app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
     }
