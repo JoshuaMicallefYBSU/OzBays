@@ -8,7 +8,6 @@ use App\Http\Controllers\ChangelogController;
 use App\Http\Controllers\ContributorApplicationController;
 use App\Http\Controllers\FeedbackController;
 use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\DiscordController;
 use App\Http\Controllers\FlightDisplayController;
 use App\Http\Controllers\MapController;
 use App\Http\Controllers\NewsController;
@@ -31,9 +30,9 @@ Route::get('/500', function () {
     abort(500);
 });
 
-// Privacy Policy - Required for VATSIM SSO
+// The privacy policy for every site is on OzSystems
 Route::prefix('policy')->group(function () {
-    Route::get('privacy', [PagesController::class, 'PrivacyPolicy'])->name('privacy.policy');
+    Route::get('privacy', fn () => redirect()->away(config('ozsystems.url').'/policy/privacy'))->name('privacy.policy');
     Route::get('credits', [PagesController::class, 'Credits'])->name('policy.credits');
 });
 
@@ -87,18 +86,6 @@ Route::prefix('admin')->group(function () {
     });
     // Route::post('airport/{icao}/update', [DashboardController::class, 'airportView'])->name('dashboard.admin.airport.update');
     // Route::post('airport/{icao}/approve', [DashboardController::class, 'airportView'])->name('dashboard.admin.airport.approve.change');
-
-    // User Information
-    Route::middleware(['auth', 'can:view users'])->group(function () {
-        Route::get('users', [DashboardController::class, 'userList'])->name('dashboard.admin.users.list');
-    });
-    Route::middleware(['auth', 'can:view user data'])->group(function () {
-        Route::get('users/{user}', [DashboardController::class, 'userView'])->name('dashboard.admin.users.view');
-    });
-    Route::middleware(['auth', 'can:edit user data'])->group(function () {
-        Route::post('users/{user}/roles', [DashboardController::class, 'userAssignRole'])->name('dashboard.admin.users.roles.assign');
-        Route::delete('users/{user}/roles/{role}', [DashboardController::class, 'userRemoveRole'])->name('dashboard.admin.users.roles.remove');
-    });
 
     // Aircraft Information
     Route::get('aircraft', [DashboardController::class, 'aircraftList'])->middleware(['auth', 'can:view admin'])->name('dashboard.admin.aircraft.all');
@@ -163,22 +150,16 @@ Route::prefix('dashboard/page-access')->middleware(['auth', 'can:view page acces
 
 Route::prefix('dashboard')->middleware('auth')->group(function () {
     Route::get('', [DashboardController::class, 'index'])->name('dashboard.index')->middleware('track.pageview:dashboard');
-    Route::get('/my-settings', [DashboardController::class, 'settingsView'])->name('dashboard.settings.index');
+    // Settings and Discord are managed in OzSystems
+    Route::get('/my-settings', fn () => redirect()->away(config('ozsystems.url').'/profile'))->name('dashboard.settings.index');
+    Route::get('/discord', fn () => redirect()->away(config('ozsystems.url').'/profile#discord'))->name('dashboard.discord');
     Route::get('/contribute', [ContributorApplicationController::class, 'create'])->name('dashboard.contribute');
     Route::post('/contribute', [ContributorApplicationController::class, 'store'])->name('dashboard.contribute.store');
     Route::post('/contribute/withdraw', [ContributorApplicationController::class, 'withdraw'])->name('dashboard.contribute.withdraw');
-    Route::post('/my-settings/save', [DashboardController::class, 'settingsSave'])->name('dashboard.settings.save');
 
     // Bay Requests - pilot picks up to 3 bays, in order, for the flight they're flying
     Route::get('/bay-requests', [BayRequestController::class, 'show'])->name('dashboard.bayRequests.show');
     Route::post('/bay-requests', [BayRequestController::class, 'save'])->middleware('throttle:60,1')->name('dashboard.bayRequests.save');
-
-    // Discord Linking
-    Route::get('/discord/unlink', [DiscordController::class, 'unlinkDiscord'])->name('dashboard.discord.unlink');
-    Route::get('/discord/link/callback', [DiscordController::class, 'linkCallbackDiscord'])->name('dashboard.discord.link.callback');
-    Route::get('/discord/link', [DiscordController::class, 'linkRedirectDiscord'])->name('dashboard.discord.link');
-    Route::get('/discord/server/join', [DiscordController::class, 'joinRedirectDiscord'])->name('dashboard.discord.join');
-    Route::get('/discord/server/join/callback', [DiscordController::class, 'joinCallbackDiscord']);
 });
 
 // Notifications
@@ -199,12 +180,12 @@ if (app()->environment('local')) {
     Route::get('/test/vatsim-api', [TestController::class, 'Job'])->name('vatsimapi');
 }
 
-// ## Authentication Section - VATSIM SSO :)
-// Authentication
+// Authentication - through OzSystems
 Route::prefix('auth')->group(function () {
-    Route::get('/sso/login', fn () => redirect(route('auth.connect.login'), 301))->middleware('guest')->name('auth.sso.login');
-    Route::get('/connect/login', [AuthController::class, 'connectLogin'])->middleware('guest')->name('auth.connect.login');
-    Route::get('/connect/validate', [AuthController::class, 'validateConnectLogin'])->middleware('guest');
+    Route::get('/sso/login', [AuthController::class, 'login'])->middleware('guest')->name('auth.sso.login');
+    // Browsers remember /sso/login permanently redirecting here
+    Route::get('/connect/login', [AuthController::class, 'login'])->middleware('guest');
+    Route::get('/ozsystems/callback', [AuthController::class, 'callback'])->middleware(['guest', 'throttle:30,1'])->name('auth.ozsystems.callback');
     Route::get('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('auth.logout');
 });
 

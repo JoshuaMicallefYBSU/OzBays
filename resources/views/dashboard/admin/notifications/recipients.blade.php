@@ -24,7 +24,7 @@
                     @forelse($recipients as $recipient)
                         <tr>
                             <td>
-                                <a href="{{ route('dashboard.admin.users.view', $recipient->user) }}">{{ $recipient->user->fullName('FLC') }}</a>
+                                {{ $recipient->user->fullName('FLC') }}
                             </td>
                             <td>
                                 @if($recipient->read_at)

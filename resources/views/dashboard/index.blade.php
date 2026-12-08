@@ -96,48 +96,19 @@
                             <a disabled class="card-link" style="cursor:default">
                                 <h6 class="card-title mb-1"><i class="fa fa-user"></i> {{Auth::user()->fullName('FLC')}}</h6>
                                 <small class="text-muted"><b>Role: </b>{{Auth::user()->highestRole()->name}}</small><br>
-                                {{-- <small class="text-muted"><b>Discord: </b> @if(Auth::user()->discord_user_id == null)Not Linked @else Linked @endif</small> --}}
                             </a>
                         </div>
                     </li>
 
-                {{-- Link Discord --}}
-                    @if(Auth::user()->discord_user_id == null)
+                {{-- Discord - managed in OzSystems --}}
                     <li style="margin-bottom: 5px; border-width: 1px; border-radius: 5px;" class="list-group-item">
                         <div class="d-flex justify-content-between align-items-center">
-                            <a href="{{route('dashboard.discord.link')}}" class="card-link">
-                                <h6 class="card-title mb-1"><i class="fa fa-sign-in"></i> Link Your Discord Account</h6>
-                                <small class="text-muted">Link your discord with your profile!</small>
+                            <a href="{{route('dashboard.discord')}}" class="card-link">
+                                <h6 class="card-title mb-1"><i class="fa fa-sign-in"></i> Discord</h6>
+                                <small class="text-muted">Link Discord or join our server through your OzSystems account</small>
                             </a>
                         </div>
                     </li>
-
-                    @elseif(Auth::user()->discord_user_id !== null && Auth::user()->discord_member == false)
-                    <li style="margin-bottom: 5px; border-width: 1px; border-radius: 5px;" class="list-group-item">
-                        <div class="d-flex justify-content-between align-items-center">
-                            <a href="{{route('dashboard.discord.join')}}" class="card-link">
-                                <h6 class="card-title mb-1"><i class="fa fa-sign-in"></i> Join our Discord</h6>
-                                <small class="text-muted">Join the OzBays discord!</small>
-                            </a>
-                        </div>
-                    </li>
-
-                    @elseif(Auth::user()->discord_user_id !== null && Auth::user()->discord_member == true)
-                    <li style="margin-bottom: 5px; border-width: 1px; border-radius: 5px;" class="list-group-item">
-                        <div class="d-flex justify-content-between align-items-center">
-                            <div class="d-flex align-items-center">
-                                <!-- Circular Profile Picture -->
-                                <img src="{{Auth::user()->discord_avatar}}" alt="Profile Picture" style="width: 70px; height: 70px; border-radius: 50%; margin-right: 10px;">
-                                <div>
-                                    <!-- Name and Username -->
-                                    <h5 class="card-title mb-1" style="margin: 0;">Discord Account</h5>
-                                    <h6 class="card-title mb-1" style="margin: 0;">{{Auth::user()->fullName('FLC')}}</h6>
-                                    <small class="text-muted"><a href="{{route('dashboard.discord.unlink')}}">Unlink Account</a></small>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-                    @endif
                 </div>
             </div>
 

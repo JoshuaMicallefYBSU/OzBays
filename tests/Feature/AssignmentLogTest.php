@@ -46,15 +46,7 @@ class AssignmentLogTest extends TestCase
 
     private function createUser(int $id, string $roleName): User
     {
-        DB::table('users')->insert([
-            'id' => $id, 'fname' => 'Test', 'lname' => "User{$id}", 'email' => "user{$id}@example.com",
-            'created_at' => now(), 'updated_at' => now(),
-        ]);
-
-        $user = User::find($id);
-        $user->assignRole($roleName);
-
-        return $user;
+        return $this->member($id, $roleName);
     }
 
     private function invokeSelectBay(BayAllocation $job, array $cs, array $aircraftJSON)

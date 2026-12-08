@@ -11,1619 +11,8 @@
         "update_time_utc": "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,20,21,22,23",
         "controller_prefix": "BN"
     },
-    "long_name": {},
+    "long_name": [],
     "parking": {
-        "1A": {
-            "lat": -27.38131389,
-            "lon": 153.12254722,
-            "Operator": "QLK, *",
-            "Terminal": "Domestic",
-            "AC": "DH8D",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "1B": {
-            "lat": -27.38116111,
-            "lon": 153.12218889,
-            "Operator": "QLK, *",
-            "Terminal": "Domestic",
-            "AC": "DH8D",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "1C": {
-            "lat": -27.381,
-            "lon": 153.12181667,
-            "Operator": "QLK, *",
-            "Terminal": "Domestic",
-            "AC": "DH8D",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "1D": {
-            "lat": -27.38102778,
-            "lon": 153.12138056,
-            "Operator": "QLK, *",
-            "Terminal": "Domestic",
-            "AC": "DH8D",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "3": {
-            "lat": -27.381275,
-            "lon": 153.12099722,
-            "Operator": "QLK, *",
-            "Terminal": "Domestic",
-            "AC": "DH8D",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "4": {
-            "lat": -27.38166389,
-            "lon": 153.12123889,
-            "Operator": "QLK, *",
-            "Terminal": "Domestic",
-            "AC": "DH8D",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "5": {
-            "lat": -27.3829445,
-            "lon": 153.12095084,
-            "Operator": "QLK, *",
-            "Terminal": "Domestic",
-            "AC": "DH8D",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "5A": {
-            "lat": -27.38265833,
-            "lon": 153.12115833,
-            "Operator": "QLK, *",
-            "Terminal": "Domestic",
-            "AC": "DH8D",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "5B": {
-            "lat": -27.38232222,
-            "lon": 153.12135,
-            "Operator": "QLK, *",
-            "Terminal": "Domestic",
-            "AC": "DH8D",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "6": {
-            "lat": -27.38288056,
-            "lon": 153.12133056,
-            "Operator": "QLK, *",
-            "Terminal": "Domestic",
-            "AC": "DH8D",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "15": {
-            "lat": -27.38167778,
-            "lon": 153.12381944,
-            "Operator": "QFA, *",
-            "Terminal": "Domestic",
-            "AC": "A321",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "15A": {
-            "lat": -27.38149167,
-            "lon": 153.123475,
-            "Operator": "QFA, *",
-            "Terminal": "Domestic",
-            "AC": "A321",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "15B": {
-            "lat": -27.38126944,
-            "lon": 153.12310556,
-            "Operator": "QFA, *",
-            "Terminal": "Domestic",
-            "AC": "B738",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "15C": {
-            "lat": -27.38155833,
-            "lon": 153.123825,
-            "Operator": "QFA, *",
-            "Terminal": "Domestic",
-            "AC": "A332",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "16": {
-            "lat": -27.38253056,
-            "lon": 153.12178333,
-            "Operator": "QFA, *",
-            "Terminal": "Domestic",
-            "AC": "B738",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "17": {
-            "lat": -27.38248056,
-            "lon": 153.12218889,
-            "Operator": "QFA, *",
-            "Terminal": "Domestic",
-            "AC": "B738",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "18": {
-            "lat": -27.38263333,
-            "lon": 153.12251667,
-            "Operator": "QFA, *",
-            "Terminal": "Domestic",
-            "AC": "B738",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "19": {
-            "lat": -27.38291389,
-            "lon": 153.12271389,
-            "Operator": "QFA, *",
-            "Terminal": "Domestic",
-            "AC": "B738",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "19B": {
-            "lat": -27.38265556,
-            "lon": 153.12311389,
-            "Operator": "QFA, *",
-            "Terminal": "Domestic",
-            "AC": "B738",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "20": {
-            "lat": -27.38324722,
-            "lon": 153.12273611,
-            "Operator": "QFA, *",
-            "Terminal": "Domestic",
-            "AC": "A332",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "20B": {
-            "lat": -27.38340833,
-            "lon": 153.12324167,
-            "Operator": "QFA, *",
-            "Terminal": "Domestic",
-            "AC": "B738",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "21": {
-            "lat": -27.38358333,
-            "lon": 153.122525,
-            "Operator": "QFA, *",
-            "Terminal": "Domestic",
-            "AC": "B738",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "22": {
-            "lat": -27.38380278,
-            "lon": 153.12129167,
-            "Operator": "QFA, *",
-            "Terminal": "Domestic",
-            "AC": "A321",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "23": {
-            "lat": -27.38430833,
-            "lon": 153.12133611,
-            "Operator": "QFA, *",
-            "Terminal": "Domestic",
-            "AC": "A321",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "24": {
-            "lat": -27.38467222,
-            "lon": 153.12119167,
-            "Operator": "QFA, *",
-            "Terminal": "Domestic",
-            "AC": "B744",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "25": {
-            "lat": -27.38530278,
-            "lon": 153.12115278,
-            "Operator": "QFA, QLK, JST, *",
-            "Terminal": "Domestic",
-            "AC": "A321",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "25B": {
-            "lat": -27.38551389,
-            "lon": 153.12165278,
-            "Operator": "QFA, QLK, JST, *",
-            "Terminal": "Domestic",
-            "AC": "B738",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "26": {
-            "lat": -27.38561111,
-            "lon": 153.12228333,
-            "Operator": null,
-            "Terminal": "Domestic",
-            "AC": "A321",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "27": {
-            "lat": -27.38576389,
-            "lon": 153.12268056,
-            "Operator": null,
-            "Terminal": "Domestic",
-            "AC": "A321",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "28": {
-            "lat": -27.38608889,
-            "lon": 153.12248333,
-            "Operator": null,
-            "Terminal": "Domestic",
-            "AC": "A321",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "29": {
-            "lat": -27.38641389,
-            "lon": 153.1223,
-            "Operator": null,
-            "Terminal": "Domestic",
-            "AC": "A321",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "30": {
-            "lat": -27.38673611,
-            "lon": 153.12214167,
-            "Operator": null,
-            "Terminal": "Domestic",
-            "AC": "A321",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "31": {
-            "lat": -27.38707222,
-            "lon": 153.121925,
-            "Operator": null,
-            "Terminal": "Domestic",
-            "AC": "A321",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "32": {
-            "lat": -27.38683333,
-            "lon": 153.12161667,
-            "Operator": null,
-            "Terminal": "Domestic",
-            "AC": "A321",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "38": {
-            "lat": -27.38610556,
-            "lon": 153.12068611,
-            "Operator": "JST, VOZ, *",
-            "Terminal": "Domestic",
-            "AC": "A321",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "38B": {
-            "lat": -27.38646389,
-            "lon": 153.12116944,
-            "Operator": "JST, VOZ, *",
-            "Terminal": "Domestic",
-            "AC": "B738",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "39": {
-            "lat": -27.38649444,
-            "lon": 153.120325,
-            "Operator": "VOZ, JST, *",
-            "Terminal": "Domestic",
-            "AC": "A321/B738",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "40A": {
-            "lat": -27.38681389,
-            "lon": 153.12002778,
-            "Operator": "VOZ, *",
-            "Terminal": "Domestic",
-            "AC": "B738",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "40B": {
-            "lat": -27.38706111,
-            "lon": 153.11988333,
-            "Operator": "VOZ, *",
-            "Terminal": "Domestic",
-            "AC": "A321",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "41": {
-            "lat": -27.38708333,
-            "lon": 153.11941111,
-            "Operator": "VOZ, *",
-            "Terminal": "Domestic",
-            "AC": "B738",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "41B": {
-            "lat": -27.38772778,
-            "lon": 153.11964167,
-            "Operator": "VOZ, *",
-            "Terminal": "Domestic",
-            "AC": "B738",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "43": {
-            "lat": -27.38805278,
-            "lon": 153.11994167,
-            "Operator": "VOZ, *",
-            "Terminal": "Domestic",
-            "AC": "B738",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "44A": {
-            "lat": -27.38838611,
-            "lon": 153.11993611,
-            "Operator": "VOZ, *",
-            "Terminal": "Domestic",
-            "AC": "B738",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "44B": {
-            "lat": -27.38873056,
-            "lon": 153.11988056,
-            "Operator": "VOZ, *",
-            "Terminal": "Domestic",
-            "AC": "A321",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "45A": {
-            "lat": -27.38880278,
-            "lon": 153.11956111,
-            "Operator": "VOZ, *",
-            "Terminal": "Domestic",
-            "AC": "B738",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "46": {
-            "lat": -27.38867222,
-            "lon": 153.11919444,
-            "Operator": "VOZ, *",
-            "Terminal": "Domestic",
-            "AC": "B738",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "47": {
-            "lat": -27.38855556,
-            "lon": 153.11885,
-            "Operator": "VOZ, *",
-            "Terminal": "Domestic",
-            "AC": "B738",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "48": {
-            "lat": -27.388325,
-            "lon": 153.11858889,
-            "Operator": "VOZ, *",
-            "Terminal": "Domestic",
-            "AC": "B738",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "49": {
-            "lat": -27.38799167,
-            "lon": 153.11845833,
-            "Operator": "VOZ, *",
-            "Terminal": "Domestic",
-            "AC": "E190",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "50": {
-            "lat": -27.38768333,
-            "lon": 153.11865833,
-            "Operator": "VOZ, *",
-            "Terminal": "Domestic",
-            "AC": "E190",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "50A": {
-            "lat": -27.38731389,
-            "lon": 153.11844444,
-            "Operator": "VOZ, *",
-            "Terminal": "Domestic",
-            "AC": "E190",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "53": {
-            "lat": -27.38868333,
-            "lon": 153.11734167,
-            "Operator": "VOZ,FCA, *",
-            "Terminal": "Domestic",
-            "AC": "A321",
-            "Type": "DOM",
-            "Priority": 5
-        },
-        "54": {
-            "lat": -27.38902222,
-            "lon": 153.11714167,
-            "Operator": "VOZ,FCA, *",
-            "Terminal": "Domestic",
-            "AC": "A321",
-            "Type": "DOM",
-            "Priority": 5
-        },
-        "55": {
-            "lat": -27.38936389,
-            "lon": 153.11694722,
-            "Operator": "VOZ,FCA, *",
-            "Terminal": "Domestic",
-            "AC": "A321",
-            "Type": "DOM",
-            "Priority": 5
-        },
-        "56": {
-            "lat": -27.38970556,
-            "lon": 153.11675278,
-            "Operator": "VOZ,FCA, *",
-            "Terminal": "Domestic",
-            "AC": "A321",
-            "Type": "DOM",
-            "Priority": 5
-        },
-        "57": {
-            "lat": -27.39004722,
-            "lon": 153.11655556,
-            "Operator": "VOZ,FCA, *",
-            "Terminal": "Domestic",
-            "AC": "A321",
-            "Type": "DOM",
-            "Priority": 5
-        },
-        "57B": {
-            "lat": -27.39024167,
-            "lon": 153.11723611,
-            "Operator": "VOZ,FCA, *",
-            "Terminal": "Domestic",
-            "AC": "A320",
-            "Type": "DOM",
-            "Priority": 5
-        },
-        "60": {
-            "lat": -27.39012222,
-            "lon": 153.11804722,
-            "Operator": "VOZ,FCA, *",
-            "Terminal": "Domestic",
-            "AC": "A321",
-            "Type": "DOM",
-            "Priority": 5
-        },
-        "61": {
-            "lat": -27.39029722,
-            "lon": 153.11843056,
-            "Operator": "VOZ,FCA, *",
-            "Terminal": "Domestic",
-            "AC": "A321",
-            "Type": "DOM",
-            "Priority": 5
-        },
-        "62": {
-            "lat": -27.39046944,
-            "lon": 153.11881389,
-            "Operator": "VOZ,FCA, *",
-            "Terminal": "Domestic",
-            "AC": "A321",
-            "Type": "DOM",
-            "Priority": 5
-        },
-        "63": {
-            "lat": -27.39064722,
-            "lon": 153.11919444,
-            "Operator": "VOZ,FCA, *",
-            "Terminal": "Domestic",
-            "AC": "A321",
-            "Type": "DOM",
-            "Priority": 5
-        },
-        "63A": {
-            "lat": -27.39029167,
-            "lon": 153.1193,
-            "Operator": "VOZ,FCA, *",
-            "Terminal": "Domestic",
-            "AC": "SF34",
-            "Type": "DOM",
-            "Priority": 5
-        },
-        "64": {
-            "lat": -27.39081944,
-            "lon": 153.11957778,
-            "Operator": "VOZ,FCA, *",
-            "Terminal": "Domestic",
-            "AC": "A321",
-            "Type": "DOM",
-            "Priority": 5
-        },
-        "64A": {
-            "lat": -27.39053333,
-            "lon": 153.11983056,
-            "Operator": "VOZ,FCA, *",
-            "Terminal": "Domestic",
-            "AC": "SF34",
-            "Type": "DOM",
-            "Priority": 5
-        },
-        "69": {
-            "lat": -27.39931667,
-            "lon": 153.11240278,
-            "Operator": null,
-            "Terminal": "International",
-            "AC": "B744/B773",
-            "Type": "INTL",
-            "Priority": 5
-        },
-        "69A": {
-            "lat": -27.39925833,
-            "lon": 153.11224167,
-            "Operator": null,
-            "Terminal": "International",
-            "AC": "A321/B739",
-            "Type": "INTL",
-            "Priority": 5
-        },
-        "70": {
-            "lat": -27.3987,
-            "lon": 153.11271667,
-            "Operator": null,
-            "Terminal": "International",
-            "AC": "B744/B733",
-            "Type": "INTL",
-            "Priority": 5
-        },
-        "70A": {
-            "lat": -27.39880833,
-            "lon": 153.11269167,
-            "Operator": null,
-            "Terminal": "International",
-            "AC": "A321/B739",
-            "Type": "INTL",
-            "Priority": 5
-        },
-        "70B": {
-            "lat": -27.39850833,
-            "lon": 153.11254444,
-            "Operator": null,
-            "Terminal": "International",
-            "AC": "A321/B739",
-            "Type": "INTL",
-            "Priority": 5
-        },
-        "71": {
-            "lat": -27.39826389,
-            "lon": 153.11295278,
-            "Operator": null,
-            "Terminal": "International",
-            "AC": "A388",
-            "Type": "INTL",
-            "Priority": 5
-        },
-        "71A": {
-            "lat": -27.39818333,
-            "lon": 153.11280278,
-            "Operator": null,
-            "Terminal": "International",
-            "AC": "B739/A321",
-            "Type": "INTL",
-            "Priority": 5
-        },
-        "71B": {
-            "lat": -27.39795278,
-            "lon": 153.11309722,
-            "Operator": null,
-            "Terminal": "International",
-            "AC": "A321/B739",
-            "Type": "INTL",
-            "Priority": 5
-        },
-        "72": {
-            "lat": -27.39863056,
-            "lon": 153.11365,
-            "Operator": null,
-            "Terminal": "International",
-            "AC": "A388",
-            "Type": "INTL",
-            "Priority": 5
-        },
-        "72A": {
-            "lat": -27.398525,
-            "lon": 153.11368611,
-            "Operator": null,
-            "Terminal": "International",
-            "AC": "A321/B739",
-            "Type": "INTL",
-            "Priority": 5
-        },
-        "72B": {
-            "lat": -27.39863889,
-            "lon": 153.11410556,
-            "Operator": null,
-            "Terminal": "International",
-            "AC": "A321/B739",
-            "Type": "INTL",
-            "Priority": 5
-        },
-        "73": {
-            "lat": -27.39901667,
-            "lon": 153.11410833,
-            "Operator": "QLK, *",
-            "Terminal": "International",
-            "AC": "A388",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "73A": {
-            "lat": -27.39898056,
-            "lon": 153.11417222,
-            "Operator": "QLK, *",
-            "Terminal": "International",
-            "AC": "A321/B739",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "73B": {
-            "lat": -27.39932222,
-            "lon": 153.11433333,
-            "Operator": "QLK, *",
-            "Terminal": "International",
-            "AC": "A321/B739",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "74": {
-            "lat": -27.39969722,
-            "lon": 153.11377778,
-            "Operator": null,
-            "Terminal": "International",
-            "AC": "A388",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "74A": {
-            "lat": -27.39963611,
-            "lon": 153.11381667,
-            "Operator": null,
-            "Terminal": "International",
-            "AC": "A321/B739",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "74B": {
-            "lat": -27.39998611,
-            "lon": 153.11397222,
-            "Operator": null,
-            "Terminal": "International",
-            "AC": "A321/B739",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "75": {
-            "lat": -27.40041111,
-            "lon": 153.11334167,
-            "Operator": null,
-            "Terminal": "International",
-            "AC": "A388",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "75A": {
-            "lat": -27.40035278,
-            "lon": 153.11336389,
-            "Operator": null,
-            "Terminal": "International",
-            "AC": "A321/B739",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "75B": {
-            "lat": -27.40072778,
-            "lon": 153.11355,
-            "Operator": null,
-            "Terminal": "International",
-            "AC": "A321/B739",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "76": {
-            "lat": -27.40098611,
-            "lon": 153.11280556,
-            "Operator": null,
-            "Terminal": "International",
-            "AC": "A388",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "76A": {
-            "lat": -27.40094722,
-            "lon": 153.11288889,
-            "Operator": null,
-            "Terminal": "International",
-            "AC": "A321/B739",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "76B": {
-            "lat": -27.40129444,
-            "lon": 153.112925,
-            "Operator": null,
-            "Terminal": "International",
-            "AC": "A320/B738",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "77": {
-            "lat": -27.40158056,
-            "lon": 153.11212778,
-            "Operator": null,
-            "Terminal": "International",
-            "AC": "B744",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "78": {
-            "lat": -27.40218333,
-            "lon": 153.11177778,
-            "Operator": null,
-            "Terminal": "International",
-            "AC": "B744/B773",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "79": {
-            "lat": -27.40278333,
-            "lon": 153.11143333,
-            "Operator": "QLK, *",
-            "Terminal": "International",
-            "AC": "B744/B773",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "80": {
-            "lat": -27.40338889,
-            "lon": 153.11108889,
-            "Operator": null,
-            "Terminal": "International",
-            "AC": "B744/B773",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "81": {
-            "lat": -27.40399444,
-            "lon": 153.11075,
-            "Operator": "QLK, *",
-            "Terminal": "International",
-            "AC": "B744/B773",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "82": {
-            "lat": -27.40459167,
-            "lon": 153.11039722,
-            "Operator": "QLK, *",
-            "Terminal": "International",
-            "AC": "B744/B773",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "83": {
-            "lat": -27.40512778,
-            "lon": 153.11005833,
-            "Operator": "QLK, *",
-            "Terminal": "International",
-            "AC": "B744/B773",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "84": {
-            "lat": -27.40553889,
-            "lon": 153.10961667,
-            "Operator": "QLK, *",
-            "Terminal": "International",
-            "AC": "B744",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "85": {
-            "lat": -27.40588056,
-            "lon": 153.10900833,
-            "Operator": "QLK, *",
-            "Terminal": "International",
-            "AC": "B744/B773",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "86": {
-            "lat": -27.40622778,
-            "lon": 153.10835833,
-            "Operator": "QLK, *",
-            "Terminal": "International",
-            "AC": "B744/B773",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "86B": {
-            "lat": -27.406525,
-            "lon": 153.10804167,
-            "Operator": "QLK, *",
-            "Terminal": "International",
-            "AC": "A321/B739",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "87": {
-            "lat": -27.40659167,
-            "lon": 153.10768333,
-            "Operator": null,
-            "Terminal": "International",
-            "AC": "B744/B773",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "87B": {
-            "lat": -27.40664167,
-            "lon": 153.10758611,
-            "Operator": null,
-            "Terminal": "International",
-            "AC": "B757",
-            "Type": "DOM",
-            "Priority": 1
-        },
-        "100": {
-            "lat": -27.38136944,
-            "lon": 153.12436389,
-            "Operator": null,
-            "Terminal": "Domestic",
-            "AC": "A321",
-            "Type": "DOM",
-            "Priority": 5
-        },
-        "100B": {
-            "lat": -27.3808533,
-            "lon": 153.12379807,
-            "Operator": null,
-            "Terminal": "Domestic",
-            "AC": "A321",
-            "Type": "DOM",
-            "Priority": 5
-        },
-        "101": {
-            "lat": -27.381,
-            "lon": 153.12457778,
-            "Operator": null,
-            "Terminal": "Domestic",
-            "AC": "A321",
-            "Type": "DOM",
-            "Priority": 5
-        },
-        "102": {
-            "lat": -27.38063056,
-            "lon": 153.12478889,
-            "Operator": null,
-            "Terminal": "Domestic",
-            "AC": "A321",
-            "Type": "DOM",
-            "Priority": 5
-        },
-        "103": {
-            "lat": -27.38025833,
-            "lon": 153.12499722,
-            "Operator": null,
-            "Terminal": "Domestic",
-            "AC": "A321",
-            "Type": "DOM",
-            "Priority": 5
-        },
-        "108": {
-            "lat": -27.38035278,
-            "lon": 153.12539444,
-            "Operator": null,
-            "Terminal": "Domestic",
-            "AC": "A321",
-            "Type": "DOM",
-            "Priority": 5
-        },
-        "109": {
-            "lat": -27.38069444,
-            "lon": 153.12519722,
-            "Operator": null,
-            "Terminal": "Domestic",
-            "AC": "A321",
-            "Type": "DOM",
-            "Priority": 5
-        },
-        "110": {
-            "lat": -27.38103611,
-            "lon": 153.12500278,
-            "Operator": null,
-            "Terminal": "Domestic",
-            "AC": "A321",
-            "Type": "DOM",
-            "Priority": 5
-        },
-        "111": {
-            "lat": -27.38137778,
-            "lon": 153.12480833,
-            "Operator": null,
-            "Terminal": "Domestic",
-            "AC": "A321",
-            "Type": "DOM",
-            "Priority": 5
-        },
-        "112": {
-            "lat": -27.38171944,
-            "lon": 153.12461111,
-            "Operator": null,
-            "Terminal": "Domestic",
-            "AC": "A321",
-            "Type": "DOM",
-            "Priority": 5
-        },
-        "E10": {
-            "lat": -27.37071389,
-            "lon": 153.13147778,
-            "Operator": null,
-            "Terminal": null,
-            "AC": "B738",
-            "Type": null,
-            "Priority": 5
-        },
-        "E11": {
-            "lat": -27.36913889,
-            "lon": 153.13026389,
-            "Operator": null,
-            "Terminal": null,
-            "AC": "B738",
-            "Type": null,
-            "Priority": 5
-        },
-        "E12": {
-            "lat": -27.36853889,
-            "lon": 153.12980278,
-            "Operator": null,
-            "Terminal": null,
-            "AC": "B738",
-            "Type": null,
-            "Priority": 5
-        },
-        "E13": {
-            "lat": -27.36787778,
-            "lon": 153.12929444,
-            "Operator": null,
-            "Terminal": null,
-            "AC": "B738",
-            "Type": null,
-            "Priority": 5
-        },
-        "E14": {
-            "lat": -27.36615556,
-            "lon": 153.12796944,
-            "Operator": null,
-            "Terminal": null,
-            "AC": "B738",
-            "Type": null,
-            "Priority": 5
-        },
-        "E14A": {
-            "lat": -27.36578611,
-            "lon": 153.12768611,
-            "Operator": null,
-            "Terminal": null,
-            "AC": "B738",
-            "Type": null,
-            "Priority": 5
-        },
-        "E14B": {
-            "lat": -27.36541944,
-            "lon": 153.12740278,
-            "Operator": null,
-            "Terminal": null,
-            "AC": "B738",
-            "Type": null,
-            "Priority": 5
-        },
-        "ER15": {
-            "lat": -27.37235833,
-            "lon": 153.12747778,
-            "Operator": null,
-            "Terminal": null,
-            "AC": "E190",
-            "Type": null,
-            "Priority": 5
-        },
-        "ER16": {
-            "lat": -27.37326667,
-            "lon": 153.12947222,
-            "Operator": null,
-            "Terminal": null,
-            "AC": "E190",
-            "Type": null,
-            "Priority": 5
-        },
-        "G2": {
-            "lat": -27.37476944,
-            "lon": 153.12603056,
-            "Operator": null,
-            "Terminal": "GA",
-            "AC": "F70",
-            "Type": null,
-            "Priority": 5
-        },
-        "G3": {
-            "lat": -27.37449722,
-            "lon": 153.12618611,
-            "Operator": null,
-            "Terminal": "GA",
-            "AC": "F70",
-            "Type": null,
-            "Priority": 5
-        },
-        "G4": {
-            "lat": -27.37423889,
-            "lon": 153.12638056,
-            "Operator": null,
-            "Terminal": "GA",
-            "AC": "F100",
-            "Type": null,
-            "Priority": 5
-        },
-        "G5": {
-            "lat": -27.37395556,
-            "lon": 153.12654722,
-            "Operator": null,
-            "Terminal": "GA",
-            "AC": "F100",
-            "Type": null,
-            "Priority": 5
-        },
-        "G6": {
-            "lat": -27.37366944,
-            "lon": 153.12670833,
-            "Operator": null,
-            "Terminal": "GA",
-            "AC": "F100",
-            "Type": null,
-            "Priority": 5
-        },
-        "G7": {
-            "lat": -27.37327222,
-            "lon": 153.12568889,
-            "Operator": null,
-            "Terminal": "GA",
-            "AC": "DH8C",
-            "Type": null,
-            "Priority": 5
-        },
-        "G8": {
-            "lat": -27.37312222,
-            "lon": 153.12537222,
-            "Operator": null,
-            "Terminal": "GA",
-            "AC": "DH8C",
-            "Type": null,
-            "Priority": 5
-        },
-        "G9": {
-            "lat": -27.37297778,
-            "lon": 153.12505,
-            "Operator": null,
-            "Terminal": "GA",
-            "AC": "DH8C",
-            "Type": null,
-            "Priority": 5
-        },
-        "G10": {
-            "lat": -27.37283056,
-            "lon": 153.12473056,
-            "Operator": null,
-            "Terminal": "GA",
-            "AC": "DH8C",
-            "Type": null,
-            "Priority": 5
-        },
-        "G11": {
-            "lat": -27.37269722,
-            "lon": 153.12443611,
-            "Operator": null,
-            "Terminal": "GA",
-            "AC": "DH8C",
-            "Type": null,
-            "Priority": 5
-        },
-        "G12": {
-            "lat": -27.37335833,
-            "lon": 153.12425556,
-            "Operator": null,
-            "Terminal": "GA",
-            "AC": "DH8C",
-            "Type": null,
-            "Priority": 5
-        },
-        "G13": {
-            "lat": -27.37354167,
-            "lon": 153.12465278,
-            "Operator": null,
-            "Terminal": "GA",
-            "AC": "DH8C",
-            "Type": null,
-            "Priority": 5
-        },
-        "G14": {
-            "lat": -27.37373889,
-            "lon": 153.1252,
-            "Operator": null,
-            "Terminal": "GA",
-            "AC": "SF34",
-            "Type": null,
-            "Priority": 5
-        },
-        "G15": {
-            "lat": -27.37385278,
-            "lon": 153.12545278,
-            "Operator": null,
-            "Terminal": "GA",
-            "AC": "SF34",
-            "Type": null,
-            "Priority": 5
-        },
-        "G16": {
-            "lat": -27.37386389,
-            "lon": 153.12533333,
-            "Operator": null,
-            "Terminal": "GA",
-            "AC": "SF34",
-            "Type": null,
-            "Priority": 5
-        },
-        "G17": {
-            "lat": -27.37373333,
-            "lon": 153.12504722,
-            "Operator": null,
-            "Terminal": "GA",
-            "AC": "SF34",
-            "Type": null,
-            "Priority": 5
-        },
-        "G18": {
-            "lat": -27.37348611,
-            "lon": 153.12450278,
-            "Operator": null,
-            "Terminal": "GA",
-            "AC": "SF34",
-            "Type": null,
-            "Priority": 5
-        },
-        "G19": {
-            "lat": -27.37383333,
-            "lon": 153.12359167,
-            "Operator": null,
-            "Terminal": "GA",
-            "AC": "SF34",
-            "Type": null,
-            "Priority": 5
-        },
-        "G20": {
-            "lat": -27.37394444,
-            "lon": 153.12383889,
-            "Operator": null,
-            "Terminal": "GA",
-            "AC": "SF34",
-            "Type": null,
-            "Priority": 5
-        },
-        "G21": {
-            "lat": -27.37406667,
-            "lon": 153.12410833,
-            "Operator": null,
-            "Terminal": "GA",
-            "AC": "SF34",
-            "Type": null,
-            "Priority": 5
-        },
-        "G22": {
-            "lat": -27.37418889,
-            "lon": 153.124375,
-            "Operator": null,
-            "Terminal": "GA",
-            "AC": "SF34",
-            "Type": null,
-            "Priority": 5
-        },
-        "G23": {
-            "lat": -27.37431389,
-            "lon": 153.12464167,
-            "Operator": null,
-            "Terminal": "GA",
-            "AC": "SF34",
-            "Type": null,
-            "Priority": 5
-        },
-        "G23A": {
-            "lat": -27.37443333,
-            "lon": 153.12490833,
-            "Operator": null,
-            "Terminal": "GA",
-            "AC": "SF34",
-            "Type": null,
-            "Priority": 5
-        },
-        "G23B": {
-            "lat": -27.37455556,
-            "lon": 153.12517778,
-            "Operator": null,
-            "Terminal": "GA",
-            "AC": "SF34",
-            "Type": null,
-            "Priority": 5
-        },
-        "G24": {
-            "lat": -27.37369444,
-            "lon": 153.12338889,
-            "Operator": null,
-            "Terminal": "GA",
-            "AC": "B350",
-            "Type": null,
-            "Priority": 5
-        },
-        "G25": {
-            "lat": -27.37357778,
-            "lon": 153.12329167,
-            "Operator": null,
-            "Terminal": "GA",
-            "AC": "B350",
-            "Type": null,
-            "Priority": 5
-        },
-        "G26": {
-            "lat": -27.3734,
-            "lon": 153.12348333,
-            "Operator": null,
-            "Terminal": "GA",
-            "AC": "B350",
-            "Type": null,
-            "Priority": 5
-        },
-        "G27": {
-            "lat": -27.37328611,
-            "lon": 153.1237,
-            "Operator": null,
-            "Terminal": "GA",
-            "AC": "B350",
-            "Type": null,
-            "Priority": 5
-        },
-        "L1": {
-            "lat": -27.41970278,
-            "lon": 153.098675,
-            "Operator": null,
-            "Terminal": "Cargo",
-            "AC": "A388",
-            "Type": "FRT",
-            "Priority": 1
-        },
-        "L1A": {
-            "lat": -27.41971667,
-            "lon": 153.09838333,
-            "Operator": null,
-            "Terminal": "Cargo",
-            "AC": "A321",
-            "Type": "FRT",
-            "Priority": 1
-        },
-        "L1B": {
-            "lat": -27.41939167,
-            "lon": 153.09865,
-            "Operator": null,
-            "Terminal": "Cargo",
-            "AC": "A321",
-            "Type": "FRT",
-            "Priority": 1
-        },
-        "L1C": {
-            "lat": -27.41964722,
-            "lon": 153.09832222,
-            "Operator": null,
-            "Terminal": "Cargo",
-            "AC": "A321",
-            "Type": "FRT",
-            "Priority": 1
-        },
-        "L2": {
-            "lat": -27.41915556,
-            "lon": 153.09931389,
-            "Operator": null,
-            "Terminal": "Cargo",
-            "AC": "A388",
-            "Type": "FRT",
-            "Priority": 1
-        },
-        "L2A": {
-            "lat": -27.41911944,
-            "lon": 153.09896944,
-            "Operator": null,
-            "Terminal": "Cargo",
-            "AC": "A321",
-            "Type": "FRT",
-            "Priority": 1
-        },
-        "L2B": {
-            "lat": -27.41884722,
-            "lon": 153.09928889,
-            "Operator": null,
-            "Terminal": "Cargo",
-            "AC": "A321",
-            "Type": "FRT",
-            "Priority": 1
-        },
-        "L3": {
-            "lat": -27.41861111,
-            "lon": 153.09995278,
-            "Operator": null,
-            "Terminal": "Cargo",
-            "AC": "A388",
-            "Type": "FRT",
-            "Priority": 1
-        },
-        "L3A": {
-            "lat": -27.418575,
-            "lon": 153.09960833,
-            "Operator": null,
-            "Terminal": "Cargo",
-            "AC": "A321",
-            "Type": "FRT",
-            "Priority": 1
-        },
-        "L3B": {
-            "lat": -27.4183,
-            "lon": 153.09993056,
-            "Operator": null,
-            "Terminal": "Cargo",
-            "AC": "A321",
-            "Type": "FRT",
-            "Priority": 1
-        },
-        "L4": {
-            "lat": -27.41806389,
-            "lon": 153.10059444,
-            "Operator": null,
-            "Terminal": "Cargo",
-            "AC": "A388",
-            "Type": "FRT",
-            "Priority": 1
-        },
-        "L4A": {
-            "lat": -27.41802778,
-            "lon": 153.10024722,
-            "Operator": null,
-            "Terminal": "Cargo",
-            "AC": "A321",
-            "Type": "FRT",
-            "Priority": 1
-        },
-        "L4B": {
-            "lat": -27.41780278,
-            "lon": 153.10062222,
-            "Operator": null,
-            "Terminal": "Cargo",
-            "AC": "A321",
-            "Type": "FRT",
-            "Priority": 1
-        },
-        "L4C": {
-            "lat": -27.41773611,
-            "lon": 153.10056111,
-            "Operator": null,
-            "Terminal": "Cargo",
-            "AC": "A321",
-            "Type": "FRT",
-            "Priority": 1
-        },
-        "L5": {
-            "lat": -27.417275,
-            "lon": 153.10175,
-            "Operator": null,
-            "Terminal": "Cargo",
-            "AC": "GL7T",
-            "Type": "FRT",
-            "Priority": 1
-        },
-        "P1": {
-            "lat": -27.41378611,
-            "lon": 153.09734444,
-            "Operator": null,
-            "Terminal": "South Apron",
-            "AC": "A320",
-            "Type": "FRT",
-            "Priority": 5
-        },
-        "P2": {
-            "lat": -27.414175,
-            "lon": 153.096875,
-            "Operator": null,
-            "Terminal": "South Apron",
-            "AC": "A320",
-            "Type": "FRT",
-            "Priority": 5
-        },
-        "P3": {
-            "lat": -27.41452778,
-            "lon": 153.09645278,
-            "Operator": null,
-            "Terminal": "South Apron",
-            "AC": "F100",
-            "Type": "FRT",
-            "Priority": 5
-        },
-        "P4": {
-            "lat": -27.414375,
-            "lon": 153.09623333,
-            "Operator": null,
-            "Terminal": "South Apron",
-            "AC": "A320",
-            "Type": "FRT",
-            "Priority": 5
-        },
-        "P7": {
-            "lat": -27.41573056,
-            "lon": 153.09805833,
-            "Operator": null,
-            "Terminal": "South Apron",
-            "AC": "B752",
-            "Type": "FRT",
-            "Priority": 5
-        },
-        "P7B": {
-            "lat": -27.41597222,
-            "lon": 153.097775,
-            "Operator": null,
-            "Terminal": "South Apron",
-            "AC": "B752",
-            "Type": "FRT",
-            "Priority": 5
-        },
-        "P8": {
-            "lat": -27.41303889,
-            "lon": 153.09820833,
-            "Operator": null,
-            "Terminal": "South Apron",
-            "AC": "B738",
-            "Type": "FRT",
-            "Priority": 5
-        },
-        "P9": {
-            "lat": -27.41262778,
-            "lon": 153.09868611,
-            "Operator": null,
-            "Terminal": "South Apron",
-            "AC": "B738",
-            "Type": "FRT",
-            "Priority": 5
-        },
-        "P10": {
-            "lat": -27.41221944,
-            "lon": 153.09916667,
-            "Operator": null,
-            "Terminal": "South Apron",
-            "AC": "B738",
-            "Type": "FRT",
-            "Priority": 5
-        },
-        "P11": {
-            "lat": -27.41181111,
-            "lon": 153.09964444,
-            "Operator": null,
-            "Terminal": "South Apron",
-            "AC": "B738",
-            "Type": "FRT",
-            "Priority": 5
-        },
-        "P12": {
-            "lat": -27.4114,
-            "lon": 153.100125,
-            "Operator": null,
-            "Terminal": "South Apron",
-            "AC": "B738",
-            "Type": "FRT",
-            "Priority": 5
-        },
-        "P13": {
-            "lat": -27.41099167,
-            "lon": 153.10060556,
-            "Operator": null,
-            "Terminal": "South Apron",
-            "AC": "B738",
-            "Type": "FRT",
-            "Priority": 5
-        },
-        "P14": {
-            "lat": -27.41058333,
-            "lon": 153.10108333,
-            "Operator": null,
-            "Terminal": "South Apron",
-            "AC": "B738",
-            "Type": "FRT",
-            "Priority": 5
-        },
-        "P15": {
-            "lat": -27.41017222,
-            "lon": 153.10156389,
-            "Operator": null,
-            "Terminal": "South Apron",
-            "AC": "B738",
-            "Type": "FRT",
-            "Priority": 5
-        },
-        "P16": {
-            "lat": -27.40976389,
-            "lon": 153.10204167,
-            "Operator": null,
-            "Terminal": "South Apron",
-            "AC": "B738",
-            "Type": "FRT",
-            "Priority": 5
-        },
-        "P16A": {
-            "lat": -27.40993333,
-            "lon": 153.10171944,
-            "Operator": null,
-            "Terminal": "South Apron",
-            "AC": "B744",
-            "Type": "FRT",
-            "Priority": 5
-        },
-        "P18": {
-            "lat": -27.41023056,
-            "lon": 153.10361944,
-            "Operator": null,
-            "Terminal": "South Apron",
-            "AC": "B744",
-            "Type": "FRT",
-            "Priority": 5
-        },
         "R1": {
             "lat": -27.36359444,
             "lon": 153.12989167,
@@ -1631,7 +20,8 @@
             "Terminal": "North Remote Apron",
             "AC": "B738",
             "Type": null,
-            "Priority": 5
+            "Priority": 5,
+            "Navigraph": "R1"
         },
         "R2": {
             "lat": -27.36330833,
@@ -1640,7 +30,8 @@
             "Terminal": "North Remote Apron",
             "AC": "B738",
             "Type": null,
-            "Priority": 5
+            "Priority": 5,
+            "Navigraph": "R2"
         },
         "R3": {
             "lat": -27.36286944,
@@ -1649,7 +40,8 @@
             "Terminal": "North Remote Apron",
             "AC": "B738",
             "Type": null,
-            "Priority": 5
+            "Priority": 5,
+            "Navigraph": "R3"
         },
         "R4": {
             "lat": -27.36258611,
@@ -1658,7 +50,8 @@
             "Terminal": "North Remote Apron",
             "AC": "B738",
             "Type": null,
-            "Priority": 5
+            "Priority": 5,
+            "Navigraph": "R4"
         },
         "R5": {
             "lat": -27.36220833,
@@ -1667,7 +60,8 @@
             "Terminal": "North Remote Apron",
             "AC": "B738",
             "Type": null,
-            "Priority": 5
+            "Priority": 5,
+            "Navigraph": "R5"
         },
         "R6": {
             "lat": -27.36241944,
@@ -1676,7 +70,8 @@
             "Terminal": "North Remote Apron",
             "AC": "B738",
             "Type": null,
-            "Priority": 5
+            "Priority": 5,
+            "Navigraph": "R6"
         },
         "R7": {
             "lat": -27.3623,
@@ -1685,7 +80,8 @@
             "Terminal": "North Remote Apron",
             "AC": "B738",
             "Type": null,
-            "Priority": 5
+            "Priority": 5,
+            "Navigraph": "R7"
         },
         "R8": {
             "lat": -27.36218056,
@@ -1694,7 +90,1798 @@
             "Terminal": "North Remote Apron",
             "AC": "B738",
             "Type": null,
-            "Priority": 5
+            "Priority": 5,
+            "Navigraph": "R8"
+        },
+        "E10": {
+            "lat": -27.37071389,
+            "lon": 153.13147778,
+            "Operator": null,
+            "Terminal": null,
+            "AC": "B738",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "E10"
+        },
+        "E11": {
+            "lat": -27.36913889,
+            "lon": 153.13026389,
+            "Operator": null,
+            "Terminal": null,
+            "AC": "B738",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "E11"
+        },
+        "E12": {
+            "lat": -27.36853889,
+            "lon": 153.12980278,
+            "Operator": null,
+            "Terminal": null,
+            "AC": "B738",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "E12"
+        },
+        "E13": {
+            "lat": -27.36787778,
+            "lon": 153.12929444,
+            "Operator": null,
+            "Terminal": null,
+            "AC": "B738",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "E13"
+        },
+        "E14": {
+            "lat": -27.36615556,
+            "lon": 153.12796944,
+            "Operator": null,
+            "Terminal": null,
+            "AC": "B738",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "E14"
+        },
+        "E14A": {
+            "lat": -27.36578611,
+            "lon": 153.12768611,
+            "Operator": null,
+            "Terminal": null,
+            "AC": "B738",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "E14A"
+        },
+        "E14B": {
+            "lat": -27.36541944,
+            "lon": 153.12740278,
+            "Operator": null,
+            "Terminal": null,
+            "AC": "B738",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "E14B"
+        },
+        "ER15": {
+            "lat": -27.37235833,
+            "lon": 153.12747778,
+            "Operator": null,
+            "Terminal": null,
+            "AC": "E190",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "ER15"
+        },
+        "ER16": {
+            "lat": -27.37326667,
+            "lon": 153.12947222,
+            "Operator": null,
+            "Terminal": null,
+            "AC": "E190",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "ER16"
+        },
+        "G10": {
+            "lat": -27.37283056,
+            "lon": 153.12473056,
+            "Operator": null,
+            "Terminal": "GA",
+            "AC": "DH8C",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "G10"
+        },
+        "G11": {
+            "lat": -27.37269722,
+            "lon": 153.12443611,
+            "Operator": null,
+            "Terminal": "GA",
+            "AC": "DH8C",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "G11"
+        },
+        "G12": {
+            "lat": -27.37335833,
+            "lon": 153.12425556,
+            "Operator": null,
+            "Terminal": "GA",
+            "AC": "DH8C",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "G12"
+        },
+        "G13": {
+            "lat": -27.37354167,
+            "lon": 153.12465278,
+            "Operator": null,
+            "Terminal": "GA",
+            "AC": "DH8C",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "G13"
+        },
+        "G14": {
+            "lat": -27.37373889,
+            "lon": 153.1252,
+            "Operator": null,
+            "Terminal": "GA",
+            "AC": "SF34",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "G14"
+        },
+        "G15": {
+            "lat": -27.37385278,
+            "lon": 153.12545278,
+            "Operator": null,
+            "Terminal": "GA",
+            "AC": "SF34",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "G15"
+        },
+        "G16": {
+            "lat": -27.37386389,
+            "lon": 153.12533333,
+            "Operator": null,
+            "Terminal": "GA",
+            "AC": "SF34",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "G16"
+        },
+        "G17": {
+            "lat": -27.37373333,
+            "lon": 153.12504722,
+            "Operator": null,
+            "Terminal": "GA",
+            "AC": "SF34",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "G17"
+        },
+        "G18": {
+            "lat": -27.37348611,
+            "lon": 153.12450278,
+            "Operator": null,
+            "Terminal": "GA",
+            "AC": "SF34",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "G18"
+        },
+        "G19": {
+            "lat": -27.37383333,
+            "lon": 153.12359167,
+            "Operator": null,
+            "Terminal": "GA",
+            "AC": "SF34",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "G19"
+        },
+        "G2": {
+            "lat": -27.37476944,
+            "lon": 153.12603056,
+            "Operator": null,
+            "Terminal": "GA",
+            "AC": "F70",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "G2"
+        },
+        "G20": {
+            "lat": -27.37394444,
+            "lon": 153.12383889,
+            "Operator": null,
+            "Terminal": "GA",
+            "AC": "SF34",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "G20"
+        },
+        "G21": {
+            "lat": -27.37406667,
+            "lon": 153.12410833,
+            "Operator": null,
+            "Terminal": "GA",
+            "AC": "SF34",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "G21"
+        },
+        "G22": {
+            "lat": -27.37418889,
+            "lon": 153.124375,
+            "Operator": null,
+            "Terminal": "GA",
+            "AC": "SF34",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "G22"
+        },
+        "G23": {
+            "lat": -27.37431389,
+            "lon": 153.12464167,
+            "Operator": null,
+            "Terminal": "GA",
+            "AC": "SF34",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "G23"
+        },
+        "G23A": {
+            "lat": -27.37443333,
+            "lon": 153.12490833,
+            "Operator": null,
+            "Terminal": "GA",
+            "AC": "SF34",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "G23A"
+        },
+        "G23B": {
+            "lat": -27.37455556,
+            "lon": 153.12517778,
+            "Operator": null,
+            "Terminal": "GA",
+            "AC": "SF34",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "G23B"
+        },
+        "G24": {
+            "lat": -27.37369444,
+            "lon": 153.12338889,
+            "Operator": null,
+            "Terminal": "GA",
+            "AC": "B350",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "G24"
+        },
+        "G25": {
+            "lat": -27.37357778,
+            "lon": 153.12329167,
+            "Operator": null,
+            "Terminal": "GA",
+            "AC": "B350",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "G25"
+        },
+        "G26": {
+            "lat": -27.3734,
+            "lon": 153.12348333,
+            "Operator": null,
+            "Terminal": "GA",
+            "AC": "B350",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "G26"
+        },
+        "G27": {
+            "lat": -27.37328611,
+            "lon": 153.1237,
+            "Operator": null,
+            "Terminal": "GA",
+            "AC": "B350",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "G27"
+        },
+        "G3": {
+            "lat": -27.37449722,
+            "lon": 153.12618611,
+            "Operator": null,
+            "Terminal": "GA",
+            "AC": "F70",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "G3"
+        },
+        "G4": {
+            "lat": -27.37423889,
+            "lon": 153.12638056,
+            "Operator": null,
+            "Terminal": "GA",
+            "AC": "F100",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "G4"
+        },
+        "G5": {
+            "lat": -27.37395556,
+            "lon": 153.12654722,
+            "Operator": null,
+            "Terminal": "GA",
+            "AC": "F100",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "G5"
+        },
+        "G6": {
+            "lat": -27.37366944,
+            "lon": 153.12670833,
+            "Operator": null,
+            "Terminal": "GA",
+            "AC": "F100",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "G6"
+        },
+        "G7": {
+            "lat": -27.37327222,
+            "lon": 153.12568889,
+            "Operator": null,
+            "Terminal": "GA",
+            "AC": "DH8C",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "G7"
+        },
+        "G8": {
+            "lat": -27.37312222,
+            "lon": 153.12537222,
+            "Operator": null,
+            "Terminal": "GA",
+            "AC": "DH8C",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "G8"
+        },
+        "G9": {
+            "lat": -27.37297778,
+            "lon": 153.12505,
+            "Operator": null,
+            "Terminal": "GA",
+            "AC": "DH8C",
+            "Type": null,
+            "Priority": 5,
+            "Navigraph": "G9"
+        },
+        "1A": {
+            "lat": -27.38131389,
+            "lon": 153.12254722,
+            "Operator": "QLK, *",
+            "Terminal": "Domestic",
+            "AC": "DH8D",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "1A"
+        },
+        "1B": {
+            "lat": -27.38116111,
+            "lon": 153.12218889,
+            "Operator": "QLK, *",
+            "Terminal": "Domestic",
+            "AC": "DH8D",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "1B"
+        },
+        "1C": {
+            "lat": -27.381,
+            "lon": 153.12181667,
+            "Operator": "QLK, *",
+            "Terminal": "Domestic",
+            "AC": "DH8D",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "1C"
+        },
+        "1D": {
+            "lat": -27.38102778,
+            "lon": 153.12138056,
+            "Operator": "QLK, *",
+            "Terminal": "Domestic",
+            "AC": "DH8D",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "1C"
+        },
+        "3": {
+            "lat": -27.381275,
+            "lon": 153.12099722,
+            "Operator": "QLK, *",
+            "Terminal": "Domestic",
+            "AC": "DH8D",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "3"
+        },
+        "4": {
+            "lat": -27.38166389,
+            "lon": 153.12123889,
+            "Operator": "QLK, *",
+            "Terminal": "Domestic",
+            "AC": "DH8D",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "4"
+        },
+        "5": {
+            "lat": -27.3829445,
+            "lon": 153.12095084,
+            "Operator": "QLK, *",
+            "Terminal": "Domestic",
+            "AC": "DH8D",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "5"
+        },
+        "5A": {
+            "lat": -27.38265833,
+            "lon": 153.12115833,
+            "Operator": "QLK, *",
+            "Terminal": "Domestic",
+            "AC": "DH8D",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "5"
+        },
+        "5B": {
+            "lat": -27.38232222,
+            "lon": 153.12135,
+            "Operator": "QLK, *",
+            "Terminal": "Domestic",
+            "AC": "DH8D",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "5B"
+        },
+        "6": {
+            "lat": -27.38288056,
+            "lon": 153.12133056,
+            "Operator": "QLK, *",
+            "Terminal": "Domestic",
+            "AC": "DH8D",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "6"
+        },
+        "15": {
+            "lat": -27.38167778,
+            "lon": 153.12381944,
+            "Operator": "QFA, *",
+            "Terminal": "Domestic",
+            "AC": "A321",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "15"
+        },
+        "15A": {
+            "lat": -27.38149167,
+            "lon": 153.123475,
+            "Operator": "QFA, *",
+            "Terminal": "Domestic",
+            "AC": "A321",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "15A"
+        },
+        "15B": {
+            "lat": -27.38126944,
+            "lon": 153.12310556,
+            "Operator": "QFA, *",
+            "Terminal": "Domestic",
+            "AC": "B738",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "15B"
+        },
+        "15C": {
+            "lat": -27.38155833,
+            "lon": 153.123825,
+            "Operator": "QFA, *",
+            "Terminal": "Domestic",
+            "AC": "A332",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "15C"
+        },
+        "16": {
+            "lat": -27.38253056,
+            "lon": 153.12178333,
+            "Operator": "QFA, *",
+            "Terminal": "Domestic",
+            "AC": "B738",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "16"
+        },
+        "17": {
+            "lat": -27.38248056,
+            "lon": 153.12218889,
+            "Operator": "QFA, *",
+            "Terminal": "Domestic",
+            "AC": "B738",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "17"
+        },
+        "18": {
+            "lat": -27.38263333,
+            "lon": 153.12251667,
+            "Operator": "QFA, *",
+            "Terminal": "Domestic",
+            "AC": "B738",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "18"
+        },
+        "19": {
+            "lat": -27.38291389,
+            "lon": 153.12271389,
+            "Operator": "QFA, *",
+            "Terminal": "Domestic",
+            "AC": "B738",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "19"
+        },
+        "19B": {
+            "lat": -27.38265556,
+            "lon": 153.12311389,
+            "Operator": "QFA, *",
+            "Terminal": "Domestic",
+            "AC": "B738",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "19B"
+        },
+        "20": {
+            "lat": -27.38324722,
+            "lon": 153.12273611,
+            "Operator": "QFA, *",
+            "Terminal": "Domestic",
+            "AC": "A332",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "20"
+        },
+        "20B": {
+            "lat": -27.38340833,
+            "lon": 153.12324167,
+            "Operator": "QFA, *",
+            "Terminal": "Domestic",
+            "AC": "B738",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "20B"
+        },
+        "21": {
+            "lat": -27.38358333,
+            "lon": 153.122525,
+            "Operator": "QFA, *",
+            "Terminal": "Domestic",
+            "AC": "B738",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "21"
+        },
+        "22": {
+            "lat": -27.38380278,
+            "lon": 153.12129167,
+            "Operator": "QFA, *",
+            "Terminal": "Domestic",
+            "AC": "A321",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "22"
+        },
+        "23": {
+            "lat": -27.38430833,
+            "lon": 153.12133611,
+            "Operator": "QFA, *",
+            "Terminal": "Domestic",
+            "AC": "A321",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "23"
+        },
+        "24": {
+            "lat": -27.38467222,
+            "lon": 153.12119167,
+            "Operator": "QFA, *",
+            "Terminal": "Domestic",
+            "AC": "B744",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "24"
+        },
+        "25": {
+            "lat": -27.38530278,
+            "lon": 153.12115278,
+            "Operator": "QFA, QLK, JST, *",
+            "Terminal": "Domestic",
+            "AC": "A321",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "25"
+        },
+        "25B": {
+            "lat": -27.38551389,
+            "lon": 153.12165278,
+            "Operator": "QFA, QLK, JST, *",
+            "Terminal": "Domestic",
+            "AC": "B738",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "25"
+        },
+        "26": {
+            "lat": -27.38561111,
+            "lon": 153.12228333,
+            "Operator": null,
+            "Terminal": "Domestic",
+            "AC": "A321",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "26"
+        },
+        "27": {
+            "lat": -27.38576389,
+            "lon": 153.12268056,
+            "Operator": null,
+            "Terminal": "Domestic",
+            "AC": "A321",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "27"
+        },
+        "28": {
+            "lat": -27.38608889,
+            "lon": 153.12248333,
+            "Operator": null,
+            "Terminal": "Domestic",
+            "AC": "A321",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "28"
+        },
+        "29": {
+            "lat": -27.38641389,
+            "lon": 153.1223,
+            "Operator": null,
+            "Terminal": "Domestic",
+            "AC": "A321",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "29"
+        },
+        "30": {
+            "lat": -27.38673611,
+            "lon": 153.12214167,
+            "Operator": null,
+            "Terminal": "Domestic",
+            "AC": "A321",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "30"
+        },
+        "31": {
+            "lat": -27.38707222,
+            "lon": 153.121925,
+            "Operator": null,
+            "Terminal": "Domestic",
+            "AC": "A321",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "31"
+        },
+        "32": {
+            "lat": -27.38683333,
+            "lon": 153.12161667,
+            "Operator": null,
+            "Terminal": "Domestic",
+            "AC": "A321",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "32"
+        },
+        "38": {
+            "lat": -27.38610556,
+            "lon": 153.12068611,
+            "Operator": "JST, VOZ, *",
+            "Terminal": "Domestic",
+            "AC": "A321",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "38"
+        },
+        "38B": {
+            "lat": -27.38646389,
+            "lon": 153.12116944,
+            "Operator": "JST, VOZ, *",
+            "Terminal": "Domestic",
+            "AC": "B738",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "38B"
+        },
+        "39": {
+            "lat": -27.38649444,
+            "lon": 153.120325,
+            "Operator": "VOZ, JST, *",
+            "Terminal": "Domestic",
+            "AC": "A321/B738",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "39"
+        },
+        "40A": {
+            "lat": -27.38681389,
+            "lon": 153.12002778,
+            "Operator": "VOZ, *",
+            "Terminal": "Domestic",
+            "AC": "B738",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "40A"
+        },
+        "40B": {
+            "lat": -27.38706111,
+            "lon": 153.11988333,
+            "Operator": "VOZ, *",
+            "Terminal": "Domestic",
+            "AC": "A321",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "40B"
+        },
+        "41": {
+            "lat": -27.38708333,
+            "lon": 153.11941111,
+            "Operator": "VOZ, *",
+            "Terminal": "Domestic",
+            "AC": "B738",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "41"
+        },
+        "41B": {
+            "lat": -27.38772778,
+            "lon": 153.11964167,
+            "Operator": "VOZ, *",
+            "Terminal": "Domestic",
+            "AC": "B738",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "41B"
+        },
+        "43": {
+            "lat": -27.38805278,
+            "lon": 153.11994167,
+            "Operator": "VOZ, *",
+            "Terminal": "Domestic",
+            "AC": "B738",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "43"
+        },
+        "44A": {
+            "lat": -27.38838611,
+            "lon": 153.11993611,
+            "Operator": "VOZ, *",
+            "Terminal": "Domestic",
+            "AC": "B738",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "44A"
+        },
+        "44B": {
+            "lat": -27.38873056,
+            "lon": 153.11988056,
+            "Operator": "VOZ, *",
+            "Terminal": "Domestic",
+            "AC": "A321",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "44B"
+        },
+        "45A": {
+            "lat": -27.38880278,
+            "lon": 153.11956111,
+            "Operator": "VOZ, *",
+            "Terminal": "Domestic",
+            "AC": "B738",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "45A"
+        },
+        "46": {
+            "lat": -27.38867222,
+            "lon": 153.11919444,
+            "Operator": "VOZ, *",
+            "Terminal": "Domestic",
+            "AC": "B738",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "46"
+        },
+        "47": {
+            "lat": -27.38855556,
+            "lon": 153.11885,
+            "Operator": "VOZ, *",
+            "Terminal": "Domestic",
+            "AC": "B738",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "47"
+        },
+        "48": {
+            "lat": -27.388325,
+            "lon": 153.11858889,
+            "Operator": "VOZ, *",
+            "Terminal": "Domestic",
+            "AC": "B738",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "48"
+        },
+        "49": {
+            "lat": -27.38799167,
+            "lon": 153.11845833,
+            "Operator": "VOZ, *",
+            "Terminal": "Domestic",
+            "AC": "E190",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "49"
+        },
+        "50": {
+            "lat": -27.38768333,
+            "lon": 153.11865833,
+            "Operator": "VOZ, *",
+            "Terminal": "Domestic",
+            "AC": "E190",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "50"
+        },
+        "50A": {
+            "lat": -27.38731389,
+            "lon": 153.11844444,
+            "Operator": "VOZ, *",
+            "Terminal": "Domestic",
+            "AC": "E190",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "50A"
+        },
+        "53": {
+            "lat": -27.38868333,
+            "lon": 153.11734167,
+            "Operator": "VOZ,FCA, *",
+            "Terminal": "Domestic",
+            "AC": "A321",
+            "Type": "DOM",
+            "Priority": 5,
+            "Navigraph": "53"
+        },
+        "54": {
+            "lat": -27.38902222,
+            "lon": 153.11714167,
+            "Operator": "VOZ,FCA, *",
+            "Terminal": "Domestic",
+            "AC": "A321",
+            "Type": "DOM",
+            "Priority": 5,
+            "Navigraph": "54"
+        },
+        "55": {
+            "lat": -27.38936389,
+            "lon": 153.11694722,
+            "Operator": "VOZ,FCA, *",
+            "Terminal": "Domestic",
+            "AC": "A321",
+            "Type": "DOM",
+            "Priority": 5,
+            "Navigraph": "55"
+        },
+        "56": {
+            "lat": -27.38970556,
+            "lon": 153.11675278,
+            "Operator": "VOZ,FCA, *",
+            "Terminal": "Domestic",
+            "AC": "A321",
+            "Type": "DOM",
+            "Priority": 5,
+            "Navigraph": "56"
+        },
+        "57": {
+            "lat": -27.39004722,
+            "lon": 153.11655556,
+            "Operator": "VOZ,FCA, *",
+            "Terminal": "Domestic",
+            "AC": "A321",
+            "Type": "DOM",
+            "Priority": 5,
+            "Navigraph": "57"
+        },
+        "57B": {
+            "lat": -27.39024167,
+            "lon": 153.11723611,
+            "Operator": "VOZ,FCA, *",
+            "Terminal": "Domestic",
+            "AC": "A320",
+            "Type": "DOM",
+            "Priority": 5,
+            "Navigraph": "57B"
+        },
+        "60": {
+            "lat": -27.39012222,
+            "lon": 153.11804722,
+            "Operator": "VOZ,FCA, *",
+            "Terminal": "Domestic",
+            "AC": "A321",
+            "Type": "DOM",
+            "Priority": 5,
+            "Navigraph": "60"
+        },
+        "61": {
+            "lat": -27.39029722,
+            "lon": 153.11843056,
+            "Operator": "VOZ,FCA, *",
+            "Terminal": "Domestic",
+            "AC": "A321",
+            "Type": "DOM",
+            "Priority": 5,
+            "Navigraph": "61"
+        },
+        "62": {
+            "lat": -27.39046944,
+            "lon": 153.11881389,
+            "Operator": "VOZ,FCA, *",
+            "Terminal": "Domestic",
+            "AC": "A321",
+            "Type": "DOM",
+            "Priority": 5,
+            "Navigraph": "62"
+        },
+        "63": {
+            "lat": -27.39064722,
+            "lon": 153.11919444,
+            "Operator": "VOZ,FCA, *",
+            "Terminal": "Domestic",
+            "AC": "A321",
+            "Type": "DOM",
+            "Priority": 5,
+            "Navigraph": "63"
+        },
+        "63A": {
+            "lat": -27.39029167,
+            "lon": 153.1193,
+            "Operator": "VOZ,FCA, *",
+            "Terminal": "Domestic",
+            "AC": "SF34",
+            "Type": "DOM",
+            "Priority": 5,
+            "Navigraph": "63A"
+        },
+        "64": {
+            "lat": -27.39081944,
+            "lon": 153.11957778,
+            "Operator": "VOZ,FCA, *",
+            "Terminal": "Domestic",
+            "AC": "A321",
+            "Type": "DOM",
+            "Priority": 5,
+            "Navigraph": "64"
+        },
+        "64A": {
+            "lat": -27.39053333,
+            "lon": 153.11983056,
+            "Operator": "VOZ,FCA, *",
+            "Terminal": "Domestic",
+            "AC": "SF34",
+            "Type": "DOM",
+            "Priority": 5,
+            "Navigraph": "64A"
+        },
+        "100": {
+            "lat": -27.38136944,
+            "lon": 153.12436389,
+            "Operator": null,
+            "Terminal": "Domestic",
+            "AC": "A321",
+            "Type": "DOM",
+            "Priority": 5,
+            "Navigraph": "100"
+        },
+        "100B": {
+            "lat": -27.3808533,
+            "lon": 153.12379807,
+            "Operator": null,
+            "Terminal": "Domestic",
+            "AC": "A321",
+            "Type": "DOM",
+            "Priority": 5,
+            "Navigraph": "100B"
+        },
+        "101": {
+            "lat": -27.381,
+            "lon": 153.12457778,
+            "Operator": null,
+            "Terminal": "Domestic",
+            "AC": "A321",
+            "Type": "DOM",
+            "Priority": 5,
+            "Navigraph": "101"
+        },
+        "102": {
+            "lat": -27.38063056,
+            "lon": 153.12478889,
+            "Operator": null,
+            "Terminal": "Domestic",
+            "AC": "A321",
+            "Type": "DOM",
+            "Priority": 5,
+            "Navigraph": "102"
+        },
+        "103": {
+            "lat": -27.38025833,
+            "lon": 153.12499722,
+            "Operator": null,
+            "Terminal": "Domestic",
+            "AC": "A321",
+            "Type": "DOM",
+            "Priority": 5,
+            "Navigraph": "103"
+        },
+        "108": {
+            "lat": -27.38035278,
+            "lon": 153.12539444,
+            "Operator": null,
+            "Terminal": "Domestic",
+            "AC": "A321",
+            "Type": "DOM",
+            "Priority": 5,
+            "Navigraph": "108"
+        },
+        "109": {
+            "lat": -27.38069444,
+            "lon": 153.12519722,
+            "Operator": null,
+            "Terminal": "Domestic",
+            "AC": "A321",
+            "Type": "DOM",
+            "Priority": 5,
+            "Navigraph": "109"
+        },
+        "110": {
+            "lat": -27.38103611,
+            "lon": 153.12500278,
+            "Operator": null,
+            "Terminal": "Domestic",
+            "AC": "A321",
+            "Type": "DOM",
+            "Priority": 5,
+            "Navigraph": "110"
+        },
+        "111": {
+            "lat": -27.38137778,
+            "lon": 153.12480833,
+            "Operator": null,
+            "Terminal": "Domestic",
+            "AC": "A321",
+            "Type": "DOM",
+            "Priority": 5,
+            "Navigraph": "111"
+        },
+        "112": {
+            "lat": -27.38171944,
+            "lon": 153.12461111,
+            "Operator": null,
+            "Terminal": "Domestic",
+            "AC": "A321",
+            "Type": "DOM",
+            "Priority": 5,
+            "Navigraph": "112"
+        },
+        "69": {
+            "lat": -27.39931667,
+            "lon": 153.11240278,
+            "Operator": null,
+            "Terminal": "International",
+            "AC": "B744/B773",
+            "Type": "INTL",
+            "Priority": 5,
+            "Navigraph": "69"
+        },
+        "69A": {
+            "lat": -27.39925833,
+            "lon": 153.11224167,
+            "Operator": null,
+            "Terminal": "International",
+            "AC": "A321/B739",
+            "Type": "INTL",
+            "Priority": 5,
+            "Navigraph": "69A"
+        },
+        "70": {
+            "lat": -27.3987,
+            "lon": 153.11271667,
+            "Operator": null,
+            "Terminal": "International",
+            "AC": "B744/B733",
+            "Type": "INTL",
+            "Priority": 5,
+            "Navigraph": "70"
+        },
+        "70A": {
+            "lat": -27.39880833,
+            "lon": 153.11269167,
+            "Operator": null,
+            "Terminal": "International",
+            "AC": "A321/B739",
+            "Type": "INTL",
+            "Priority": 5,
+            "Navigraph": "70A"
+        },
+        "70B": {
+            "lat": -27.39850833,
+            "lon": 153.11254444,
+            "Operator": null,
+            "Terminal": "International",
+            "AC": "A321/B739",
+            "Type": "INTL",
+            "Priority": 5,
+            "Navigraph": "70B"
+        },
+        "71": {
+            "lat": -27.39826389,
+            "lon": 153.11295278,
+            "Operator": null,
+            "Terminal": "International",
+            "AC": "A388",
+            "Type": "INTL",
+            "Priority": 5,
+            "Navigraph": "71"
+        },
+        "71A": {
+            "lat": -27.39818333,
+            "lon": 153.11280278,
+            "Operator": null,
+            "Terminal": "International",
+            "AC": "B739/A321",
+            "Type": "INTL",
+            "Priority": 5,
+            "Navigraph": "71A"
+        },
+        "71B": {
+            "lat": -27.39795278,
+            "lon": 153.11309722,
+            "Operator": null,
+            "Terminal": "International",
+            "AC": "A321/B739",
+            "Type": "INTL",
+            "Priority": 5,
+            "Navigraph": "71B"
+        },
+        "72": {
+            "lat": -27.39863056,
+            "lon": 153.11365,
+            "Operator": null,
+            "Terminal": "International",
+            "AC": "A388",
+            "Type": "INTL",
+            "Priority": 5,
+            "Navigraph": "72"
+        },
+        "72A": {
+            "lat": -27.398525,
+            "lon": 153.11368611,
+            "Operator": null,
+            "Terminal": "International",
+            "AC": "A321/B739",
+            "Type": "INTL",
+            "Priority": 5,
+            "Navigraph": "72A"
+        },
+        "72B": {
+            "lat": -27.39863889,
+            "lon": 153.11410556,
+            "Operator": null,
+            "Terminal": "International",
+            "AC": "A321/B739",
+            "Type": "INTL",
+            "Priority": 5,
+            "Navigraph": "72B"
+        },
+        "73": {
+            "lat": -27.39901667,
+            "lon": 153.11410833,
+            "Operator": "QLK, *",
+            "Terminal": "International",
+            "AC": "A388",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "73"
+        },
+        "73A": {
+            "lat": -27.39898056,
+            "lon": 153.11417222,
+            "Operator": "QLK, *",
+            "Terminal": "International",
+            "AC": "A321/B739",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "73A"
+        },
+        "73B": {
+            "lat": -27.39932222,
+            "lon": 153.11433333,
+            "Operator": "QLK, *",
+            "Terminal": "International",
+            "AC": "A321/B739",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "73B"
+        },
+        "74": {
+            "lat": -27.39969722,
+            "lon": 153.11377778,
+            "Operator": null,
+            "Terminal": "International",
+            "AC": "A388",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "74"
+        },
+        "74A": {
+            "lat": -27.39963611,
+            "lon": 153.11381667,
+            "Operator": null,
+            "Terminal": "International",
+            "AC": "A321/B739",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "74A"
+        },
+        "74B": {
+            "lat": -27.39998611,
+            "lon": 153.11397222,
+            "Operator": null,
+            "Terminal": "International",
+            "AC": "A321/B739",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "74B"
+        },
+        "75": {
+            "lat": -27.40041111,
+            "lon": 153.11334167,
+            "Operator": null,
+            "Terminal": "International",
+            "AC": "A388",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "75"
+        },
+        "75A": {
+            "lat": -27.40035278,
+            "lon": 153.11336389,
+            "Operator": null,
+            "Terminal": "International",
+            "AC": "A321/B739",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "75A"
+        },
+        "75B": {
+            "lat": -27.40072778,
+            "lon": 153.11355,
+            "Operator": null,
+            "Terminal": "International",
+            "AC": "A321/B739",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "75B"
+        },
+        "76": {
+            "lat": -27.40098611,
+            "lon": 153.11280556,
+            "Operator": null,
+            "Terminal": "International",
+            "AC": "A388",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "76"
+        },
+        "76A": {
+            "lat": -27.40094722,
+            "lon": 153.11288889,
+            "Operator": null,
+            "Terminal": "International",
+            "AC": "A321/B739",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "76A"
+        },
+        "76B": {
+            "lat": -27.40129444,
+            "lon": 153.112925,
+            "Operator": null,
+            "Terminal": "International",
+            "AC": "A320/B738",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "76B"
+        },
+        "77": {
+            "lat": -27.40158056,
+            "lon": 153.11212778,
+            "Operator": null,
+            "Terminal": "International",
+            "AC": "B744",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "77"
+        },
+        "78": {
+            "lat": -27.40218333,
+            "lon": 153.11177778,
+            "Operator": null,
+            "Terminal": "International",
+            "AC": "B744/B773",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "78"
+        },
+        "79": {
+            "lat": -27.40278333,
+            "lon": 153.11143333,
+            "Operator": "QLK, *",
+            "Terminal": "International",
+            "AC": "B744/B773",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "79"
+        },
+        "80": {
+            "lat": -27.40338889,
+            "lon": 153.11108889,
+            "Operator": null,
+            "Terminal": "International",
+            "AC": "B744/B773",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "80"
+        },
+        "81": {
+            "lat": -27.40399444,
+            "lon": 153.11075,
+            "Operator": "QLK, *",
+            "Terminal": "International",
+            "AC": "B744/B773",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "81"
+        },
+        "82": {
+            "lat": -27.40459167,
+            "lon": 153.11039722,
+            "Operator": "QLK, *",
+            "Terminal": "International",
+            "AC": "B744/B773",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "82"
+        },
+        "83": {
+            "lat": -27.40512778,
+            "lon": 153.11005833,
+            "Operator": "QLK, *",
+            "Terminal": "International",
+            "AC": "B744/B773",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "83"
+        },
+        "84": {
+            "lat": -27.40553889,
+            "lon": 153.10961667,
+            "Operator": "QLK, *",
+            "Terminal": "International",
+            "AC": "B744",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "84"
+        },
+        "85": {
+            "lat": -27.40588056,
+            "lon": 153.10900833,
+            "Operator": "QLK, *",
+            "Terminal": "International",
+            "AC": "B744/B773",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "85"
+        },
+        "86": {
+            "lat": -27.40622778,
+            "lon": 153.10835833,
+            "Operator": "QLK, *",
+            "Terminal": "International",
+            "AC": "B744/B773",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "86"
+        },
+        "86B": {
+            "lat": -27.406525,
+            "lon": 153.10804167,
+            "Operator": "QLK, *",
+            "Terminal": "International",
+            "AC": "A321/B739",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "86B"
+        },
+        "87": {
+            "lat": -27.40659167,
+            "lon": 153.10768333,
+            "Operator": null,
+            "Terminal": "International",
+            "AC": "B744/B773",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "87"
+        },
+        "87B": {
+            "lat": -27.40664167,
+            "lon": 153.10758611,
+            "Operator": null,
+            "Terminal": "International",
+            "AC": "B757",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "87B"
+        },
+        "P1": {
+            "lat": -27.41378611,
+            "lon": 153.09734444,
+            "Operator": null,
+            "Terminal": "South Apron",
+            "AC": "A320",
+            "Type": "FRT",
+            "Priority": 5,
+            "Navigraph": "P1"
+        },
+        "P2": {
+            "lat": -27.414175,
+            "lon": 153.096875,
+            "Operator": null,
+            "Terminal": "South Apron",
+            "AC": "A320",
+            "Type": "FRT",
+            "Priority": 5,
+            "Navigraph": "P2"
+        },
+        "P3": {
+            "lat": -27.41452778,
+            "lon": 153.09645278,
+            "Operator": null,
+            "Terminal": "South Apron",
+            "AC": "F100",
+            "Type": "FRT",
+            "Priority": 5,
+            "Navigraph": "P3"
+        },
+        "P4": {
+            "lat": -27.414375,
+            "lon": 153.09623333,
+            "Operator": null,
+            "Terminal": "South Apron",
+            "AC": "A320",
+            "Type": "FRT",
+            "Priority": 5,
+            "Navigraph": "P4"
+        },
+        "P7": {
+            "lat": -27.41573056,
+            "lon": 153.09805833,
+            "Operator": null,
+            "Terminal": "South Apron",
+            "AC": "B752",
+            "Type": "FRT",
+            "Priority": 5,
+            "Navigraph": "P7"
+        },
+        "P7B": {
+            "lat": -27.41597222,
+            "lon": 153.097775,
+            "Operator": null,
+            "Terminal": "South Apron",
+            "AC": "B752",
+            "Type": "FRT",
+            "Priority": 5,
+            "Navigraph": "P7B"
+        },
+        "P8": {
+            "lat": -27.41303889,
+            "lon": 153.09820833,
+            "Operator": null,
+            "Terminal": "South Apron",
+            "AC": "B738",
+            "Type": "FRT",
+            "Priority": 5,
+            "Navigraph": "P8"
+        },
+        "P9": {
+            "lat": -27.41262778,
+            "lon": 153.09868611,
+            "Operator": null,
+            "Terminal": "South Apron",
+            "AC": "B738",
+            "Type": "FRT",
+            "Priority": 5,
+            "Navigraph": "P9"
+        },
+        "P10": {
+            "lat": -27.41221944,
+            "lon": 153.09916667,
+            "Operator": null,
+            "Terminal": "South Apron",
+            "AC": "B738",
+            "Type": "FRT",
+            "Priority": 5,
+            "Navigraph": "P10"
+        },
+        "P11": {
+            "lat": -27.41181111,
+            "lon": 153.09964444,
+            "Operator": null,
+            "Terminal": "South Apron",
+            "AC": "B738",
+            "Type": "FRT",
+            "Priority": 5,
+            "Navigraph": "P11"
+        },
+        "P12": {
+            "lat": -27.4114,
+            "lon": 153.100125,
+            "Operator": null,
+            "Terminal": "South Apron",
+            "AC": "B738",
+            "Type": "FRT",
+            "Priority": 5,
+            "Navigraph": "P12"
+        },
+        "P13": {
+            "lat": -27.41099167,
+            "lon": 153.10060556,
+            "Operator": null,
+            "Terminal": "South Apron",
+            "AC": "B738",
+            "Type": "FRT",
+            "Priority": 5,
+            "Navigraph": "P13"
+        },
+        "P14": {
+            "lat": -27.41058333,
+            "lon": 153.10108333,
+            "Operator": null,
+            "Terminal": "South Apron",
+            "AC": "B738",
+            "Type": "FRT",
+            "Priority": 5,
+            "Navigraph": "P14"
+        },
+        "P15": {
+            "lat": -27.41017222,
+            "lon": 153.10156389,
+            "Operator": null,
+            "Terminal": "South Apron",
+            "AC": "B738",
+            "Type": "FRT",
+            "Priority": 5,
+            "Navigraph": "P15"
+        },
+        "P16": {
+            "lat": -27.40976389,
+            "lon": 153.10204167,
+            "Operator": null,
+            "Terminal": "South Apron",
+            "AC": "B738",
+            "Type": "FRT",
+            "Priority": 5,
+            "Navigraph": "P16"
+        },
+        "P16A": {
+            "lat": -27.40993333,
+            "lon": 153.10171944,
+            "Operator": null,
+            "Terminal": "South Apron",
+            "AC": "B744",
+            "Type": "FRT",
+            "Priority": 5,
+            "Navigraph": "P16A"
+        },
+        "P18": {
+            "lat": -27.41023056,
+            "lon": 153.10361944,
+            "Operator": null,
+            "Terminal": "South Apron",
+            "AC": "B744",
+            "Type": "FRT",
+            "Priority": 5,
+            "Navigraph": "P18"
+        },
+        "L1": {
+            "lat": -27.41970278,
+            "lon": 153.098675,
+            "Operator": null,
+            "Terminal": "Cargo",
+            "AC": "A388",
+            "Type": "FRT",
+            "Priority": 1,
+            "Navigraph": "L1"
+        },
+        "L1A": {
+            "lat": -27.41971667,
+            "lon": 153.09838333,
+            "Operator": null,
+            "Terminal": "Cargo",
+            "AC": "A321",
+            "Type": "FRT",
+            "Priority": 1,
+            "Navigraph": "L1A"
+        },
+        "L1B": {
+            "lat": -27.41939167,
+            "lon": 153.09865,
+            "Operator": null,
+            "Terminal": "Cargo",
+            "AC": "A321",
+            "Type": "FRT",
+            "Priority": 1,
+            "Navigraph": "L1B"
+        },
+        "L1C": {
+            "lat": -27.41964722,
+            "lon": 153.09832222,
+            "Operator": null,
+            "Terminal": "Cargo",
+            "AC": "A321",
+            "Type": "FRT",
+            "Priority": 1,
+            "Navigraph": "L1C"
+        },
+        "L2": {
+            "lat": -27.41915556,
+            "lon": 153.09931389,
+            "Operator": null,
+            "Terminal": "Cargo",
+            "AC": "A388",
+            "Type": "FRT",
+            "Priority": 1,
+            "Navigraph": "L2"
+        },
+        "L2A": {
+            "lat": -27.41911944,
+            "lon": 153.09896944,
+            "Operator": null,
+            "Terminal": "Cargo",
+            "AC": "A321",
+            "Type": "FRT",
+            "Priority": 1,
+            "Navigraph": "L2A"
+        },
+        "L2B": {
+            "lat": -27.41884722,
+            "lon": 153.09928889,
+            "Operator": null,
+            "Terminal": "Cargo",
+            "AC": "A321",
+            "Type": "FRT",
+            "Priority": 1,
+            "Navigraph": "L2B"
+        },
+        "L3": {
+            "lat": -27.41861111,
+            "lon": 153.09995278,
+            "Operator": null,
+            "Terminal": "Cargo",
+            "AC": "A388",
+            "Type": "FRT",
+            "Priority": 1,
+            "Navigraph": "L3"
+        },
+        "L3A": {
+            "lat": -27.418575,
+            "lon": 153.09960833,
+            "Operator": null,
+            "Terminal": "Cargo",
+            "AC": "A321",
+            "Type": "FRT",
+            "Priority": 1,
+            "Navigraph": "L3A"
+        },
+        "L3B": {
+            "lat": -27.4183,
+            "lon": 153.09993056,
+            "Operator": null,
+            "Terminal": "Cargo",
+            "AC": "A321",
+            "Type": "FRT",
+            "Priority": 1,
+            "Navigraph": "L3B"
+        },
+        "L4": {
+            "lat": -27.41806389,
+            "lon": 153.10059444,
+            "Operator": null,
+            "Terminal": "Cargo",
+            "AC": "A388",
+            "Type": "FRT",
+            "Priority": 1,
+            "Navigraph": "L4"
+        },
+        "L4A": {
+            "lat": -27.41802778,
+            "lon": 153.10024722,
+            "Operator": null,
+            "Terminal": "Cargo",
+            "AC": "A321",
+            "Type": "FRT",
+            "Priority": 1,
+            "Navigraph": "L4A"
+        },
+        "L4B": {
+            "lat": -27.41780278,
+            "lon": 153.10062222,
+            "Operator": null,
+            "Terminal": "Cargo",
+            "AC": "A321",
+            "Type": "FRT",
+            "Priority": 1,
+            "Navigraph": "L4B"
+        },
+        "L4C": {
+            "lat": -27.41773611,
+            "lon": 153.10056111,
+            "Operator": null,
+            "Terminal": "Cargo",
+            "AC": "A321",
+            "Type": "FRT",
+            "Priority": 1,
+            "Navigraph": "L4C"
+        },
+        "L5": {
+            "lat": -27.417275,
+            "lon": 153.10175,
+            "Operator": null,
+            "Terminal": "Cargo",
+            "AC": "GL7T",
+            "Type": "FRT",
+            "Priority": 1,
+            "Navigraph": "L5"
         }
     }
 }

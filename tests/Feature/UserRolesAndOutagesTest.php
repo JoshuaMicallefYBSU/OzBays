@@ -32,24 +32,19 @@ class UserRolesAndOutagesTest extends TestCase
         parent::tearDown();
     }
 
-    public function test_new_users_are_pilots_straight_away(): void
-    {
-        $user = User::create(['id' => 1234567, 'fname' => 'New', 'lname' => 'Pilot', 'email' => 'new@example.com']);
-
-        $this->assertSame(['Pilot'], $user->fresh()->getRoleNames()->all());
-    }
-
     public function test_existing_users_without_a_role_become_pilots(): void
     {
         DB::table('users')->insert(['id' => 1, 'fname' => 'No', 'lname' => 'Role', 'email' => 'a@example.com', 'created_at' => now(), 'updated_at' => now()]);
-        $developer = User::create(['id' => 2, 'fname' => 'Dev', 'lname' => 'User', 'email' => 'b@example.com']);
-        $developer->syncRoles([Role::firstOrCreate(['name' => 'Developer'])]);
+        DB::table('users')->insert(['id' => 2, 'fname' => 'Dev', 'lname' => 'User', 'email' => 'b@example.com', 'created_at' => now(), 'updated_at' => now()]);
+        DB::table('model_has_roles')->insert(['role_id' => Role::firstOrCreate(['name' => 'Developer'])->id, 'model_type' => User::class, 'model_id' => 2]);
 
         $migration = require database_path('migrations/2026_11_17_120000_give_role_less_users_pilot.php');
         $migration->up();
 
-        $this->assertSame(['Pilot'], User::find(1)->getRoleNames()->all());
-        $this->assertSame(['Developer'], User::find(2)->getRoleNames()->all()); // existing roles left alone
+        $roles = DB::table('model_has_roles')->join('roles', 'roles.id', '=', 'role_id')->pluck('name', 'model_id')->all();
+        $this->assertSame(['Developer', 'Pilot'], collect($roles)->sort()->values()->all());
+        $this->assertSame('Pilot', $roles[1]);
+        $this->assertSame('Developer', $roles[2]); // existing roles left alone
     }
 
     public function test_a_short_database_outage_is_not_alerted_but_a_long_one_is(): void

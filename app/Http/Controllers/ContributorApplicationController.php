@@ -70,8 +70,8 @@ class ContributorApplicationController extends Controller
     ### ADMIN - Review
     public function index()
     {
-        $pending = ContributorApplication::pending()->with('user')->oldest()->get();
-        $reviewed = ContributorApplication::where('status', '!=', 'pending')->with('user', 'reviewer')->latest('reviewed_at')->limit(50)->get();
+        $pending = ContributorApplication::pending()->oldest()->get();
+        $reviewed = ContributorApplication::where('status', '!=', 'pending')->latest('reviewed_at')->limit(50)->get();
 
         return view('dashboard.admin.applications.index', compact('pending', 'reviewed'));
     }
@@ -83,9 +83,9 @@ class ContributorApplicationController extends Controller
         }
 
         $application->update(['status' => 'approved', 'reviewed_by' => auth()->id(), 'reviewed_at' => now()]);
-        $application->user?->assignRole('Contributor');
 
-        return back()->with('success', 'Application approved - '.$application->user?->fullName('FL').' is now a Contributor.');
+        // Roles are managed in OzSystems - one given here would be undone by the next sync
+        return back()->with('success', 'Application approved - now give '.$application->user?->fullName('FLC').' the Contributor role in OzSystems.');
     }
 
     public function reject(ContributorApplication $application)

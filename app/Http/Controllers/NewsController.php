@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
 use App\Models\NewsArticle;
 use App\Models\User;
+use App\Services\OzSystems\Members;
 use App\Notifications\SystemNotification;
 
 class NewsController extends Controller
@@ -47,10 +48,8 @@ class NewsController extends Controller
 
         $article = NewsArticle::create($data);
 
-        $recipients = User::where('deleted', false)
-            ->where('id', '!=', $request->user()->id)
-            ->whereHas('userPreferences', fn ($query) => $query->where('news_notifications', 1))
-            ->get();
+        $recipients = app(Members::class)->active()
+            ->filter(fn (User $user) => $user->id !== $request->user()->id && $user->setting('news_notifications', 0) === 1);
 
         Notification::send($recipients, new SystemNotification(
             title: 'New Article: ' . $article->subject,

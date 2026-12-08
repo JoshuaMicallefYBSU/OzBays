@@ -5,7 +5,6 @@ namespace App\Services;
 use GuzzleHttp\Client;
 use App\Jobs\ProcessDiscordRoles;
 use GuzzleHttp\Exception\ClientException;
-use App\Models\Users\User;
 use Carbon\Carbon;
 
 class DiscordClient

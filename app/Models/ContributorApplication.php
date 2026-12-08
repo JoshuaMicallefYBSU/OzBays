@@ -24,13 +24,13 @@ class ContributorApplication extends Model
         return $query->where('status', 'pending');
     }
 
-    public function user()
+    public function getUserAttribute(): ?User
     {
-        return $this->belongsTo(User::class, 'user_id', 'id');
+        return User::find($this->user_id);
     }
 
-    public function reviewer()
+    public function getReviewerAttribute(): ?User
     {
-        return $this->belongsTo(User::class, 'reviewed_by', 'id');
+        return User::find($this->reviewed_by);
     }
 }

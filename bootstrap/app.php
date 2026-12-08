@@ -3,8 +3,9 @@
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use App\Http\Middleware\EnsureOzSystemsSession;
+use App\Http\Middleware\SilentSignIn;
 use App\Http\Middleware\TrackPageView;
-use App\Http\Middleware\UpdateLastSeen;
 use App\Services\DiscordClient;
 use Illuminate\Database\LostConnectionDetector;
 use Illuminate\Support\Facades\Auth;
@@ -19,7 +20,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->web(append: [
-            UpdateLastSeen::class,
+            EnsureOzSystemsSession::class,
+            SilentSignIn::class,
         ]);
         $middleware->alias([
             'track.pageview' => TrackPageView::class,

@@ -52,11 +52,7 @@ class NavigraphNamesTest extends TestCase
 
     private function developer(): User
     {
-        DB::table('users')->insert(['id' => 1, 'fname' => 'T', 'lname' => 'U', 'email' => 'u@example.com', 'created_at' => now(), 'updated_at' => now()]);
-        $user = User::find(1);
-        $user->assignRole('Developer');
-
-        return $user;
+        return $this->member(1, 'Developer');
     }
 
     public function test_navigraph_names_are_imported_and_bays_can_share_a_stand(): void
@@ -296,9 +292,7 @@ class NavigraphNamesTest extends TestCase
 
     public function test_pilots_cannot_use_the_navigraph_tool(): void
     {
-        DB::table('users')->insert(['id' => 2, 'fname' => 'T', 'lname' => 'U', 'email' => 'p@example.com', 'created_at' => now(), 'updated_at' => now()]);
-        $pilot = User::find(2);
-        $pilot->assignRole('Pilot');
+        $pilot = $this->member(2);
         $this->writeFile($this->airport(['D1' => []]));
 
         $this->actingAs($pilot)->get(route('dashboard.admin.airport.navigraph', 'YAAA'))->assertForbidden();

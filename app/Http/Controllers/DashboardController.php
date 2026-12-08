@@ -11,11 +11,8 @@ use App\Models\Airports;
 use App\Models\FlightLogs;
 use App\Models\Bays;
 use App\Models\MissingAircraftType;
-use App\Models\User;
-use App\Models\UserPreference;
 use App\Services\AirportImporter;
 use App\Services\NavigraphMatcher;
-use Spatie\Permission\Models\Role;
 
 class DashboardController extends Controller
 {
@@ -45,28 +42,6 @@ class DashboardController extends Controller
         return view('dashboard.index', compact('flightLogs', 'aircraftChart', 'airlineChart', 'nonAirlineFlights'));
     }
 
-
-    public function settingsView()
-    {
-        return view('dashboard.settings.index');
-    }
-
-    public function settingsSave(Request $request)
-    {
-        // Always the logged-in user's own settings - never trust an id from the form
-        $data = $request->validate([
-            'name_format' => 'required|integer|between:0,3',
-            'hoppie_usage' => 'required|boolean',
-            'email_feedback' => 'nullable|boolean',
-            'news_notifications' => 'nullable|boolean',
-            'news_general' => 'nullable|boolean',
-            'ozbays_updates' => 'nullable|boolean',
-        ]);
-
-        $request->user()->getUserPreferencesOrCreate()->fill($data)->save();
-
-        return back()->with('success', 'Success!!! Your settings where updated!');
-    }
 
     ################## ADMIN SECTION
     public function airportList()
@@ -367,38 +342,6 @@ class DashboardController extends Controller
         }
 
         return view('dashboard.admin.airport.bay-view', compact('bay'));
-    }
-
-    public function userList()
-    {
-        $users = User::with('roles')->orderByDesc('last_seen')->get();
-
-        return view('dashboard.admin.user.index', compact('users'));
-    }
-
-    public function userView(User $user)
-    {
-        $roles = Role::orderBy('name')->get();
-
-        return view('dashboard.admin.user.view', compact('user', 'roles'));
-    }
-
-    public function userAssignRole(Request $request, User $user)
-    {
-        $request->validate([
-            'role' => 'required|string|exists:roles,name',
-        ]);
-
-        $user->assignRole($request->role);
-
-        return back()->with('success', 'Role "'.$request->role.'" assigned to '.$user->fullName('FL').'.');
-    }
-
-    public function userRemoveRole(Request $request, User $user, string $role)
-    {
-        $user->removeRole($role);
-
-        return back()->with('success', 'Role "'.$role.'" removed from '.$user->fullName('FL').'.');
     }
 
     // Disable Airport Function

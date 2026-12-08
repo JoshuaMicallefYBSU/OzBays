@@ -9,9 +9,9 @@
         "taxi_time": "10",
         "status": "active",
         "update_time_utc": "0,2,4,6,8,10,12,14,20,22",
-        "controller_prefix": "AD"
+        "controller_prefix": "BN"
     },
-    "long_name": {},
+    "long_name": [],
     "parking": {
         "10B": {
             "lat": -34.93748019,
@@ -20,7 +20,8 @@
             "Terminal": "T1",
             "AC": "SF34",
             "Type": null,
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "10B"
         },
         "10C": {
             "lat": -34.93748019,
@@ -29,7 +30,8 @@
             "Terminal": "T1",
             "AC": "SF34",
             "Type": null,
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "10C"
         },
         "12L": {
             "lat": -34.93752792,
@@ -38,7 +40,8 @@
             "Terminal": "T1",
             "AC": "A320/B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "12L"
         },
         "13": {
             "lat": -34.93777759,
@@ -47,7 +50,8 @@
             "Terminal": "T1",
             "AC": "A320/B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "13"
         },
         "14L": {
             "lat": -34.93803165,
@@ -56,7 +60,8 @@
             "Terminal": "T1",
             "AC": "A320/B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "14L"
         },
         "15": {
             "lat": -34.93826804,
@@ -65,16 +70,8 @@
             "Terminal": "T1",
             "AC": "A320/B738",
             "Type": "DOM",
-            "Priority": 1
-        },
-        "16L": {
-            "lat": -34.93855978,
-            "lon": 138.53955969,
-            "Operator": null,
-            "Terminal": "T1",
-            "AC": "A320/B738",
-            "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "15"
         },
         "16R": {
             "lat": -34.9382327,
@@ -83,7 +80,18 @@
             "Terminal": "T1",
             "AC": "B747/B767",
             "Type": null,
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "16R"
+        },
+        "16L": {
+            "lat": -34.93855978,
+            "lon": 138.53955969,
+            "Operator": null,
+            "Terminal": "T1",
+            "AC": "A320/B738",
+            "Type": "DOM",
+            "Priority": 1,
+            "Navigraph": "16L"
         },
         "18R": {
             "lat": -34.93880048,
@@ -92,7 +100,8 @@
             "Terminal": "T1",
             "AC": "B747/B767",
             "Type": null,
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "18R"
         },
         "19": {
             "lat": -34.93927341,
@@ -101,7 +110,8 @@
             "Terminal": "T1",
             "AC": "A320/B738",
             "Type": null,
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "19"
         },
         "20L": {
             "lat": -34.93952851,
@@ -110,7 +120,8 @@
             "Terminal": "T1",
             "AC": "A320/B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "20L"
         },
         "21": {
             "lat": -34.93978714,
@@ -119,7 +130,8 @@
             "Terminal": "T1",
             "AC": "A320/B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "21"
         },
         "22L": {
             "lat": -34.94007217,
@@ -128,7 +140,8 @@
             "Terminal": "T1",
             "AC": "A320/B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "22L"
         },
         "23": {
             "lat": -34.94031774,
@@ -137,7 +150,8 @@
             "Terminal": "T1",
             "AC": "A320/B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "23"
         },
         "24L": {
             "lat": -34.94056335,
@@ -146,7 +160,8 @@
             "Terminal": "T1",
             "AC": "A320/B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "24L"
         },
         "25": {
             "lat": -34.94083289,
@@ -155,7 +170,8 @@
             "Terminal": "T1",
             "AC": "A320/B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "25"
         },
         "26L": {
             "lat": -34.94106266,
@@ -164,7 +180,8 @@
             "Terminal": "T1",
             "AC": "A320/B738",
             "Type": "DOM",
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "26L"
         },
         "27": {
             "lat": -34.94130562,
@@ -173,7 +190,8 @@
             "Terminal": "T1",
             "AC": "A320/B738",
             "Type": null,
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "27"
         },
         "28L": {
             "lat": -34.94158786,
@@ -182,7 +200,8 @@
             "Terminal": "T1",
             "AC": "A320/B738",
             "Type": null,
-            "Priority": 2
+            "Priority": 2,
+            "Navigraph": "28L"
         },
         "29": {
             "lat": -34.94182819,
@@ -191,7 +210,8 @@
             "Terminal": "T1",
             "AC": "A320/B738",
             "Type": null,
-            "Priority": 2
+            "Priority": 2,
+            "Navigraph": "29"
         },
         "50A": {
             "lat": -34.9396547,
@@ -200,7 +220,8 @@
             "Terminal": "T1",
             "AC": "SF34",
             "Type": null,
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "50A"
         },
         "50B": {
             "lat": -34.93992219,
@@ -209,7 +230,8 @@
             "Terminal": "T1",
             "AC": "SF34",
             "Type": null,
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "50B"
         },
         "50D": {
             "lat": -34.94038891,
@@ -218,7 +240,8 @@
             "Terminal": "T1",
             "AC": "DH8D",
             "Type": null,
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "50D"
         },
         "50G": {
             "lat": -34.94122789,
@@ -227,7 +250,8 @@
             "Terminal": "T1",
             "AC": "E190",
             "Type": null,
-            "Priority": 1
+            "Priority": 1,
+            "Navigraph": "50G"
         }
     }
 }

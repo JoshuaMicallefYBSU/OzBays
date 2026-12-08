@@ -30,9 +30,9 @@ class Feedback extends Model
         'ratings' => 'array',
     ];
 
-    public function user()
+    public function getUserAttribute(): ?User
     {
-        return $this->belongsTo(User::class, 'user_id', 'id');
+        return User::find($this->user_id);
     }
 
     public function replies()

@@ -2,6 +2,10 @@
 
 namespace App\Providers;
 
+use App\Models\User;
+use App\Services\OzSystems\MemberProvider;
+use App\Services\OzSystems\Members;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
@@ -13,7 +17,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->scoped(Members::class);
     }
 
     /**
@@ -21,6 +25,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Accounts, and what they may do, come from OzSystems
+        Auth::provider('ozsystems', fn () => new MemberProvider);
+        Gate::before(fn (User $user, string $ability) => $user->holds($ability) ?: null);
+
         // Read-only admin pages (airports, bays, aircraft list) - anyone who sees the Administration menu
         Gate::define('view admin', fn ($user) => $user->canAny([
             'view data', 'import airports', 'view feedback', 'view assignment logs', 'view page access',

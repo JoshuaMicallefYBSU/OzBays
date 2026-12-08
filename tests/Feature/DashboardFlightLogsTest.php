@@ -24,17 +24,7 @@ class DashboardFlightLogsTest extends TestCase
 
     private function createUser(int $id): User
     {
-        Role::firstOrCreate(['name' => 'Pilot']);
-
-        DB::table('users')->insert([
-            'id' => $id, 'fname' => 'Test', 'lname' => "User{$id}", 'email' => "user{$id}@example.com",
-            'created_at' => now(), 'updated_at' => now(),
-        ]);
-
-        $user = User::find($id);
-        $user->assignRole('Pilot');
-
-        return $user;
+        return $this->member($id);
     }
 
     private function log(int $userId, string $callsign, string $aircraft, array $extra = []): FlightLogs
