@@ -12,5 +12,8 @@
             <span class="oz-footer-sep" aria-hidden="true">&bull;</span>
             <a href="{{ route('changelog.index', ['open' => 'latest']) }}" class="oz-footer-link">Changelog</a>
         </div>
+        <div class="oz-footer-links-row">
+            <span>Part of the <a href="https://ozsystems.org" class="oz-footer-link">OzSystems</a> project</span>
+        </div>
     </div>
 </footer>
