@@ -13,7 +13,7 @@
             <a href="{{ route('changelog.index', ['open' => 'latest']) }}" class="oz-footer-link">Changelog</a>
         </div>
         <div class="oz-footer-links-row">
-            <span>Part of the <a href="https://ozsystems.org" class="oz-footer-link">OzSystems</a> project</span>
+            <span>OzBays, an <a href="https://ozsystems.org" class="oz-footer-link" target="_blank">OzSystems</a> project</span>
         </div>
     </div>
 </footer>

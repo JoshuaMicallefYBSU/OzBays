@@ -31,7 +31,7 @@ class GateGroupsTest extends TestCase
 
         Airports::create([
             'icao' => 'YBSU', 'lat' => '-26.6', 'lon' => '153.09', 'name' => 'Sunshine Coast', 'color' => '#14b8a6',
-            'check_exist' => 1, 'live_bays' => 1, 'live_update_times' => implode(',', range(0, 23)),
+            'check_exist' => 1, 'live_bays' => 1,
         ]);
     }
 

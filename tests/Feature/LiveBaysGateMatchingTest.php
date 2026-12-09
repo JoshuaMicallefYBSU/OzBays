@@ -62,6 +62,33 @@ class LiveBaysGateMatchingTest extends TestCase
         $this->assertSame($c4->id, $this->findBay('4', 'T1')?->id);
     }
 
+    public function test_airlabs_letter_prefix_that_differs_from_ours_still_matches(): void
+    {
+        // JST417 into YSSY: AirLabs says gate A57, the T2 stand is D57
+        $d57 = $this->bay('D57', 'T2');
+        $this->bay('D57A', 'T2');
+        $this->bay('D57B', 'T2');
+        $this->bay('I57', 'T1');
+
+        $this->assertSame($d57->id, $this->findBay('A57', 'T2')?->id);
+        $this->assertSame($d57->id, $this->findBay('57', 'T2')?->id);
+    }
+
+    public function test_sub_stand_letter_is_kept(): void
+    {
+        $this->bay('D57', 'T2');
+        $d57b = $this->bay('D57B', 'T2');
+
+        $this->assertSame($d57b->id, $this->findBay('A57B', 'T2')?->id);
+    }
+
+    public function test_gate_with_only_sub_stands_still_matches_when_unique(): void
+    {
+        $c4a = $this->bay('C4A');
+
+        $this->assertSame($c4a->id, $this->findBay('4')?->id);
+    }
+
     public function test_no_matching_bay_returns_null(): void
     {
         $this->bay('B24');

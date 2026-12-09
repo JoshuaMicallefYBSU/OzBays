@@ -43,11 +43,8 @@ class LiveBaysJob implements ShouldQueue
         // Load the Airlabs Client
         $airlabs = app(AirLabsClient::class);
 
-        // Find all airports that data needs to be updated in this check.
-        $nowHour = Carbon::now()->hour;
-        $airports = Airports::where('live_bays', 1)
-            ->whereRaw('FIND_IN_SET(?, live_update_times)', [$nowHour])
-            ->get();
+        // Every live bays airport is checked on every run - routes/console.php sets how often that is.
+        $airports = Airports::where('live_bays', 1)->get();
 
 
 
@@ -146,15 +143,15 @@ class LiveBaysJob implements ShouldQueue
 
     }
 
-    // Match an IRL gate to an OzBays bay. Exact match first, then a bay with the same number and an
-    // optional letter prefix/suffix (gate "4" -> "C4" or "4A", but never "B24"). If that finds more
-    // than one bay the gate is ambiguous, so return null and let it be recorded as a missing bay.
     // Gate listed on one or more stands' "Gate" in the airport file
     private function isGateGroup(array $flight): bool
     {
         return Bays::atGate($flight['arrival'], $flight['gate'], $flight['terminal'] ?? null)->isNotEmpty();
     }
 
+    // Match an IRL gate to an OzBays bay. Exact match first, then a bay with the same number and any
+    // letter prefix (gate "4" -> "C4", "A57" -> "D57", but never "B24"). If that finds more than one
+    // bay the gate is ambiguous, so return null and let it be recorded as a missing bay.
     private function findBay(array $flight): ?Bays
     {
         $gate = strtoupper(trim((string) $flight['gate']));
@@ -175,8 +172,22 @@ class LiveBaysJob implements ShouldQueue
             return null;
         }
 
-        $pattern = '/^[A-Z]*' . preg_quote($gate, '/') . '[A-Z]?$/';
-        $matches = $bays->filter(fn ($bay) => preg_match($pattern, strtoupper($bay->bay)));
+        // Split the gate into letter prefix, number and sub-stand letter. The prefix is ignored because
+        // AirLabs' letters don't always match ours (JST417 at YSSY comes through as "A57", the stand is D57).
+        if (! preg_match('/^[A-Z]*(\d+)([A-Z]?)$/', $gate, $m)) {
+            return null;
+        }
+        [, $number, $suffix] = $m;
+
+        $find = fn (string $pattern) => $bays->filter(fn ($bay) => preg_match($pattern, strtoupper($bay->bay)));
+
+        // Same number and sub-stand letter first, so gate "57" is D57 and not ambiguous with D57A/D57B
+        $matches = $find('/^[A-Z]*' . $number . $suffix . '$/');
+
+        // Nothing? Allow a sub-stand letter (gate "4" -> "4A")
+        if ($matches->isEmpty()) {
+            $matches = $find('/^[A-Z]*' . $number . '[A-Z]?$/');
+        }
 
         return $matches->count() === 1 ? $matches->first() : null;
     }
