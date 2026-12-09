@@ -5,6 +5,15 @@
 
     RewriteEngine On
 
+    # The old domain moved to ozbays.org - keep the path and query string.
+    # 308 (not 301) for POST/PUT etc, so API clients still on the old address keep their method and body.
+    RewriteCond %{HTTP_HOST} ^(www\.)?ozbays\.xyz$ [NC]
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteRule ^ https://ozbays.org%{REQUEST_URI} [L,R=301,NE]
+
+    RewriteCond %{HTTP_HOST} ^(www\.)?ozbays\.xyz$ [NC]
+    RewriteRule ^ https://ozbays.org%{REQUEST_URI} [L,R=308,NE]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

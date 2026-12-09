@@ -98,13 +98,6 @@
                         </div>
                         <input type="text" class="form-control" value="{{$airport->taxi_time}}">
                     </div>
-
-                    <div class="input-group mb-3">
-                        <div class="input-group-prepend">
-                            <span class="input-group-text" id="basic-addon1">Live Times</span>
-                        </div>
-                        <input type="text" class="form-control" value="{{$airport->live_update_times}}">
-                    </div>
                 </div>
             </div>
 

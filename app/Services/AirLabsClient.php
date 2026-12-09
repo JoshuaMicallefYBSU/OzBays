@@ -78,7 +78,7 @@ class AirLabsClient
         }
 
         // Only cache successful pulls so a failed request is retried next run
-        Cache::put("airlabs:schedules:{$icao}", $schedules, now()->addMinutes(50));
+        Cache::put("airlabs:schedules:{$icao}", $schedules, now()->addMinutes(25));
 
         return $schedules;
     }
