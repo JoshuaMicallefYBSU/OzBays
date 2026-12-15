@@ -1146,7 +1146,7 @@ $messageLines = [
 {$flight}, {$dep}-{$arr}
 ASSIGNED BAY: {$arrBayText}
 IF UNABLE ADVISE GND WITH ALTN BAY REQ ON FIRST CTC
-AUTO BAY ASSIGNMENT SENT FROM OZBAYS.XYZ"
+AUTO BAY ASSIGNMENT SENT FROM OZBAYS.ORG"
 ];
 } elseif ($version == 2) {
 $messageLines = [

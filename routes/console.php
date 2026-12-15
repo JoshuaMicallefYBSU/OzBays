@@ -6,18 +6,22 @@ use App\Jobs\BayAllocation;
 use App\Jobs\FlightData;
 use App\Jobs\LiveBaysJob;
 
+// The server only runs `schedule:run` from cron (no queue worker), so every job runs right here on the
+// sync connection instead of being pushed to a queue nothing reads.
+
 ### MINUTE BY MINUTE UPDATES
 // Flight Details
-Schedule::job(new FlightData)->everyMinute();
-Schedule::job(new BayAllocation)->everyMinute();
-
-
-### LIVE BAYS (IRL gate assignments from AirLabs)
-// Every 30 minutes from 19z to 12z (the Australian day), then every 2 hours overnight
-Schedule::job(new LiveBaysJob)->cron('5,35 0-11,19-23 * * *');
-Schedule::job(new LiveBaysJob)->cron('5 12,14,16,18 * * *');
+Schedule::job(new FlightData, null, 'sync')->everyMinute();
+Schedule::job(new BayAllocation, null, 'sync')->everyMinute();
 
 
 ### EVERY FIVE MINUTES
 // The temporary copy of accounts from OzSystems
 Schedule::command('ozsystems:sync')->everyFiveMinutes()->when(fn () => \App\Services\OzSystems\OzSystemsClient::connected());
+
+
+### LIVE BAYS (IRL gate assignments from AirLabs)
+// Every 30 minutes from 19z to 12z (the Australian day), then every 2 hours overnight.
+// Last in the file because it can take a while and the tasks above run first in the same schedule:run.
+Schedule::job(new LiveBaysJob, null, 'sync')->cron('5,35 0-11,19-23 * * *')->withoutOverlapping(30);
+Schedule::job(new LiveBaysJob, null, 'sync')->cron('5 12,14,16,18 * * *')->withoutOverlapping(30);
