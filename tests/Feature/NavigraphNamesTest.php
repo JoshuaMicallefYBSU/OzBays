@@ -27,7 +27,7 @@ class NavigraphNamesTest extends TestCase
         File::ensureDirectoryExists($this->storagePath.'/app/airports');
         $this->app->useStoragePath($this->storagePath);
 
-        Role::firstOrCreate(['name' => 'Pilot']);
+        Role::firstOrCreate(['name' => 'VATSIM Member']);
     }
 
     protected function tearDown(): void

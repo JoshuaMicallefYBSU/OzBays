@@ -20,14 +20,14 @@ abstract class TestCase extends BaseTestCase
     ];
 
     /** Someone with an OzSystems account. */
-    protected function member(int $cid, string $role = 'Pilot', array $settings = [], ?array $attributes = null): User
+    protected function member(int $cid, string $role = 'VATSIM Member', array $settings = [], ?array $attributes = null): User
     {
         return app(Members::class)->signedIn([
             'cid' => $cid,
             'active' => true,
             'name' => ['first' => 'Test', 'short' => "Test User{$cid}", 'full' => "Test User{$cid} - {$cid}"],
             'avatar_url' => null,
-            'roles' => array_values(array_unique([$role, 'Pilot'])),
+            'roles' => array_values(array_unique([$role, 'VATSIM Member'])),
             'attributes' => $attributes ?? self::ROLE_ATTRIBUTES[$role] ?? [],
             'settings' => $settings + ['hoppie_usage' => 1, 'news_notifications' => 1],
             'sessions_valid_from' => null,

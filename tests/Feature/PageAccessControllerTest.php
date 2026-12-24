@@ -21,7 +21,7 @@ class PageAccessControllerTest extends TestCase
     {
         parent::setUp();
 
-        Role::firstOrCreate(['name' => 'Pilot']);
+        Role::firstOrCreate(['name' => 'VATSIM Member']);
         Role::firstOrCreate(['name' => 'Developer']);
     }
 
@@ -32,7 +32,7 @@ class PageAccessControllerTest extends TestCase
 
     public function test_pilots_are_forbidden_from_the_page_access_dashboard(): void
     {
-        $pilot = $this->createUser(1, 'Pilot');
+        $pilot = $this->createUser(1, 'VATSIM Member');
 
         $this->actingAs($pilot)->get(route('dashboard.pageAccess.index'))->assertForbidden();
     }

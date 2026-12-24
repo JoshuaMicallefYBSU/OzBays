@@ -17,7 +17,8 @@ Schedule::job(new BayAllocation, null, 'sync')->everyMinute();
 
 ### EVERY FIVE MINUTES
 // The temporary copy of accounts from OzSystems
-Schedule::command('ozsystems:sync')->everyFiveMinutes()->when(fn () => \App\Services\OzSystems\OzSystemsClient::connected());
+// At :01, :06, ...: each site syncs in its own minute (OzBays 1, OzPAX 2, OzServer 4), so OzSystems never gets all three at once
+Schedule::command('ozsystems:sync')->cron('1-59/5 * * * *')->withoutOverlapping()->when(fn () => \App\Services\OzSystems\OzSystemsClient::connected());
 
 
 ### LIVE BAYS (IRL gate assignments from AirLabs)

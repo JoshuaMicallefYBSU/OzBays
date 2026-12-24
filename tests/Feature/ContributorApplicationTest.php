@@ -21,7 +21,7 @@ class ContributorApplicationTest extends TestCase
 
     public function test_pilot_can_submit_an_application(): void
     {
-        $user = $this->createUser(1, 'Pilot');
+        $user = $this->createUser(1, 'VATSIM Member');
 
         $this->actingAs($user)->post(route('dashboard.contribute.store'), [
             'description' => 'Keep YMML bays up to date',
@@ -36,7 +36,7 @@ class ContributorApplicationTest extends TestCase
 
     public function test_description_is_required(): void
     {
-        $user = $this->createUser(1, 'Pilot');
+        $user = $this->createUser(1, 'VATSIM Member');
 
         $this->actingAs($user)->post(route('dashboard.contribute.store'), ['experience' => 'x'])
             ->assertSessionHasErrors('description');
@@ -46,7 +46,7 @@ class ContributorApplicationTest extends TestCase
 
     public function test_cannot_apply_twice_while_pending_or_when_already_on_the_team(): void
     {
-        $pilot = $this->createUser(1, 'Pilot');
+        $pilot = $this->createUser(1, 'VATSIM Member');
         ContributorApplication::create(['user_id' => $pilot->id, 'description' => 'first']);
 
         $this->actingAs($pilot)->post(route('dashboard.contribute.store'), ['description' => 'second']);
@@ -59,7 +59,7 @@ class ContributorApplicationTest extends TestCase
 
     public function test_reviewer_sees_outstanding_applications_and_can_approve(): void
     {
-        $pilot = $this->createUser(1, 'Pilot');
+        $pilot = $this->createUser(1, 'VATSIM Member');
         $reviewer = $this->createUser(2, 'Maintainer');
         $application = ContributorApplication::create(['user_id' => $pilot->id, 'description' => 'Perth data']);
 
@@ -77,7 +77,7 @@ class ContributorApplicationTest extends TestCase
 
     public function test_reviewer_can_reject_and_the_user_can_apply_again(): void
     {
-        $pilot = $this->createUser(1, 'Pilot');
+        $pilot = $this->createUser(1, 'VATSIM Member');
         $reviewer = $this->createUser(2, 'Maintainer');
         $application = ContributorApplication::create(['user_id' => $pilot->id, 'description' => 'first']);
 
@@ -92,7 +92,7 @@ class ContributorApplicationTest extends TestCase
 
     public function test_dashboard_shows_apply_button_and_reviewers_see_the_outstanding_badge(): void
     {
-        $pilot = $this->createUser(1, 'Pilot');
+        $pilot = $this->createUser(1, 'VATSIM Member');
         $reviewer = $this->createUser(2, 'Maintainer');
 
         $this->actingAs($pilot)->get(route('dashboard.index'))->assertOk()->assertSee('Apply to Contribute');
@@ -110,7 +110,7 @@ class ContributorApplicationTest extends TestCase
 
     public function test_non_reviewers_cannot_access_the_admin_page(): void
     {
-        $pilot = $this->createUser(1, 'Pilot');
+        $pilot = $this->createUser(1, 'VATSIM Member');
         $application = ContributorApplication::create(['user_id' => $pilot->id, 'description' => 'x']);
 
         $this->actingAs($pilot)->get(route('dashboard.admin.applications.index'))->assertForbidden();
@@ -121,7 +121,7 @@ class ContributorApplicationTest extends TestCase
 
     public function test_dashboard_swaps_apply_for_rescind_while_an_application_is_pending(): void
     {
-        $user = $this->createUser(1, 'Pilot');
+        $user = $this->createUser(1, 'VATSIM Member');
 
         $this->actingAs($user)->get(route('dashboard.index'))
             ->assertSee('Apply to Contribute')
@@ -136,7 +136,7 @@ class ContributorApplicationTest extends TestCase
 
     public function test_applicant_can_rescind_their_pending_application_and_apply_again(): void
     {
-        $user = $this->createUser(1, 'Pilot');
+        $user = $this->createUser(1, 'VATSIM Member');
         $application = ContributorApplication::create(['user_id' => $user->id, 'description' => 'YMML bays']);
 
         $this->actingAs($user)->post(route('dashboard.contribute.withdraw'))
@@ -154,8 +154,8 @@ class ContributorApplicationTest extends TestCase
 
     public function test_rescinding_only_affects_your_own_application(): void
     {
-        $applicant = $this->createUser(1, 'Pilot');
-        $other = $this->createUser(2, 'Pilot');
+        $applicant = $this->createUser(1, 'VATSIM Member');
+        $other = $this->createUser(2, 'VATSIM Member');
         $application = ContributorApplication::create(['user_id' => $applicant->id, 'description' => 'YMML bays']);
 
         $this->actingAs($other)->post(route('dashboard.contribute.withdraw'))->assertSessionHas('error');
@@ -166,7 +166,7 @@ class ContributorApplicationTest extends TestCase
     public function test_withdrawn_applications_show_as_withdrawn_to_reviewers(): void
     {
         $maintainer = $this->createUser(1, 'Maintainer');
-        $applicant = $this->createUser(2, 'Pilot');
+        $applicant = $this->createUser(2, 'VATSIM Member');
         ContributorApplication::create(['user_id' => $applicant->id, 'description' => 'YMML bays', 'status' => 'withdrawn', 'reviewed_at' => now()]);
 
         $this->actingAs($maintainer)->get(route('dashboard.admin.applications.index'))
