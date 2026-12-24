@@ -29,7 +29,7 @@ abstract class TestCase extends BaseTestCase
             'avatar_url' => null,
             'roles' => array_values(array_unique([$role, 'VATSIM Member'])),
             'attributes' => $attributes ?? self::ROLE_ATTRIBUTES[$role] ?? [],
-            'settings' => $settings + ['hoppie_usage' => 1, 'news_notifications' => 1],
+            'settings' => $settings + ['hoppie_usage' => 1, 'news_general' => 1],
             'sessions_valid_from' => null,
         ]);
     }

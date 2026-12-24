@@ -17,6 +17,7 @@ use App\Http\Controllers\PagesController;
 use App\Http\Controllers\PartialsController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TestController;
+use App\Http\Controllers\SettingsController;
 use Illuminate\Support\Facades\Route;
 
 // New Homepage
@@ -150,8 +151,9 @@ Route::prefix('dashboard/page-access')->middleware(['auth', 'can:view page acces
 
 Route::prefix('dashboard')->middleware('auth')->group(function () {
     Route::get('', [DashboardController::class, 'index'])->name('dashboard.index')->middleware('track.pageview:dashboard');
-    // Settings and Discord are managed in OzSystems
-    Route::get('/my-settings', fn () => redirect()->away(config('ozsystems.url').'/profile'))->name('dashboard.settings.index');
+    // OzBays' own settings. Everything else about an account, and Discord, is managed in OzSystems
+    Route::get('/my-settings', [SettingsController::class, 'index'])->name('dashboard.settings.index');
+    Route::put('/my-settings', [SettingsController::class, 'update'])->middleware('throttle:20,1')->name('dashboard.settings.update');
     Route::get('/discord', fn () => redirect()->away(config('ozsystems.url').'/profile#discord'))->name('dashboard.discord');
     Route::get('/contribute', [ContributorApplicationController::class, 'create'])->name('dashboard.contribute');
     Route::post('/contribute', [ContributorApplicationController::class, 'store'])->name('dashboard.contribute.store');

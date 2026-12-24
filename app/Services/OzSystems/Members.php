@@ -70,7 +70,19 @@ class Members
         return OzSystemsClient::connected() && $this->minutesOld() > config('ozsystems.stale_after_minutes');
     }
 
-    /** Add or update one person, from them signing in. */
+    /**
+     * Save someone's settings in OzSystems, then in this copy so they count straight away.
+     *
+     * @param  array<string, int>  $settings
+     *
+     * @throws RuntimeException when OzSystems did not save them; nothing is changed here either
+     */
+    public function saveSettings(int $cid, array $settings): User
+    {
+        return $this->signedIn($this->ozsystems->saveSettings($cid, $settings));
+    }
+
+    /** Add or update one person, from them signing in or changing their settings. */
     public function signedIn(array $account): User
     {
         return $this->write(function (?array $copy) use ($account) {
