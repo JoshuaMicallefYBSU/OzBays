@@ -36,6 +36,7 @@ class OzSystemsSignInTest extends TestCase
         Http::fake(fn (Request $request) => match (true) {
             $this->down => Http::response('', 503),
             str_ends_with($request->url(), '/oauth/token') => Http::response(['access_token' => 'token']),
+            $request->method() === 'PATCH' => Http::response(['account' => ['settings' => $request['settings']] + $this->account()]),
             str_contains($request->url(), '/api/v1/me') => Http::response(['account' => $this->me, 'server_time' => now()->toIso8601ZuluString()]),
             default => Http::response(['accounts' => $this->accounts, 'next' => null]),
         });
@@ -175,7 +176,7 @@ class OzSystemsSignInTest extends TestCase
 
         $this->travel(1)->minutes();
         $this->accounts = [$this->account([
-            'roles' => ['Event Staff', 'VATSIM Member'], 'attributes' => ['manage news'], 'settings' => ['news_notifications' => 0],
+            'roles' => ['Event Staff', 'VATSIM Member'], 'attributes' => ['manage news'], 'settings' => ['news_general' => 0],
             'name' => ['first' => '1234567', 'short' => '1234567', 'full' => '1234567'],
         ])];
         $this->artisan('ozsystems:sync')->assertSuccessful();
@@ -186,7 +187,7 @@ class OzSystemsSignInTest extends TestCase
         $this->assertTrue($user->can('manage news'));
         $this->assertFalse($user->can('update status'));
         $this->assertSame('1234567', $user->fullName('FLC'));
-        $this->assertSame(0, $user->setting('news_notifications', 1));
+        $this->assertSame(0, $user->setting('news_general', 1));
     }
 
     public function test_nothing_about_a_person_is_stored_in_the_database(): void
@@ -363,11 +364,33 @@ class OzSystemsSignInTest extends TestCase
         $this->assertTrue(User::find(1234567)->can('manage news'));
     }
 
-    public function test_settings_and_discord_are_managed_in_ozsystems(): void
+    public function test_ozbays_settings_are_saved_in_ozsystems_and_count_straight_away(): void
+    {
+        $this->signIn(['settings' => ['hoppie_usage' => 1]]);
+        $this->get('/dashboard/my-settings')->assertOk()->assertSee('Hoppie')->assertSee('https://ozsystems.test/profile');
+
+        $this->put('/dashboard/my-settings', ['hoppie_usage' => 0])->assertRedirect('/dashboard/my-settings')->assertSessionHas('success');
+
+        Http::assertSent(fn (Request $request) => $request->method() === 'PATCH'
+            && $request->url() === 'https://ozsystems.test/api/v1/accounts/1234567/settings'
+            && $request->data() === ['settings' => ['hoppie_usage' => 0]]);
+        $this->assertSame(0, User::find(1234567)->setting('hoppie_usage', 1));
+    }
+
+    public function test_settings_are_not_changed_when_ozsystems_is_down(): void
+    {
+        $this->signIn(['settings' => ['hoppie_usage' => 1]]);
+        $this->down = true;
+
+        $this->from('/dashboard/my-settings')->put('/dashboard/my-settings', ['hoppie_usage' => 0])->assertRedirect('/dashboard/my-settings')->assertSessionHas('error');
+
+        $this->assertSame(1, User::find(1234567)->setting('hoppie_usage', 1));
+    }
+
+    public function test_discord_is_managed_in_ozsystems(): void
     {
         $this->signIn();
 
-        $this->get('/dashboard/my-settings')->assertRedirect('https://ozsystems.test/profile');
         $this->get('/dashboard/discord')->assertRedirect('https://ozsystems.test/profile#discord');
     }
 

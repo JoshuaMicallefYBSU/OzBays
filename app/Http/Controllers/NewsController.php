@@ -48,8 +48,9 @@ class NewsController extends Controller
 
         $article = NewsArticle::create($data);
 
+        // Everyone with OzSystems' general announcements on
         $recipients = app(Members::class)->active()
-            ->filter(fn (User $user) => $user->id !== $request->user()->id && $user->setting('news_notifications', 0) === 1);
+            ->filter(fn (User $user) => $user->id !== $request->user()->id && $user->setting('news_general', 0) === 1);
 
         Notification::send($recipients, new SystemNotification(
             title: 'New Article: ' . $article->subject,
