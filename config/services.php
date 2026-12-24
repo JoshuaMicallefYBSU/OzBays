@@ -52,24 +52,14 @@ return [
         // Webhook for the public feedback form (posts each submission with a link to /dashboard/feedback)
         'feedback_webhook' => env('DISCORD_FEEDBACK_WEBHOOK'),
 
-        // Local System Logic
+        // Local development - #local-logs
         'local' => [
-            'bay_assign'    => 1454375087473168405,
-            'bay_errors'    => 1454375087473168405,
-            'ac_errors'     => 1454375087473168405,
-            'error_logs'    => 1454375087473168405,
-            'server_logs'   => 1454375087473168405,
-            'github_logs'   => 1454375087473168405,
+            'errors' => 1454375087473168405,
         ],
 
-        // Live Server Channels
+        // Live server - #system-errors, shared with OzServer
         'production' => [
-            'bay_assign'    => 1454375050886123550,
-            'bay_errors'    => 1485503079439925391,
-            'ac_errors'     => 1485796516168990830,
-            'error_logs'    => 1454268931467640983,
-            'server_logs'   => 1454272548790468639,
-            'github_logs'   => 1454272577668124782,
+            'errors' => 1454268931467640983,
         ],
 
     ],

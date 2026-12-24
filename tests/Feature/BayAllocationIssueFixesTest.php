@@ -72,7 +72,7 @@ class BayAllocationIssueFixesTest extends TestCase
         $method = (new \ReflectionClass(BayAllocation::class))->getMethod('selectBay');
         $method->setAccessible(true);
 
-        return $method->invoke(new BayAllocation, $cs, [['A321']], null);
+        return $method->invoke(new BayAllocation, $cs, [['A321']]);
     }
 
     // Arriving flight with a PLANNED slot on B1, and another aircraft now parked on B1
@@ -110,7 +110,7 @@ class BayAllocationIssueFixesTest extends TestCase
         $this->assertSame('B2', $slot->BayInfo->bay);
         $this->assertNotNull($slot->eibt);
         $this->assertSame(0, BayConflicts::count());
-        $this->assertEmpty(array_filter($this->discord->messages, fn ($m) => str_contains($m['message'], 'Bay Assignment Failed')));
+        $this->assertEmpty(array_filter($this->discord->embeds, fn ($m) => str_contains($m['title'], 'Bay Assignment Failed')));
     }
 
     public function test_conflict_further_than_5nm_still_waits_4_minutes(): void
@@ -183,7 +183,7 @@ class BayAllocationIssueFixesTest extends TestCase
         $method->setAccessible(true);
 
         for ($i = 0; $i < 25; $i++) {
-            $selected = $method->invoke(new BayAllocation, ['cs' => 'QFA30', 'arr' => 'YBBN'], [['A333', 'B789']], null);
+            $selected = $method->invoke(new BayAllocation, ['cs' => 'QFA30', 'arr' => 'YBBN'], [['A333', 'B789']]);
             $this->assertContains($selected->id, $best);
         }
     }
@@ -198,7 +198,7 @@ class BayAllocationIssueFixesTest extends TestCase
         $method->setAccessible(true);
 
         for ($i = 0; $i < 10; $i++) {
-            $selected = $method->invoke(new BayAllocation, ['cs' => 'QFA31', 'arr' => 'YBBN'], [['B738'], ['A333']], null);
+            $selected = $method->invoke(new BayAllocation, ['cs' => 'QFA31', 'arr' => 'YBBN'], [['B738'], ['A333']]);
             $this->assertSame($narrow->id, $selected->id);
         }
     }
@@ -214,7 +214,7 @@ class BayAllocationIssueFixesTest extends TestCase
         $method->setAccessible(true);
 
         for ($i = 0; $i < 10; $i++) {
-            $selected = $method->invoke(new BayAllocation, ['cs' => 'QFA32', 'arr' => 'YBBN'], [['A333']], null);
+            $selected = $method->invoke(new BayAllocation, ['cs' => 'QFA32', 'arr' => 'YBBN'], [['A333']]);
             $this->assertSame($open->id, $selected->id);
         }
     }
@@ -230,7 +230,7 @@ class BayAllocationIssueFixesTest extends TestCase
         (new BayAllocation)->handle();
 
         $this->assertSame(0, BayAllocations::where('callsign', $heli->id)->count());
-        $this->assertEmpty(array_filter($this->discord->messages, fn ($m) => str_contains($m['message'], 'EC35')));
+        $this->assertDatabaseMissing('missing_aircraft_types', ['type' => 'EC35']);
     }
 
     public function test_ignored_types_still_block_a_bay_they_are_parked_on(): void

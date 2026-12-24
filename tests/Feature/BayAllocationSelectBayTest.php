@@ -148,7 +148,7 @@ class BayAllocationSelectBayTest extends TestCase
         $this->assertSame($internationalBay->id, $selected?->id);
     }
 
-    public function test_unknown_aircraft_type_is_recorded_and_reported_but_a_bay_is_still_selected(): void
+    public function test_unknown_aircraft_type_is_recorded_but_a_bay_is_still_selected(): void
     {
         $flight = Flights::create([
             'callsign' => 'QFA1002', 'cid' => 1, 'dep' => 'YSSY', 'arr' => 'YBBN', 'ac' => 'ZZZZ',
@@ -169,8 +169,7 @@ class BayAllocationSelectBayTest extends TestCase
         $this->assertSame($bay->id, $selected->id);
 
         $this->assertDatabaseHas('missing_aircraft_types', ['type' => 'ZZZZ']);
-        $this->assertNotEmpty($this->discord->messages);
-        $this->assertStringContainsString('ZZZZ', $this->discord->messages[0]['message']);
+        $this->assertEmpty($this->discord->messages);
     }
 
     public function test_unknown_aircraft_type_actually_falls_back_to_b738_compatible_bays_not_any_known_type(): void

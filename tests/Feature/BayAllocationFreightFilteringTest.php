@@ -84,7 +84,7 @@ class BayAllocationFreightFilteringTest extends TestCase
         $method = $ref->getMethod('selectBay');
         $method->setAccessible(true);
 
-        $selected = $method->invoke($job, ['cs' => $flight->callsign, 'arr' => 'YBBN'], [['B77L']], null);
+        $selected = $method->invoke($job, ['cs' => $flight->callsign, 'arr' => 'YBBN'], [['B77L']]);
 
         $this->assertNotNull($selected);
         $this->assertSame($frtBay->id, $selected->id);
@@ -148,7 +148,7 @@ class BayAllocationFreightFilteringTest extends TestCase
         $method = $ref->getMethod('selectBay');
         $method->setAccessible(true);
 
-        $selected = $method->invoke($job, ['cs' => $flight->callsign, 'arr' => 'YBBN'], [['A321']], null);
+        $selected = $method->invoke($job, ['cs' => $flight->callsign, 'arr' => 'YBBN'], [['A321']]);
 
         $this->assertNotNull($selected);
         $this->assertSame($paxBay->id, $selected->id);
@@ -216,7 +216,7 @@ class BayAllocationFreightFilteringTest extends TestCase
         $method = $ref->getMethod('selectBay');
         $method->setAccessible(true);
 
-        $selected = $method->invoke($job, ['cs' => $flight->callsign, 'arr' => 'YBBN'], [['A33B']], null);
+        $selected = $method->invoke($job, ['cs' => $flight->callsign, 'arr' => 'YBBN'], [['A33B']]);
 
         $this->assertNotNull($selected);
         $this->assertSame($frtBay->id, $selected->id);
