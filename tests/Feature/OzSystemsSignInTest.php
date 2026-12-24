@@ -140,6 +140,14 @@ class OzSystemsSignInTest extends TestCase
         $this->get('/changelog', self::BROWSER)->assertOk();
     }
 
+    public function test_the_account_menu_links_to_the_ozsystems_profile(): void
+    {
+        $this->signIn();
+
+        $this->get('/changelog', self::BROWSER)->assertOk()
+            ->assertSee('href="https://ozsystems.test/profile">OzSystems Profile</a>', false);
+    }
+
     public function test_logging_out_is_not_undone_by_the_silent_check(): void
     {
         $this->signIn();
