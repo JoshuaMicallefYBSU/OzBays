@@ -188,6 +188,7 @@ use Carbon\Carbon;
                 <div class="dropdown-divider"></div> --}}
                 <a class="dropdown-item" href="{{route('dashboard.index')}}">Dashboard</a>
                 <a class="dropdown-item" href="{{route('dashboard.settings.index')}}">My Settings</a>
+                <a class="dropdown-item" href="{{ config('ozsystems.url') }}/profile">OzSystems Profile</a>
                 {{-- My Feedback hidden during the VATPAC Trial - feedback goes to the VATPAC helpdesk instead, see nav CTA above --}}
                 {{-- <a class="dropdown-item" href="{{route('feedback.my.index')}}">My Feedback</a> --}}
                 {{-- <a class="dropdown-item disabled" href="#">My Data</a> --}}
