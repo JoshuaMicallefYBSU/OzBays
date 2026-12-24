@@ -35,7 +35,7 @@ class AssignmentLogTest extends TestCase
         $this->registerBayAllocationSqliteShims();
         $this->discord = $this->fakeDiscordClient();
 
-        Role::firstOrCreate(['name' => 'Pilot']);
+        Role::firstOrCreate(['name' => 'VATSIM Member']);
         Role::firstOrCreate(['name' => 'Developer']);
 
         Airports::create([
@@ -154,7 +154,7 @@ class AssignmentLogTest extends TestCase
 
     public function test_pilots_are_forbidden_from_the_assignment_log_pages(): void
     {
-        $pilot = $this->createUser(1, 'Pilot');
+        $pilot = $this->createUser(1, 'VATSIM Member');
 
         $this->actingAs($pilot)->get(route('dashboard.logs.index'))->assertForbidden();
         $this->actingAs($pilot)->get(route('dashboard.logs.show', 'YBBN'))->assertForbidden();

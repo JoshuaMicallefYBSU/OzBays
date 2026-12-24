@@ -45,7 +45,7 @@ class OzSystemsSignInTest extends TestCase
 
     public function test_log_in_goes_to_ozsystems_and_returns_signed_in_to_the_same_page(): void
     {
-        $this->me = $this->account(['roles' => ['Developer', 'Pilot'], 'attributes' => ['view feedback'], 'settings' => ['hoppie_usage' => 0]]);
+        $this->me = $this->account(['roles' => ['Developer', 'VATSIM Member'], 'attributes' => ['view feedback'], 'settings' => ['hoppie_usage' => 0]]);
 
         $response = $this->from('http://localhost/changelog')->get('/auth/sso/login');
         $query = $this->params($response);
@@ -170,18 +170,18 @@ class OzSystemsSignInTest extends TestCase
 
     public function test_the_sync_changes_roles_attributes_names_and_settings(): void
     {
-        $user = $this->signIn(['roles' => ['Maintainer', 'Pilot'], 'attributes' => ['update status']]);
+        $user = $this->signIn(['roles' => ['Maintainer', 'VATSIM Member'], 'attributes' => ['update status']]);
         $this->assertTrue($user->can('update status'));
 
         $this->travel(1)->minutes();
         $this->accounts = [$this->account([
-            'roles' => ['Event Staff', 'Pilot'], 'attributes' => ['manage news'], 'settings' => ['news_notifications' => 0],
+            'roles' => ['Event Staff', 'VATSIM Member'], 'attributes' => ['manage news'], 'settings' => ['news_notifications' => 0],
             'name' => ['first' => '1234567', 'short' => '1234567', 'full' => '1234567'],
         ])];
         $this->artisan('ozsystems:sync')->assertSuccessful();
 
         $user = User::find(1234567);
-        $this->assertSame(['Event Staff', 'Pilot'], $user->roleNames());
+        $this->assertSame(['Event Staff', 'VATSIM Member'], $user->roleNames());
         $this->assertSame('Event Staff', $user->highestRole()->name);
         $this->assertTrue($user->can('manage news'));
         $this->assertFalse($user->can('update status'));
@@ -191,7 +191,7 @@ class OzSystemsSignInTest extends TestCase
 
     public function test_nothing_about_a_person_is_stored_in_the_database(): void
     {
-        $this->accounts = [$this->account(['roles' => ['Lead Developer', 'Pilot'], 'attributes' => ['manage news']])];
+        $this->accounts = [$this->account(['roles' => ['Lead Developer', 'VATSIM Member'], 'attributes' => ['manage news']])];
         $this->signIn();
         $this->get('/dashboard')->assertOk();
         $this->artisan('ozsystems:sync')->assertSuccessful();
@@ -396,7 +396,7 @@ class OzSystemsSignInTest extends TestCase
         return array_merge([
             'cid' => 1234567, 'active' => true,
             'name' => ['first' => 'Jane', 'short' => 'Jane P', 'full' => 'Jane P - 1234567'],
-            'avatar_url' => null, 'roles' => ['Pilot'], 'attributes' => [], 'settings' => [], 'sessions_valid_from' => null,
+            'avatar_url' => null, 'roles' => ['VATSIM Member'], 'attributes' => [], 'settings' => [], 'sessions_valid_from' => null,
         ], $changes);
     }
 

@@ -19,7 +19,7 @@ class UserRolesAndOutagesTest extends TestCase
     {
         parent::setUp();
 
-        Role::firstOrCreate(['name' => 'Pilot']);
+        Role::firstOrCreate(['name' => 'Pilot']); // the old migration under test looks for OzBays' own Pilot role
         Cache::store('file')->forget('db-outage:since');
         Cache::store('file')->forget('db-outage:alerted');
     }

@@ -23,7 +23,7 @@ class FeedbackTest extends TestCase
     {
         parent::setUp();
 
-        Role::firstOrCreate(['name' => 'Pilot']);
+        Role::firstOrCreate(['name' => 'VATSIM Member']);
         config(['services.discord.feedback_webhook' => self::WEBHOOK]);
         Http::fake([self::WEBHOOK => Http::response(null, 204)]);
     }
@@ -52,7 +52,7 @@ class FeedbackTest extends TestCase
 
     public function test_form_shows_the_sliders_and_lead_questions(): void
     {
-        $this->actingAs($this->createUser(1, 'Pilot'))
+        $this->actingAs($this->createUser(1, 'VATSIM Member'))
             ->get(route('feedback.create'))
             ->assertOk()
             ->assertSee('Provide your Feedback!')
@@ -63,7 +63,7 @@ class FeedbackTest extends TestCase
 
     public function test_feedback_is_saved_and_posted_to_the_webhook(): void
     {
-        $user = $this->createUser(1234567, 'Pilot');
+        $user = $this->createUser(1234567, 'VATSIM Member');
 
         $response = $this->actingAs($user)->post(route('feedback.store'), $this->payload());
 
@@ -86,7 +86,7 @@ class FeedbackTest extends TestCase
 
     public function test_html_is_sanitised_before_saving(): void
     {
-        $this->actingAs($this->createUser(1, 'Pilot'))->post(route('feedback.store'), $this->payload([
+        $this->actingAs($this->createUser(1, 'VATSIM Member'))->post(route('feedback.store'), $this->payload([
             'body' => '<p onclick="steal()">Hello<script>alert(1)</script></p><img src=x onerror=alert(1)><a href="javascript:alert(1)">x</a>',
         ]));
 
@@ -100,7 +100,7 @@ class FeedbackTest extends TestCase
 
     public function test_ratings_must_be_1_to_10_and_written_feedback_is_required(): void
     {
-        $user = $this->createUser(1, 'Pilot');
+        $user = $this->createUser(1, 'VATSIM Member');
 
         $this->actingAs($user)->post(route('feedback.store'), $this->payload([
             'ratings' => ['enjoyment' => 11] + array_fill_keys(array_keys(Feedback::QUESTIONS), 5),
@@ -117,7 +117,7 @@ class FeedbackTest extends TestCase
     {
         Http::fake([self::WEBHOOK => Http::response('nope', 500)]);
 
-        $this->actingAs($this->createUser(1, 'Pilot'))
+        $this->actingAs($this->createUser(1, 'VATSIM Member'))
             ->post(route('feedback.store'), $this->payload())
             ->assertRedirect(route('feedback.my.show', 1));
 
@@ -126,7 +126,7 @@ class FeedbackTest extends TestCase
 
     public function test_developers_can_view_feedback_and_pilots_cannot(): void
     {
-        $pilot = $this->createUser(1, 'Pilot');
+        $pilot = $this->createUser(1, 'VATSIM Member');
         $this->actingAs($pilot)->post(route('feedback.store'), $this->payload());
         $feedback = Feedback::first();
 
@@ -140,7 +140,7 @@ class FeedbackTest extends TestCase
 
     public function test_submitter_can_view_and_reply_to_their_own_feedback(): void
     {
-        $pilot = $this->createUser(1, 'Pilot');
+        $pilot = $this->createUser(1, 'VATSIM Member');
         $this->actingAs($pilot)->post(route('feedback.store'), $this->payload());
         $feedback = Feedback::first();
 
@@ -157,11 +157,11 @@ class FeedbackTest extends TestCase
 
     public function test_a_user_cannot_view_or_reply_to_someone_elses_feedback(): void
     {
-        $owner = $this->createUser(1, 'Pilot');
+        $owner = $this->createUser(1, 'VATSIM Member');
         $this->actingAs($owner)->post(route('feedback.store'), $this->payload());
         $feedback = Feedback::first();
 
-        $otherUser = $this->createUser(2, 'Pilot');
+        $otherUser = $this->createUser(2, 'VATSIM Member');
         $this->actingAs($otherUser)->get(route('feedback.my.show', $feedback))->assertForbidden();
         $this->actingAs($otherUser)
             ->post(route('feedback.my.reply', $feedback), ['body' => 'Not mine to reply to.'])
@@ -174,7 +174,7 @@ class FeedbackTest extends TestCase
     {
         Notification::fake();
 
-        $pilot = $this->createUser(1, 'Pilot');
+        $pilot = $this->createUser(1, 'VATSIM Member');
         $this->actingAs($pilot)->post(route('feedback.store'), $this->payload());
         $feedback = Feedback::first();
 
@@ -195,7 +195,7 @@ class FeedbackTest extends TestCase
     {
         Notification::fake();
 
-        $pilot = $this->createUser(1, 'Pilot');
+        $pilot = $this->createUser(1, 'VATSIM Member');
         $this->actingAs($pilot)->post(route('feedback.store'), $this->payload());
         $feedback = Feedback::first();
 
@@ -214,7 +214,7 @@ class FeedbackTest extends TestCase
 
     public function test_pilots_cannot_reply_close_or_reopen_via_the_admin_routes(): void
     {
-        $pilot = $this->createUser(1, 'Pilot');
+        $pilot = $this->createUser(1, 'VATSIM Member');
         $this->actingAs($pilot)->post(route('feedback.store'), $this->payload());
         $feedback = Feedback::first();
 

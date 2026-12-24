@@ -60,7 +60,7 @@ class TrialBugFixesTest extends TestCase
 
     private function user(int $id, ?string $role = null): User
     {
-        return $this->member($id, $role ?? 'Pilot');
+        return $this->member($id, $role ?? 'VATSIM Member');
     }
 
     // ---- FlightData ----
@@ -158,7 +158,7 @@ class TrialBugFixesTest extends TestCase
     public function test_job_trigger_routes_are_not_public(): void
     {
         $this->get('/update/airports')->assertRedirect(route('auth.sso.login'));
-        $this->actingAs($this->user(1, 'Pilot'))->get('/update/airports')->assertForbidden();
+        $this->actingAs($this->user(1, 'VATSIM Member'))->get('/update/airports')->assertForbidden();
 
         // Only registered when running locally
         $this->get('/test/vatsim-api')->assertNotFound();
@@ -172,7 +172,7 @@ class TrialBugFixesTest extends TestCase
             $this->get($url)->assertRedirect(route('auth.sso.login'));
         }
 
-        $this->actingAs($this->user(2, 'Pilot'))->get('/admin/airport')->assertForbidden();
+        $this->actingAs($this->user(2, 'VATSIM Member'))->get('/admin/airport')->assertForbidden();
         $this->actingAs($admin)->get('/admin/airport')->assertOk();
     }
 

@@ -77,7 +77,7 @@ class User extends Authenticatable
 
     public function highestRole(): object
     {
-        return (object) ['name' => $this->role_list[0] ?? 'Pilot'];
+        return (object) ['name' => $this->role_list[0] ?? 'VATSIM Member'];
     }
 
     /** Attributes are only trusted while OzSystems can be read. Used by the gate - call can() instead. */

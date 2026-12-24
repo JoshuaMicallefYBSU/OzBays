@@ -24,7 +24,7 @@ class AirportStatusRoutesTest extends TestCase
     {
         parent::setUp();
 
-        Role::firstOrCreate(['name' => 'Pilot']);
+        Role::firstOrCreate(['name' => 'VATSIM Member']);
 
         Airports::create([
             'icao' => 'YAAA', 'name' => 'Test', 'lat' => 0, 'lon' => 0, 'color' => 'purple',
@@ -49,7 +49,7 @@ class AirportStatusRoutesTest extends TestCase
 
     public function test_users_without_update_status_are_forbidden(): void
     {
-        $user = $this->createUser(1, 'Pilot');
+        $user = $this->createUser(1, 'VATSIM Member');
 
         foreach (self::ROUTES as $route) {
             $this->actingAs($user)->post(route($route), ['icao' => 'YAAA'])->assertForbidden();

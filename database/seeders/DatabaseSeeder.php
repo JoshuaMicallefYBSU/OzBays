@@ -25,7 +25,7 @@ class DatabaseSeeder extends Seeder
         $maintainer = Role::create(['id' => 2, 'name' => 'Maintainer']);
         $contributor = Role::create(['id' => 3, 'name' => 'Contributor']);
         $developer = Role::create(['id' => 4, 'name' => 'Developer']);
-        $member = Role::create(['id' => 99, 'name' => 'Pilot']);
+        $member = Role::create(['id' => 99, 'name' => 'VATSIM Member']);
 
         ### Create permissions...
         // System

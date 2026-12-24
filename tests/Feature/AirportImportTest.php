@@ -28,7 +28,7 @@ class AirportImportTest extends TestCase
         File::ensureDirectoryExists($this->storagePath.'/app/airports');
         $this->app->useStoragePath($this->storagePath);
 
-        Role::firstOrCreate(['name' => 'Pilot']);
+        Role::firstOrCreate(['name' => 'VATSIM Member']);
     }
 
     protected function tearDown(): void
@@ -336,7 +336,7 @@ class AirportImportTest extends TestCase
 
     public function test_non_developers_cannot_access_the_importer(): void
     {
-        $user = $this->createUser(1, 'Pilot');
+        $user = $this->createUser(1, 'VATSIM Member');
 
         $this->actingAs($user)->get(route('dashboard.admin.airport.import'))->assertForbidden();
         $this->actingAs($user)->post(route('dashboard.admin.airport.import.store'), [
