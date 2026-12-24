@@ -75,8 +75,8 @@ class BayAllocationAssignmentTest extends TestCase
         }
 
         $this->assertSame(2, BayAllocations::where('callsign', $flight->id)->where('status', 'PLANNED')->count());
-        $this->assertNotEmpty($this->discord->embeds);
-        $this->assertStringContainsString('Bay Assigned', $this->discord->embeds[0]['title']);
+        $this->assertDatabaseHas('assignment_logs', ['event_type' => 'assigned', 'callsign' => 'QFA800']);
+        $this->assertEmpty($this->discord->embeds);
     }
 
     public function test_unscheduled_arrival_with_no_available_bay_is_skipped_without_crashing_the_job(): void
@@ -145,8 +145,8 @@ class BayAllocationAssignmentTest extends TestCase
             'bay' => $newBay->id, 'callsign' => $displacedFlight->id, 'status' => 'PLANNED',
         ]);
 
-        $this->assertNotEmpty($this->discord->embeds);
-        $this->assertStringContainsString('Re-Assignment', $this->discord->embeds[0]['title']);
+        $this->assertDatabaseHas('assignment_logs', ['event_type' => 'reassigned', 'callsign' => $displacedFlight->callsign]);
+        $this->assertEmpty($this->discord->embeds);
     }
 
     public function test_fresh_conflict_under_4_minutes_old_is_not_reassigned_yet(): void
@@ -183,5 +183,33 @@ class BayAllocationAssignmentTest extends TestCase
         $this->assertDatabaseHas('bay_allocation', [
             'bay' => $originalBay->id, 'callsign' => $displacedFlight->id, 'status' => 'PLANNED',
         ]);
+    }
+
+    public function test_a_failed_assignment_is_reported_to_the_errors_channel(): void
+    {
+        config(['services.discord.'.config('app.env').'.errors' => 123]);
+
+        Bays::create([
+            'airport' => 'YBBN', 'bay' => 'A1', 'lat' => '-27.0', 'lon' => '153.0',
+            'aircraft' => 'A321', 'priority' => 1, 'operators' => null, 'pax_type' => null,
+            'status' => null, 'callsign' => null, 'clear' => null, 'check_exist' => 1,
+        ]);
+        $flight = Flights::create([
+            'callsign' => 'QFA900', 'cid' => 1, 'dep' => 'YSSY', 'arr' => 'YBBN', 'ac' => 'A321',
+            'hdg' => '0', 'type' => null, 'lat' => '-27.0', 'lon' => '153.0', 'speed' => '400',
+            'alt' => '35000', 'distance' => 100, 'elt' => null, 'eibt' => now(), 'status' => 'On Approach', 'online' => 1,
+        ]);
+
+        $method = new \ReflectionMethod(BayAllocation::class, 'assignBay');
+        $result = $method->invoke(new BayAllocation, [
+            'cs' => 'QFA900', 'cs_id' => $flight->id, 'ac' => 'A321', 'dep' => 'YSSY', 'arr' => 'YBBN',
+            'eibt' => 'not a time', 'ac_model' => $flight,
+        ], [['A321']], 1);
+
+        $this->assertNull($result);
+        $this->assertDatabaseHas('assignment_logs', ['event_type' => 'assignment_failed', 'callsign' => 'QFA900']);
+        $this->assertCount(1, $this->discord->embeds);
+        $this->assertSame(123, $this->discord->embeds[0]['channelId']);
+        $this->assertSame('[OzBays] Bay Assignment Failed | QFA900', $this->discord->embeds[0]['title']);
     }
 }

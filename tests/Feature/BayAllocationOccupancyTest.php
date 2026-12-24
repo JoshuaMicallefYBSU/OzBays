@@ -149,7 +149,7 @@ class BayAllocationOccupancyTest extends TestCase
         $this->assertNull($bay->callsign);
     }
 
-    public function test_diverted_flight_has_its_stale_planned_bay_released_and_is_notified(): void
+    public function test_diverted_flight_has_its_stale_planned_bay_released_and_is_logged(): void
     {
         $bay = Bays::create([
             'airport' => 'YBBN', 'bay' => 'D1', 'lat' => '-27.0', 'lon' => '153.0',
@@ -174,11 +174,11 @@ class BayAllocationOccupancyTest extends TestCase
         ob_end_clean();
 
         $this->assertSame(0, BayAllocations::count());
-        $this->assertNotEmpty($this->discord->embeds);
-        $this->assertStringContainsString('Diversion', $this->discord->embeds[0]['title']);
+        $this->assertDatabaseHas('assignment_logs', ['event_type' => 'diverted', 'callsign' => $flight->callsign]);
+        $this->assertEmpty($this->discord->embeds);
     }
 
-    public function test_flight_that_overflies_its_arrival_airport_has_its_planned_bay_released_and_is_notified(): void
+    public function test_flight_that_overflies_its_arrival_airport_has_its_planned_bay_released_and_is_logged(): void
     {
         $bay = Bays::create([
             'airport' => 'YBBN', 'bay' => 'D2', 'lat' => '-27.0', 'lon' => '153.0',
@@ -204,8 +204,8 @@ class BayAllocationOccupancyTest extends TestCase
         ob_end_clean();
 
         $this->assertSame(0, BayAllocations::count());
-        $this->assertNotEmpty($this->discord->embeds);
-        $this->assertStringContainsString('Overflight', $this->discord->embeds[0]['title']);
+        $this->assertDatabaseHas('assignment_logs', ['event_type' => 'overflight', 'callsign' => 'QFA401']);
+        $this->assertEmpty($this->discord->embeds);
     }
 
     public function test_flight_still_inside_the_release_radius_keeps_its_planned_bay(): void
@@ -232,7 +232,7 @@ class BayAllocationOccupancyTest extends TestCase
         ob_end_clean();
 
         $this->assertSame(1, BayAllocations::count());
-        $this->assertEmpty($this->discord->embeds);
+        $this->assertDatabaseMissing('assignment_logs', ['event_type' => 'overflight', 'callsign' => 'QFA402']);
     }
 
     public function test_conflicting_arrival_is_recorded_when_wrong_aircraft_parks_on_a_planned_bay(): void

@@ -71,7 +71,7 @@ class GateGroupsTest extends TestCase
         $method = (new \ReflectionClass(BayAllocation::class))->getMethod('selectBay');
         $method->setAccessible(true);
 
-        return $method->invoke(new BayAllocation, ['cs' => $callsign, 'dep' => $dep, 'arr' => 'YBSU'], [['A320', 'A321', 'B738'], ['B77W']], null);
+        return $method->invoke(new BayAllocation, ['cs' => $callsign, 'dep' => $dep, 'arr' => 'YBSU'], [['A320', 'A321', 'B738'], ['B77W']]);
     }
 
     public function test_bays_list_their_gates(): void

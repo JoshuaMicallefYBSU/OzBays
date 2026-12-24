@@ -53,8 +53,8 @@ return Application::configure(basePath: dirname(__DIR__))
                 $cache->put('db-outage:alerted', true, now()->addMinutes(30));
 
                 (new DiscordClient())->sendMessageWithEmbed(
-                    config('services.discord.' . config('app.env') . '.error_logs'),
-                    'Database Unavailable',
+                    config('services.discord.' . config('app.env') . '.errors'),
+                    '[OzBays] Database Unavailable',
                     "MySQL has been unreachable for {$minutesDown} minutes - jobs and pages that use the database are failing.\n"
                         . "Message: {$e->getMessage()}",
                     'fc0303',
@@ -76,8 +76,8 @@ return Application::configure(basePath: dirname(__DIR__))
 
             $discord = new DiscordClient();
             $discord->sendMessageWithEmbed(
-                config('services.discord.' . config('app.env') . '.error_logs'),
-                'Server Error has Occurred',
+                config('services.discord.' . config('app.env') . '.errors'),
+                '[OzBays] Server Error',
                 $message,
                 'fc0303',
             );

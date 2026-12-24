@@ -25,6 +25,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 
 class BayAllocation implements ShouldQueue
 {
@@ -105,12 +106,6 @@ class BayAllocation implements ShouldQueue
         $flights = Flights::where('online', 1)->orderBy('distance', 'desc')->get();
         $airports = Airports::all()->keyBy('icao');
         $bays = Bays::all();
-
-        if (env('APP_DEBUG') == true) {
-            $discordChannel = config('services.discord.'.env('APP_ENV').'.bay_assign');
-        } else {
-            $discordChannel = config('services.discord.'.env('APP_ENV').'.bay_assign');
-        }
 
         $initialAssignment = false;
         $occupiedBays = []; // List of all bays currently with an Aircraft parked in them
@@ -256,14 +251,6 @@ class BayAllocation implements ShouldQueue
                     AssignmentLog::record($bay->airport, $flight->callsign, 'diverted', 'Diverted/refiled away - Bay '.$bay->bay_core.' released', [
                         'released_bay' => $bay->bay_core, 'new_arr' => $flight->arr,
                     ], $flight->cid);
-
-                    $discord = app(DiscordClient::class);
-                    try {
-                        $discord->sendMessageWithEmbed($discordChannel, 'Aircraft Diversion / Refile | '.$flight->callsign, 'Aircraft has diverted to another aerodrome, or reconnected with a different destination. Bay '.$bay->bay_core.' at '.$bay->airport.' has now been marked as available.', 'fc1c03');
-                    } catch (\Exception $e) {
-                        // if discord fails, log the error, but don't kill the whole job
-                        Log::channel('bays')->error("Failed to send Discord message: " . $e->getMessage());
-                    }
                     break;
                 }
             }
@@ -308,14 +295,6 @@ class BayAllocation implements ShouldQueue
             AssignmentLog::record($flight->arr, $flight->callsign, 'overflight', 'Overflew '.$flight->arr.' - Bay '.$firstSlot->bay_core.' released', [
                 'released_bay' => $firstSlot->bay_core, 'distance_nm' => $flight->distance,
             ], $flight->cid);
-
-            $discord = app(DiscordClient::class);
-            try {
-                $discord->sendMessageWithEmbed($discordChannel, 'Overflight of '.$flight->arr.' | '.$flight->callsign, 'Aircraft has overflown '.$flight->arr.' and is now '.round($flight->distance).'NM away. Bay '.$firstSlot->bay_core.' at '.$firstSlot->airport.' has now been marked as available.', 'fc1c03');
-            } catch (\Exception $e) {
-                // if discord fails, log the error, but don't kill the whole job
-                Log::channel('bays')->error("Failed to send Discord message: " . $e->getMessage());
-            }
         }
 
         // ########### 2. Update Slot Infromation for Aircraft on the Ground!
@@ -509,7 +488,7 @@ class BayAllocation implements ShouldQueue
             // Assign a bay to the Aircraft--\
             echo '4 Minutes has elapsed. Reassigning ENR Aircraft '.$reschedule['cs'].' new bay';
 
-            $bay = $this->assignBay($reschedule, $aircraftJSON, 2, $discordChannel);
+            $bay = $this->assignBay($reschedule, $aircraftJSON, 2);
             // dd($bay);
 
             // dd($info2);
@@ -521,7 +500,7 @@ class BayAllocation implements ShouldQueue
 
         foreach ($unscheduledArrivals as $cs) {
             // Assign a bay to the Aircraft
-            $bay = $this->assignBay($cs, $aircraftJSON, 1, $discordChannel);
+            $bay = $this->assignBay($cs, $aircraftJSON, 1);
 
             // If assigning fails, skip and continue loop
             if ($bay === null) {
@@ -548,7 +527,7 @@ class BayAllocation implements ShouldQueue
     // ##########################
 
     // Assign a bay to aircraft (Either Reassign or Initial)
-    private function selectBay($cs, $aircraftJSON, $discordChannel)
+    private function selectBay($cs, $aircraftJSON)
     {
         // ###### TO BE REWRITTEN
         // Needs to prioritise all Company Specific Bays over Non-Specific.
@@ -580,13 +559,6 @@ class BayAllocation implements ShouldQueue
             Log::channel('aircraft')->error($info->ac.' type does not exist');
             MissingAircraftType::recordMiss($acType);
             AssignmentLog::record($info->arr, $info->callsign, 'unknown_aircraft_type', 'Unknown aircraft type: '.$info->ac, ['ac' => $info->ac], $info->cid);
-            $discord = app(DiscordClient::class);
-            try {
-                $discord->sendMessage(config('services.discord.'.env('APP_ENV').'.ac_errors'), "Aircraft ICAO Missing | {$info->ac} missing from Aircraft.json file");
-            } catch (\Exception $e) {
-                // if discord fails, log the error, but don't kill the whole job
-                Log::channel('bays')->error("Failed to send Discord message: " . $e->getMessage());
-            }
 
             // Fall back to treating the unknown type like a B738 for bay-matching purposes.
             $ac = 'B738';
@@ -887,7 +859,7 @@ class BayAllocation implements ShouldQueue
             ->orderByRaw('RAND()');
     }
 
-    private function assignBay($cs, $aircraftJSON, $initial, $discordChannel)
+    private function assignBay($cs, $aircraftJSON, $initial)
     {
 
         $info = collect($cs);
@@ -897,7 +869,7 @@ class BayAllocation implements ShouldQueue
         // dd($info['eibt']);
 
         try {
-            $value = $this->selectBay($cs, $aircraftJSON, $discordChannel);
+            $value = $this->selectBay($cs, $aircraftJSON);
 
             // dd($value);
 
@@ -950,15 +922,6 @@ class BayAllocation implements ShouldQueue
                 $aircraftBay->scheduled_bay = $value->id;
                 $aircraftBay->save();
 
-                // Send Discord Embed Message
-                $discord = app(DiscordClient::class);
-                try {
-                    $discord->sendMessageWithEmbed($discordChannel, 'Bay Assigned | '.$info['cs'].', '.$info['ac'], ' '.$value->bay.' inbound '.$info['arr']."\n\nEIBT ".Carbon::parse($info['eibt'])->format('Hi').'z', '27F58B');
-                } catch (\Exception $e) {
-                    // if discord fails, log the error, but don't kill the whole job
-                    Log::channel('bays')->error("Failed to send Discord message: " . $e->getMessage());
-                }
-
                 // Hoppie CPDLC Message
                 $version = 1;
                 $flight = $aircraftBay->callsign;
@@ -967,7 +930,7 @@ class BayAllocation implements ShouldQueue
                 $arr = $aircraftBay->arr;
                 $bayType = $value->pax_type;
                 $arrBay = $value->display_name;
-                $telex = $this->HoppieFunction($version, $flight, $cid, $dep, $arr, $bayType, $arrBay, $discordChannel);
+                $telex = $this->HoppieFunction($version, $flight, $cid, $dep, $arr, $bayType, $arrBay);
 
                 AssignmentLog::record($info['arr'], $info['cs'], 'assigned', 'Assigned Bay '.$value->bay, [
                     'bay' => $value->only(['id', 'bay', 'aircraft', 'operators', 'pax_type', 'priority']),
@@ -981,15 +944,6 @@ class BayAllocation implements ShouldQueue
                 $aircraftBay->scheduled_bay = $value->id;
                 $aircraftBay->save();
 
-                // Send Discord Embed Message
-                $discord = app(DiscordClient::class);
-                try {
-                    $discord->sendMessageWithEmbed($discordChannel, 'Bay Re-Assignment | '.$info['cs'].', '.$info['ac'], ' Bay '.$info['OLD_BAY'].' now occupied. Reassigning ACFT '.$value->bay.' inbound '.$bayID['airport']."\n\nEIBT ".Carbon::parse($info['eibt'])->format('Hi').'z', 'fca503');
-                } catch (\Exception $e) {
-                    // if discord fails, log the error, but don't kill the whole job
-                    Log::channel('bays')->error("Failed to send Discord message: " . $e->getMessage());
-                }
-
                 // Hoppie CPDLC Message
                 $version = 2;
                 $flight = $aircraftBay->callsign;
@@ -998,7 +952,7 @@ class BayAllocation implements ShouldQueue
                 $arr = $aircraftBay->arr;
                 $bayType = $value->pax_type;
                 $arrBay = $value->display_name;
-                $telex = $this->HoppieFunction($version, $flight, $cid, $dep, $arr, $bayType, $arrBay, $discordChannel);
+                $telex = $this->HoppieFunction($version, $flight, $cid, $dep, $arr, $bayType, $arrBay);
 
                 AssignmentLog::record($info['arr'], $info['cs'], 'reassigned', 'Reassigned from Bay '.$info['OLD_BAY'].' to Bay '.$value->bay, [
                     'old_bay' => $info['OLD_BAY'],
@@ -1020,7 +974,12 @@ class BayAllocation implements ShouldQueue
 
             $discord = app(DiscordClient::class);
             try {
-                $discord->sendMessage(config('services.discord.'.env('APP_ENV').'.bay_errors'), "Bay Assignment Failed | assignBay() failed for {$info['cs']} - {$errorMessage}: \n > {$info['ac_model']}");
+                $discord->sendMessageWithEmbed(
+                    config('services.discord.'.config('app.env').'.errors'),
+                    '[OzBays] Bay Assignment Failed | '.($info['cs'] ?? 'UNKNOWN'),
+                    Str::limit("{$errorMessage}\n> ".($info['ac_model'] ?? ''), 3000),
+                    'fc0303',
+                );
             } catch (\Exception $e) {
                 // if discord fails, log the error, but don't kill the whole job
                 Log::channel('bays')->error("Failed to send Discord message: " . $e->getMessage());
@@ -1030,7 +989,7 @@ class BayAllocation implements ShouldQueue
         }
     }
 
-    private function HoppieFunction($version, $flight, $cid, $dep, $arr, $bayType, $arrBay, $discordChannel)
+    private function HoppieFunction($version, $flight, $cid, $dep, $arr, $bayType, $arrBay)
     {
         // Those on the CPDLC Message
         $testers = [
@@ -1110,14 +1069,6 @@ class BayAllocation implements ShouldQueue
                     $sent = $hoppie->sendTelex($flight, $Uplink);
                     $outcome = $sent ? 'sent' : 'send_failed';
                     Log::channel('hoppie')->error($flight.($sent ? ' message sent from ' : ' message failed from ').$hoppie->callsign());
-
-                    $discord = app(DiscordClient::class);
-                    try {
-                        $discord->sendMessageWithEmbed($discordChannel, $flight.' | CPDLC UPLINK', $Uplink, '808080');
-                    } catch (\Exception $e) {
-                        // if discord fails, log the error, but don't kill the whole job
-                        Log::channel('bays')->error("Failed to send Discord message: " . $e->getMessage());
-                    }
                 }
             } else {
                 $outcome = 'not_connected';
