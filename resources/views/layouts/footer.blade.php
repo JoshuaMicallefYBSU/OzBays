@@ -1,7 +1,7 @@
 <footer class="footer oz-footer">
     <div class="container oz-footer-inner text-center">
         <div class="copyright">
-            OzBays v0.11.0 - an <a href="https://ozsystems.org" class="oz-footer-link" target="_blank">OzSystems</a> project
+            OzBays v0.11.1 - an <a href="https://ozsystems.org" class="oz-footer-link" target="_blank">OzSystems</a> project
         </div>
         <div class="copyright">
             &copy; Joshua Micallef | 2025&ndash;{{ now()->year }}
