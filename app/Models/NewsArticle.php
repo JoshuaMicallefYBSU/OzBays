@@ -41,7 +41,7 @@ class NewsArticle extends Model
     public function getImageUrlAttribute(): string
     {
         if (!$this->image) {
-            return asset('img/logo.png');
+            return asset('brand/ozbays-logo-on-dark.png');
         }
 
         return asset('storage/' . $this->image);

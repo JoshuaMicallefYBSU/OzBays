@@ -11,6 +11,7 @@ use Carbon\Carbon;
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <title>{{config('app.name', 'OzBays')}}</title>
+        @include('partials.brand-head')
 
         <!-- Bootstrap Content -->
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css">
@@ -49,7 +50,7 @@ use Carbon\Carbon;
     <div name="navigation-bar">
       <nav class="navbar oz-navbar navbar-expand-lg navbar-dark">
         <a style="margin-right: 20px;" class="navbar-brand" href="{{route('home')}}">
-            <img src="{{ asset('img/logo - Text.png') }}" alt="OzBays">
+            <img src="{{ asset('brand/ozbays-logo-on-dark.png') }}" alt="OzBays">
         </a>
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
         aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
