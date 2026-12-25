@@ -5,7 +5,7 @@ name: 📜 OzBays - Update Credits
 on:
   pull_request:
     branches:
-      - live-site
+      - main
       - Next-Release
     types: [opened, synchronize, reopened]
 

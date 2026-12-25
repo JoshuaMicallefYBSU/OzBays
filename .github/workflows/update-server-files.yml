@@ -2,7 +2,7 @@ name: 🚀 ozBays - Server Upload
 on: 
   push:
     branches:
-      - live-site
+      - main
 jobs:
   web-deploy:
     name: 🎉 Deploy Program
