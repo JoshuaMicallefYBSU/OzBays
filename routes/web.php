@@ -63,8 +63,8 @@ Route::get('/news/{news}', [NewsController::class, 'show'])->name('news.show');
 // Administration Actions
 Route::prefix('admin')->group(function () {
 
-    // Airport Information - read-only admin pages, for anyone with an admin role
-    Route::get('airport', [DashboardController::class, 'airportList'])->middleware(['auth', 'can:view admin'])->name('dashboard.admin.airport.all');
+    // Airport Information - each also checks the airport is in one of their divisions (DashboardController)
+    Route::get('airport', [DashboardController::class, 'airportList'])->middleware(['auth', 'can:view data'])->name('dashboard.admin.airport.all');
     Route::middleware(['auth', 'can:import airports'])->group(function () {
         Route::get('airport/import', [DashboardController::class, 'airportImport'])->name('dashboard.admin.airport.import');
         Route::post('airport/import', [DashboardController::class, 'airportImportStore'])->name('dashboard.admin.airport.import.store');
@@ -76,9 +76,9 @@ Route::prefix('admin')->group(function () {
         Route::post('airport/{icao}/navigraph', [DashboardController::class, 'airportNavigraphApply'])->name('dashboard.admin.airport.navigraph.apply');
         Route::get('airport/{icao}/download', [DashboardController::class, 'airportDownload'])->name('dashboard.admin.airport.download');
     });
-    Route::get('airport/{icao}', [DashboardController::class, 'airportView'])->middleware(['auth', 'can:view admin'])->name('dashboard.admin.airport.view');
+    Route::get('airport/{icao}', [DashboardController::class, 'airportView'])->middleware(['auth', 'can:view data'])->name('dashboard.admin.airport.view');
     Route::delete('airport/{icao}', [DashboardController::class, 'deleteAirport'])->middleware(['auth', 'can:delete airports'])->name('dashboard.admin.airport.delete');
-    Route::get('airport/{icao}/{bay}', [DashboardController::class, 'bayView'])->middleware(['auth', 'can:view admin'])->name('dashboard.admin.bay.view');
+    Route::get('airport/{icao}/{bay}', [DashboardController::class, 'bayView'])->middleware(['auth', 'can:view data'])->name('dashboard.admin.bay.view');
     Route::middleware(['auth', 'can:update status'])->group(function () {
         Route::post('airport/live-disable', [DashboardController::class, 'disableLiveAirport'])->name('dashboard.admin.airport.live-disable');
         Route::post('airport/live-activate', [DashboardController::class, 'activateLiveAirport'])->name('dashboard.admin.airport.live-activate');

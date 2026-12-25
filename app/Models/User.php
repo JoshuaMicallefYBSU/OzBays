@@ -30,6 +30,7 @@ class User extends Authenticatable
             'avatar_url' => $account['avatar_url'] ?? null,
             'role_list' => $account['roles'] ?? [],
             'ability_list' => $account['attributes'] ?? [],
+            'division_list' => $account['divisions'] ?? [],
             'setting_list' => $account['settings'] ?? [],
             'sessions_valid_from' => $account['sessions_valid_from'] ?? null,
         ], true);
@@ -83,7 +84,51 @@ class User extends Authenticatable
     /** Attributes are only trusted while OzSystems can be read. Used by the gate - call can() instead. */
     public function holds(string $attribute): bool
     {
+        if (in_array($attribute, config('divisions.attributes'), true)) {
+            return $this->divisionsFor($attribute) !== [];
+        }
+
         return in_array($attribute, $this->ability_list, true) && ! app(Members::class)->isStale();
+    }
+
+    /** The same, for an airport (or anything else) in this division. */
+    public function holdsIn(string $attribute, ?string $division): bool
+    {
+        return in_array($division, $this->divisionsFor($attribute), true);
+    }
+
+    /** @return array<int, string> where they have an attribute that is limited by division */
+    public function divisionsFor(string $attribute): array
+    {
+        if (app(Members::class)->isStale()) {
+            return [];
+        }
+
+        return array_values(array_filter(
+            array_keys(config('divisions.names')),
+            fn (string $division) => in_array($attribute, $this->division_list[$division] ?? [], true),
+        ));
+    }
+
+    public function isDeveloper(): bool
+    {
+        return in_array('listed as developer', $this->ability_list, true);
+    }
+
+    /** On the team page, so has no need to apply to join. Says nothing about what they can do. */
+    public function isOnTeam(): bool
+    {
+        return $this->isDeveloper() || in_array('listed as data team', $this->ability_list, true);
+    }
+
+    /** Their OzBays roles (named "OzBays: ..." in OzSystems), or their most senior role if they have none. */
+    public function teamTitle(): string
+    {
+        $roles = array_filter($this->role_list, fn (string $role) => str_starts_with($role, 'OzBays: '));
+
+        return $this->isDeveloper() || $roles === []
+            ? $this->highestRole()->name
+            : implode(', ', array_map(fn (string $role) => substr($role, strlen('OzBays: ')), $roles));
     }
 
     public function setting(string $name, int $default): int

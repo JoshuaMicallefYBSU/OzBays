@@ -1,6 +1,7 @@
 {
     "icao": "YPPH",
     "name": "Perth",
+    "division": "PAC",
     "lat": -31.9403,
     "lon": 115.9669,
     "settings": {

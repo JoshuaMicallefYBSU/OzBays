@@ -8,6 +8,7 @@ class ContributorApplication extends Model
 {
     protected $fillable = [
         'user_id',
+        'division',
         'description',
         'experience',
         'status',

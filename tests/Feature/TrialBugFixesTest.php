@@ -117,6 +117,22 @@ class TrialBugFixesTest extends TestCase
         $this->assertSame(1, FlightLogs::where('callsign', 'QFA1')->count());
     }
 
+    public function test_a_second_flight_filed_without_disconnecting_is_logged_too(): void
+    {
+        $this->runFlightData([$this->pilot('QFA1', 1, self::YSSY[0] + 0.02, self::YSSY[1], 150)]);
+        $this->runFlightData([$this->pilot('QFA1', 1, self::YSSY[0], self::YSSY[1], 20)]);
+
+        // Refiled at the gate - nothing more to log until the new flight has landed
+        $this->runFlightData([$this->pilot('QFA1', 1, self::YSSY[0], self::YSSY[1], 0, 'YSSY', 'YMML')]);
+        $this->assertSame(['YSSY'], FlightLogs::pluck('arrival')->all());
+
+        $this->runFlightData([$this->pilot('QFA1', 1, self::YMML[0] + 0.02, self::YMML[1], 150, 'YSSY', 'YMML')]);
+        $this->runFlightData([$this->pilot('QFA1', 1, self::YMML[0], self::YMML[1], 20, 'YSSY', 'YMML')]);
+        $this->runFlightData([$this->pilot('QFA1', 1, self::YMML[0], self::YMML[1], 0, 'YSSY', 'YMML')]);
+
+        $this->assertSame(['YSSY', 'YMML'], FlightLogs::orderBy('id')->pluck('arrival')->all());
+    }
+
     public function test_departure_between_two_ozbays_airports_gets_a_departed_time(): void
     {
         $this->runFlightData([$this->pilot('QFA1', 1, self::YSSY[0], self::YSSY[1], 0, 'YSSY', 'YMML')]);  // at the gate
@@ -166,7 +182,7 @@ class TrialBugFixesTest extends TestCase
 
     public function test_admin_airport_pages_need_an_admin_role(): void
     {
-        $admin = $this->user(1, 'Maintainer');
+        $admin = $this->user(1, 'OzBays: PAC Maintainer');
 
         foreach (['/admin/airport', '/admin/airport/YSSY', '/admin/aircraft'] as $url) {
             $this->get($url)->assertRedirect(route('auth.sso.login'));

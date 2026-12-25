@@ -1,6 +1,7 @@
 {
     "icao": "YSSY",
     "name": "Sydney",
+    "division": "PAC",
     "lat": -33.94750908,
     "lon": 151.18021628,
     "settings": {

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\APIController;
+use App\Http\Controllers\Api\PilotStatsController;
 use App\Http\Controllers\Api\RadarController;
 use App\Http\Middleware\RadarToken;
 use App\Http\Controllers\ChangelogController;
@@ -12,6 +13,9 @@ Route::prefix('v1')->group(function () {
     Route::get('/bays/live', [APIController::class, 'liveBays']);
     Route::get('/ozstrips', [APIController::class, 'OzStrips']);
     Route::get('/ozstrips/cdm', [APIController::class, 'OzStripsCDM']);
+
+    // Where one pilot has parked, for the OzSystems bot's /stats. Bearer token only.
+    Route::get('/pilot-stats', PilotStatsController::class)->middleware('throttle:60,1');
 
     // VATSIM Radar integration - documented at /developers/api
     Route::prefix('radar')->group(function () {

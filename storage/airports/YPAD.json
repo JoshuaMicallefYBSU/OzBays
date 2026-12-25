@@ -1,6 +1,7 @@
 {
     "icao": "YPAD",
     "name": "Adelaide",
+    "division": "PAC",
     "lat": -34.94659219,
     "lon": 138.5248029,
     "settings": {

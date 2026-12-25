@@ -22,6 +22,17 @@
             @csrf
 
             <div class="form-group">
+                <label for="division">Which division?</label>
+                <select name="division" id="division" class="form-control @error('division') is-invalid @enderror" required>
+                    <option value="">Choose a division</option>
+                    @foreach(config('divisions.names') as $division => $name)
+                        <option value="{{$division}}" @selected(old('division') === $division)>{{$name}}</option>
+                    @endforeach
+                </select>
+                @error('division') <div class="invalid-feedback">{{$message}}</div> @enderror
+            </div>
+
+            <div class="form-group">
                 <label for="description">What would you like to work on?</label>
                 <textarea name="description" id="description" rows="5" class="form-control @error('description') is-invalid @enderror" required maxlength="5000" placeholder="E.g. Keeping bay data for YMML up to date, adding new airports...">{{old('description')}}</textarea>
                 @error('description') <div class="invalid-feedback">{{$message}}</div> @enderror

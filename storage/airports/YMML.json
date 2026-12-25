@@ -1,6 +1,7 @@
 {
     "icao": "YMML",
     "name": "Melbourne",
+    "division": "PAC",
     "lat": -37.6733,
     "lon": 144.8433,
     "settings": {

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\Controller;
@@ -81,10 +82,16 @@ class APIController extends Controller
             ->get()
             ->keyBy(fn ($live) => $live->callsign.'|'.$live->departure.'|'.$live->airport);
 
+        // Stands for the flights whose real-world gate covers several of them
+        $gateBays = Bays::whereIn('airport', $liveBays->filter->isGateMatch()->pluck('airport')->unique())
+            ->whereNotNull('gate')
+            ->get()
+            ->groupBy('airport');
+
         foreach ($flights as $flight) {
             $live = $liveBays->get($flight->callsign.'|'.strtoupper((string) $flight->dep).'|'.$flight->arr);
 
-            $flight->setAttribute('irl_bay', $this->irlBayInfo($live, $flight->ac, $sizes));
+            $flight->setAttribute('irl_bay', $this->irlBayInfo($live, $gateBays, $flight->ac, $sizes));
 
             // Map icon for the aircraft's size group (icon, ignored, scale)
             $flight->setAttribute('map_icon', $sizes->icon($flight->ac));
@@ -94,14 +101,14 @@ class APIController extends Controller
     }
 
     // Real-world bay for the map: a single bay, or a gate group (fits when any stand behind the gate fits)
-    private function irlBayInfo(?FlightLiveBays $live, ?string $aircraft, AircraftSizes $sizes): ?array
+    private function irlBayInfo(?FlightLiveBays $live, Collection $gateBays, ?string $aircraft, AircraftSizes $sizes): ?array
     {
         if ($live === null) {
             return null;
         }
 
         if ($live->isGateMatch()) {
-            $stands = $live->gateBays();
+            $stands = $live->gateBays($gateBays->get($live->airport, collect()));
 
             return $stands->isEmpty() ? null : [
                 'bay'          => null,

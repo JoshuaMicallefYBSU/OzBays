@@ -2,7 +2,7 @@
 
 @section('content')
     <div class="oz-section-title"><i class="fa fa-database"></i> Bay Assignment Logs</div>
-    <p>Every event the bay assignment pipeline has ever logged (candidates considered, live bay matches, Hoppie messages, reassignments, diversions, errors...), broken down by airport. Developer access only.</p>
+    <p>Every event the bay assignment pipeline has logged in the last {{ \App\Models\AssignmentLog::KEEP_DAYS }} days (candidates considered, live bay matches, Hoppie messages, reassignments, diversions, errors...), broken down by airport. Developer access only.</p>
 
     @if($airports->isEmpty())
         <div class="oz-card-dark">

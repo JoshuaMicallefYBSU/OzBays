@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use App\Services\DiscordClient;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
@@ -49,6 +50,7 @@ class UserRolesAndOutagesTest extends TestCase
 
     public function test_a_short_database_outage_is_not_alerted_but_a_long_one_is(): void
     {
+        config(['services.discord.testing.errors' => 123]);
         $lostConnection = new QueryException('mysql', 'select * from flights', [], new PDOException('SQLSTATE[HY000] [2002] No such file or directory'));
         $cache = Cache::store('file');
 
@@ -61,6 +63,8 @@ class UserRolesAndOutagesTest extends TestCase
         $cache->put('db-outage:since', now()->subMinutes(5)->getTimestamp(), now()->addMinutes(10));
         report($lostConnection);
         $this->assertTrue($cache->has('db-outage:alerted'));
+        report($lostConnection);
+        $this->assertSame(['[OzBays] Database Unavailable'], array_column(app(DiscordClient::class)->embeds, 'title'));
     }
 
     public function test_other_errors_do_not_count_as_an_outage(): void

@@ -16,7 +16,7 @@
                 <i class="fas fa-user-circle" style="font-size: 90px; color: #ccc;"></i>
             @endif
             <h5 class="mt-2 mb-0">{{ $user->fullName('FLC') }}</h5>
-            <small class="text-muted">{{ $user->hasRole('Lead Developer') ? 'Lead Developer' : 'Developer' }}</small>
+            <small class="text-muted">{{ $user->teamTitle() }}</small>
         </div>
     @empty
         <p class="text-muted">No leadership team members yet.</p>
@@ -35,7 +35,7 @@
                 <i class="fas fa-user-circle" style="font-size: 90px; color: #ccc;"></i>
             @endif
             <h5 class="mt-2 mb-0">{{ $user->fullName('FLC') }}</h5>
-            <small class="text-muted">{{ $user->hasRole('Maintainer') ? 'Maintainer' : 'Contributor' }}</small>
+            <small class="text-muted">{{ $user->teamTitle() }}</small>
         </div>
     @empty
         <p class="text-muted">No community team members yet.</p>

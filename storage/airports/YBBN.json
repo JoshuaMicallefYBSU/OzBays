@@ -1,6 +1,7 @@
 {
     "icao": "YBBN",
     "name": "Brisbane",
+    "division": "PAC",
     "lat": -27.3842,
     "lon": 153.1175,
     "settings": {

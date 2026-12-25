@@ -4,6 +4,7 @@ namespace App\Jobs;
 
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Support\Collection;
 use Carbon\Carbon;
 use App\Models\Airports;
 use App\Models\Bays;
@@ -14,6 +15,9 @@ use App\Services\AirLabsClient;
 class LiveBaysJob implements ShouldQueue
 {
     use Queueable;
+
+    /** @var array<string, Collection> */
+    private array $bays = [];
 
     /**
      * Create a new job instance.
@@ -94,13 +98,19 @@ class LiveBaysJob implements ShouldQueue
 
         ###### BAY ALLOCATION CALCULATION - Lets make an entry, and also map it to an existing bay if it is found.
         foreach($flight_data as $airport_data){
+
+            // Rows already stored for these callsigns, so each flight below doesn't have to look for its own
+            $stored = collect($airport_data)->pluck('callsign')->unique()->chunk(500)
+                ->flatMap(fn ($callsigns) => FlightLiveBays::whereIn('callsign', $callsigns)->orderByDesc('id')->get())
+                ->keyBy('callsign');
+
             foreach($airport_data as $flight){
 
                 $bay = $this->findBay($flight);
 
                 // Not a single bay - is it a gate that walks out to several stands (e.g. YBSU gate "2")?
                 if($bay == null && $this->isGateGroup($flight)){
-                    FlightLiveBays::updateOrCreate(['callsign' => $flight['callsign']], [
+                    $this->store($stored, $flight['callsign'], [
                         'airport'       => $flight['arrival'],
                         'departure'     => $flight['departure'],
                         'terminal'      => $flight['terminal'],
@@ -122,7 +132,7 @@ class LiveBaysJob implements ShouldQueue
                 } else {
 
                     // Bay has been found! Lets add it to the database
-                    FlightLiveBays::updateOrCreate(['callsign' => $flight['callsign']], [
+                    $this->store($stored, $flight['callsign'], [
                         'airport'       => $flight['arrival'],
                         'departure'     => $flight['departure'],
                         'terminal'      => $flight['terminal'],
@@ -136,17 +146,33 @@ class LiveBaysJob implements ShouldQueue
 
 
         ####### Delete all flight entries over 72 hours old.
-        $old_slots = FlightLiveBays::where('updated_at', '<', Carbon::now()->subDays(3))->get();
-        foreach($old_slots as $os){
-            $os->delete();
+        FlightLiveBays::where('updated_at', '<', Carbon::now()->subDays(3))->delete();
+
+    }
+
+    private function store(Collection $stored, string $callsign, array $values): void
+    {
+        $row = $stored->get($callsign);
+
+        if ($row === null) {
+            $stored->put($callsign, FlightLiveBays::create(['callsign' => $callsign] + $values));
+
+            return;
         }
 
+        $row->update($values);
+    }
+
+    // An airport's bays - loaded once per run, as every flight is matched against them
+    private function airportBays(string $icao): Collection
+    {
+        return $this->bays[$icao] ??= Bays::where('airport', $icao)->get();
     }
 
     // Gate listed on one or more stands' "Gate" in the airport file
     private function isGateGroup(array $flight): bool
     {
-        return Bays::atGate($flight['arrival'], $flight['gate'], $flight['terminal'] ?? null)->isNotEmpty();
+        return Bays::behindGate($this->airportBays($flight['arrival']), $flight['gate'], $flight['terminal'] ?? null)->isNotEmpty();
     }
 
     // Match an IRL gate to an OzBays bay. Exact match first, then a bay with the same number and any
@@ -156,11 +182,8 @@ class LiveBaysJob implements ShouldQueue
     {
         $gate = strtoupper(trim((string) $flight['gate']));
 
-        $bays = Bays::where('airport', $flight['arrival'])
-            ->when($flight['terminal'], function ($q) use ($flight) {
-                $q->where('terminal', 'LIKE', '%' . $flight['terminal'] . '%');
-            })
-            ->get();
+        $bays = $this->airportBays($flight['arrival'])
+            ->when($flight['terminal'], fn ($all, $terminal) => $all->filter(fn ($bay) => stripos((string) $bay->terminal, $terminal) !== false));
 
         $exact = $bays->first(fn ($bay) => strtoupper($bay->bay) === $gate);
         if ($exact !== null) {

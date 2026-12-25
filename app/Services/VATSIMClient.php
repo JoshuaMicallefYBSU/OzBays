@@ -2,33 +2,35 @@
 
 namespace App\Services;
 
-use GuzzleHttp\Client;
-use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
+use RuntimeException;
 
 class VATSIMClient
 {
-    public function getVATSIMData()
+    public function __construct(private VatsimFeed $feed)
     {
-        $client = new Client();
-        $responseStatus = $client->get('https://status.vatsim.net/status.json');
-        $dataUrl = json_decode($responseStatus->getBody())->data->v3[0];
+        //
+    }
 
-        $response = $client->get($dataUrl);
+    /** The whole feed, or null if it can't be had right now. */
+    public function getVATSIMData(): ?object
+    {
+        try {
+            return $this->feed->get();
+        } catch (RuntimeException $e) {
+            Log::warning($e->getMessage());
 
-        if ($response->getStatusCode() === 200) {
-            return json_decode($response->getBody());
+            return null;
         }
     }
 
     public function searchCallsign($callsign, $precise)
     {
-        $data = Cache::remember('vatsimdata', 15, function () {
-            return $this->getVATSIMData();
-        });
+        $data = $this->getVATSIMData();
 
         $controllers = [];
         
-        foreach ($data->controllers as $controller) {
+        foreach ($data->controllers ?? [] as $controller) {
             if ($precise) {
                 if ($controller->callsign == $callsign) {
                     return $controller;
@@ -51,10 +53,6 @@ class VATSIMClient
 
     public function getPilots()
     {
-    // $data = Cache::remember('vatsimdatapilots', 15, function () {
-    //     return $this->getVATSIMData();
-    // });
-
     $data = $this->getVATSIMData();
 
     return $data->pilots ?? []; // Ensures it always returns an array

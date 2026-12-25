@@ -46,7 +46,7 @@ class AirportImportTest extends TestCase
         }
 
         return [
-            'icao' => $icao, 'name' => "Test {$icao}", 'lat' => -34.9, 'lon' => 138.5,
+            'icao' => $icao, 'division' => 'PAC', 'name' => "Test {$icao}", 'lat' => -34.9, 'lon' => 138.5,
             'settings' => ['status' => 'testing'],
             'parking' => $parking,
         ];

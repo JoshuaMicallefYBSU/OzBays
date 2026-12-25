@@ -27,9 +27,18 @@ class AppServiceProvider extends ServiceProvider
     {
         // Accounts, and what they may do, come from OzSystems
         Auth::provider('ozsystems', fn () => new MemberProvider);
-        Gate::before(fn (User $user, string $ability) => $user->holds($ability) ?: null);
+        // With an airport or application, can() is about its division. With nothing, it is whether they can anywhere.
+        // Never give it the division itself: spatie/laravel-permission takes text to be a guard and removes it, so that
+        // would ask about anywhere. Use holdsIn() for that.
+        Gate::before(function (User $user, string $ability, array $arguments = []) {
+            if ($arguments !== [] && in_array($ability, config('divisions.attributes'), true)) {
+                return $user->holdsIn($ability, $arguments[0]?->division);
+            }
 
-        // Read-only admin pages (airports, bays, aircraft list) - anyone who sees the Administration menu
+            return $user->holds($ability) ?: null;
+        });
+
+        // The aircraft list - anyone who sees the Administration menu
         Gate::define('view admin', fn ($user) => $user->canAny([
             'view data', 'import airports', 'view feedback', 'view assignment logs', 'view page access',
         ]));

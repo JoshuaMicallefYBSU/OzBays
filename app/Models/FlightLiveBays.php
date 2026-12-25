@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 
 class FlightLiveBays extends Model
 {
@@ -33,10 +34,16 @@ class FlightLiveBays extends Model
         return $this->match === self::MATCH_GATE;
     }
 
-    // Stands behind the IRL gate (gate matches only)
-    public function gateBays()
+    // Stands behind the IRL gate (gate matches only). Pass the airport's bays when they are already loaded.
+    public function gateBays(?Collection $airportBays = null)
     {
-        return $this->isGateMatch() ? Bays::atGate($this->airport, $this->gate, $this->terminal) : collect();
+        if (! $this->isGateMatch()) {
+            return collect();
+        }
+
+        return $airportBays === null
+            ? Bays::atGate($this->airport, $this->gate, $this->terminal)
+            : Bays::behindGate($airportBays, $this->gate, $this->terminal);
     }
 
     // Rows that point at something - a single bay, or a gate group

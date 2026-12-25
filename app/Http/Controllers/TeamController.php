@@ -11,13 +11,11 @@ class TeamController extends Controller
     {
         $members = $directory->active();
 
-        $leadership = $members->filter(fn (User $user) => $user->hasAnyRole(['Lead Developer', 'Developer']))
-            ->sortByDesc(fn (User $user) => $user->hasRole('Lead Developer'))
-            ->values();
+        // Whoever can do the most first
+        $team = $members->filter(fn (User $user) => $user->isOnTeam())
+            ->sortByDesc(fn (User $user) => count($user->ability_list));
 
-        $community = $members->filter(fn (User $user) => $user->hasAnyRole(['Maintainer', 'Contributor']))
-            ->sortByDesc(fn (User $user) => $user->hasRole('Maintainer'))
-            ->values();
+        [$leadership, $community] = $team->partition(fn (User $user) => $user->isDeveloper())->map->values()->all();
 
         return view('team.index', compact('leadership', 'community'));
     }

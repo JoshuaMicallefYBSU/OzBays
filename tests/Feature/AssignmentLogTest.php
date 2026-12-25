@@ -9,6 +9,7 @@ use App\Models\Bays;
 use App\Models\Flights;
 use App\Models\FlightLiveBays;
 use App\Models\User;
+use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Spatie\Permission\Models\Role;
@@ -181,6 +182,19 @@ class AssignmentLogTest extends TestCase
             ->assertOk()
             ->assertSeeInOrder(['ASSIGNED', 'REGISTERED'])
             ->assertSee('A1');
+    }
+
+    public function test_logs_over_30_days_old_are_deleted_daily(): void
+    {
+        foreach (['OLD1' => 31, 'NEW1' => 29] as $callsign => $days) {
+            $this->travelTo(now()->subDays($days), fn () => AssignmentLog::record('YBBN', $callsign, 'registered'));
+        }
+
+        $scheduled = collect(app(Schedule::class)->events())->first(fn ($event) => str_contains((string) $event->command, 'model:prune'));
+        $this->assertSame('15 17 * * *', $scheduled?->expression);
+        $this->artisan('model:prune', ['--model' => [AssignmentLog::class]])->assertSuccessful();
+
+        $this->assertSame(['NEW1'], AssignmentLog::pluck('callsign')->all());
     }
 
     public function test_developers_can_search_the_airport_log_by_callsign(): void

@@ -44,6 +44,11 @@ class AirportImporter
             }
         }
 
+        // Files from before divisions have none, which leaves the airport in the one it is in
+        if (isset($airport['division']) && ! in_array($airport['division'], array_keys(config('divisions.names')), true)) {
+            $errors[] = '"division" must be one of: '.implode(', ', array_keys(config('divisions.names'))).'.';
+        }
+
         if (empty($airport['parking']) || ! is_array($airport['parking'])) {
             $errors[] = '"parking" must contain at least one bay.';
 
@@ -110,7 +115,7 @@ class AirportImporter
     public const AIRPORT_FIELDS = [
         'name' => 'Name', 'lat' => 'Latitude', 'lon' => 'Longitude', 'color' => 'Colour', 'status' => 'Status',
         'eibt_variable' => 'EIBT Multiplier', 'taxi_time' => 'Taxi Time',
-        'controller_prefix' => 'Controller Prefix',
+        'controller_prefix' => 'Controller Prefix', 'division' => 'Division',
     ];
 
     public const BAY_FIELDS = [
@@ -177,7 +182,7 @@ class AirportImporter
             'eibt_variable' => $airport['settings']['eibt_config'] ?? 1.4,
             'taxi_time' => $airport['settings']['taxi_time'] ?? 15,
             'controller_prefix' => $airport['settings']['controller_prefix'] ?? null,
-        ];
+        ] + (isset($airport['division']) ? ['division' => $airport['division']] : []);
     }
 
     // Database attributes for every bay in the file, keyed by bay code

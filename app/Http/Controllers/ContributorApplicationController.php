@@ -5,15 +5,15 @@ namespace App\Http\Controllers;
 use App\Models\ContributorApplication;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\Rule;
 
 class ContributorApplicationController extends Controller
 {
     // Anyone already on the team doesn't need to apply
-    private const TEAM_ROLES = ['Lead Developer', 'Developer', 'Maintainer', 'Contributor'];
-
     public static function canApply(User $user): bool
     {
-        return ! $user->hasAnyRole(self::TEAM_ROLES)
+        return ! $user->isOnTeam()
             && ! ContributorApplication::pending()->where('user_id', $user->id)->exists();
     }
 
@@ -26,7 +26,7 @@ class ContributorApplicationController extends Controller
 
         return view('dashboard.contribute', [
             'pending' => $pending,
-            'onTeam'  => $user->hasAnyRole(self::TEAM_ROLES),
+            'onTeam'  => $user->isOnTeam(),
         ]);
     }
 
@@ -39,6 +39,7 @@ class ContributorApplicationController extends Controller
         }
 
         $data = $request->validate([
+            'division'    => ['required', Rule::in(array_keys(config('divisions.names')))],
             'description' => 'required|string|max:5000',
             'experience'  => 'nullable|string|max:5000',
         ]);
@@ -70,14 +71,17 @@ class ContributorApplicationController extends Controller
     ### ADMIN - Review
     public function index()
     {
-        $pending = ContributorApplication::pending()->oldest()->get();
-        $reviewed = ContributorApplication::where('status', '!=', 'pending')->latest('reviewed_at')->limit(50)->get();
+        $divisions = auth()->user()->divisionsFor('review applications');
+        $pending = ContributorApplication::pending()->whereIn('division', $divisions)->oldest()->get();
+        $reviewed = ContributorApplication::whereIn('division', $divisions)->where('status', '!=', 'pending')->latest('reviewed_at')->limit(50)->get();
 
         return view('dashboard.admin.applications.index', compact('pending', 'reviewed'));
     }
 
     public function approve(ContributorApplication $application)
     {
+        Gate::authorize('review applications', $application);
+
         if ($application->status !== 'pending') {
             return back()->with('error', 'This application has already been reviewed.');
         }
@@ -85,11 +89,13 @@ class ContributorApplicationController extends Controller
         $application->update(['status' => 'approved', 'reviewed_by' => auth()->id(), 'reviewed_at' => now()]);
 
         // Roles are managed in OzSystems - one given here would be undone by the next sync
-        return back()->with('success', 'Application approved - now give '.$application->user?->fullName('FLC').' the Contributor role in OzSystems.');
+        return back()->with('success', 'Application approved - now give '.$application->user?->fullName('FLC').' the Contributor role for '.$application->division.' in OzSystems.');
     }
 
     public function reject(ContributorApplication $application)
     {
+        Gate::authorize('review applications', $application);
+
         if ($application->status !== 'pending') {
             return back()->with('error', 'This application has already been reviewed.');
         }
