@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="OzBays">
+  <rect width="32" height="32" rx="7" fill="#060A13"/>
+  <path d="M13.88 25.98A10.2 10.2 0 0 1 13.88 6.02" fill="none" stroke="#EEF2FB" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M18.12 6.02A10.2 10.2 0 0 1 18.12 25.98" fill="none" stroke="#FFD400" stroke-width="2.8" stroke-linecap="round"/>
+  <path transform="translate(16 16) scale(.8214) translate(-16 -16)" d="M16 9.6V22.4M16 12.2H11M16 16H21M16 19.8H11" fill="none" stroke="#EEF2FB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
