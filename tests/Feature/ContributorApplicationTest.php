@@ -24,6 +24,7 @@ class ContributorApplicationTest extends TestCase
         $user = $this->createUser(1, 'VATSIM Member');
 
         $this->actingAs($user)->post(route('dashboard.contribute.store'), [
+            'division'    => 'PAC',
             'description' => 'Keep YMML bays up to date',
             'experience'  => 'Ramp agent for 3 years',
         ])->assertRedirect(route('dashboard.index'));
@@ -38,7 +39,7 @@ class ContributorApplicationTest extends TestCase
     {
         $user = $this->createUser(1, 'VATSIM Member');
 
-        $this->actingAs($user)->post(route('dashboard.contribute.store'), ['experience' => 'x'])
+        $this->actingAs($user)->post(route('dashboard.contribute.store'), ['division' => 'PAC', 'experience' => 'x'])
             ->assertSessionHasErrors('description');
 
         $this->assertSame(0, ContributorApplication::count());
@@ -49,10 +50,10 @@ class ContributorApplicationTest extends TestCase
         $pilot = $this->createUser(1, 'VATSIM Member');
         ContributorApplication::create(['user_id' => $pilot->id, 'description' => 'first']);
 
-        $this->actingAs($pilot)->post(route('dashboard.contribute.store'), ['description' => 'second']);
+        $this->actingAs($pilot)->post(route('dashboard.contribute.store'), ['division' => 'PAC', 'description' => 'second']);
 
-        $contributor = $this->createUser(2, 'Contributor');
-        $this->actingAs($contributor)->post(route('dashboard.contribute.store'), ['description' => 'again']);
+        $contributor = $this->createUser(2, 'OzBays: PAC Contributor');
+        $this->actingAs($contributor)->post(route('dashboard.contribute.store'), ['division' => 'PAC', 'description' => 'again']);
 
         $this->assertSame(1, ContributorApplication::count());
     }
@@ -60,7 +61,7 @@ class ContributorApplicationTest extends TestCase
     public function test_reviewer_sees_outstanding_applications_and_can_approve(): void
     {
         $pilot = $this->createUser(1, 'VATSIM Member');
-        $reviewer = $this->createUser(2, 'Maintainer');
+        $reviewer = $this->createUser(2, 'OzBays: PAC Maintainer');
         $application = ContributorApplication::create(['user_id' => $pilot->id, 'description' => 'Perth data']);
 
         $this->actingAs($reviewer)->get(route('dashboard.admin.applications.index'))
@@ -72,28 +73,28 @@ class ContributorApplicationTest extends TestCase
         $application->refresh();
         $this->assertSame('approved', $application->status);
         $this->assertSame($reviewer->id, $application->reviewed_by);
-        $this->assertFalse($pilot->fresh()->hasRole('Contributor')); // given in OzSystems
+        $this->assertFalse($pilot->fresh()->hasRole('OzBays: PAC Contributor')); // given in OzSystems
     }
 
     public function test_reviewer_can_reject_and_the_user_can_apply_again(): void
     {
         $pilot = $this->createUser(1, 'VATSIM Member');
-        $reviewer = $this->createUser(2, 'Maintainer');
+        $reviewer = $this->createUser(2, 'OzBays: PAC Maintainer');
         $application = ContributorApplication::create(['user_id' => $pilot->id, 'description' => 'first']);
 
         $this->actingAs($reviewer)->post(route('dashboard.admin.applications.reject', $application));
 
         $this->assertSame('rejected', $application->fresh()->status);
-        $this->assertFalse($pilot->fresh()->hasRole('Contributor'));
+        $this->assertFalse($pilot->fresh()->hasRole('OzBays: PAC Contributor'));
 
-        $this->actingAs($pilot)->post(route('dashboard.contribute.store'), ['description' => 'second']);
+        $this->actingAs($pilot)->post(route('dashboard.contribute.store'), ['division' => 'PAC', 'description' => 'second']);
         $this->assertSame(1, ContributorApplication::pending()->count());
     }
 
     public function test_dashboard_shows_apply_button_and_reviewers_see_the_outstanding_badge(): void
     {
         $pilot = $this->createUser(1, 'VATSIM Member');
-        $reviewer = $this->createUser(2, 'Maintainer');
+        $reviewer = $this->createUser(2, 'OzBays: PAC Maintainer');
 
         $this->actingAs($pilot)->get(route('dashboard.index'))->assertOk()->assertSee('Apply to Contribute');
 
@@ -116,7 +117,7 @@ class ContributorApplicationTest extends TestCase
         $this->actingAs($pilot)->get(route('dashboard.admin.applications.index'))->assertForbidden();
         $this->actingAs($pilot)->post(route('dashboard.admin.applications.approve', $application))->assertForbidden();
 
-        $this->assertFalse($pilot->fresh()->hasRole('Contributor'));
+        $this->assertFalse($pilot->fresh()->hasRole('OzBays: PAC Contributor'));
     }
 
     public function test_dashboard_swaps_apply_for_rescind_while_an_application_is_pending(): void
@@ -165,7 +166,7 @@ class ContributorApplicationTest extends TestCase
 
     public function test_withdrawn_applications_show_as_withdrawn_to_reviewers(): void
     {
-        $maintainer = $this->createUser(1, 'Maintainer');
+        $maintainer = $this->createUser(1, 'OzBays: PAC Maintainer');
         $applicant = $this->createUser(2, 'VATSIM Member');
         ContributorApplication::create(['user_id' => $applicant->id, 'description' => 'YMML bays', 'status' => 'withdrawn', 'reviewed_at' => now()]);
 

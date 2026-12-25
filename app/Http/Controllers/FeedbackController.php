@@ -8,7 +8,6 @@ use App\Notifications\SystemNotification;
 use App\Services\HtmlSanitizer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
 class FeedbackController extends Controller
@@ -183,7 +182,7 @@ class FeedbackController extends Controller
             ])->throw();
         } catch (\Throwable $e) {
             // Feedback is already saved - a webhook failure shouldn't lose it or error for the user
-            Log::error('Feedback webhook failed for feedback #'.$feedback->id.': '.$e->getMessage());
+            report($e);
         }
     }
 
@@ -215,7 +214,7 @@ class FeedbackController extends Controller
                 ]],
             ])->throw();
         } catch (\Throwable $e) {
-            Log::error('Feedback reply webhook failed for feedback #'.$feedback->id.': '.$e->getMessage());
+            report($e);
         }
     }
 }

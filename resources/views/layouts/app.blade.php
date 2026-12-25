@@ -110,7 +110,7 @@ use Carbon\Carbon;
             </li>
 
             @canany(['view data', 'view feedback', 'view assignment logs', 'view page access'])
-            @php($pendingApplications = auth()->user()->can('review applications') ? \App\Models\ContributorApplication::pending()->count() : 0)
+            @php($pendingApplications = auth()->user()->can('review applications') ? \App\Models\ContributorApplication::pending()->whereIn('division', auth()->user()->divisionsFor('review applications'))->count() : 0)
             <li class="nav-item dropdown">
               <a class="nav-link dropdown-toggle {{ str_contains(request()->url(), 'admin') == true ? 'active' : '' }} " href="" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 <i class="fa fa-cog">
@@ -119,7 +119,9 @@ use Carbon\Carbon;
                 @if($pendingApplications > 0)<span class="badge badge-pill badge-warning">{{$pendingApplications}}</span>@endif
               </a>
               <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                <a class="dropdown-item" href="{{route('dashboard.admin.airport.all')}}">View Airports</a>
+                @can('view data')
+                  <a class="dropdown-item" href="{{route('dashboard.admin.airport.all')}}">View Airports</a>
+                @endcan
                 <a class="dropdown-item" href="{{route('dashboard.admin.aircraft.all')}}">View Aircraft List</a>
                 @can('approve changes')
                   <div class="dropdown-divider"></div> {{-- Divider --}}
@@ -188,6 +190,7 @@ use Carbon\Carbon;
                 <div class="dropdown-divider"></div> --}}
                 <a class="dropdown-item" href="{{route('dashboard.index')}}">Dashboard</a>
                 <a class="dropdown-item" href="{{route('dashboard.settings.index')}}">My Settings</a>
+                <div class="dropdown-divider"></div> {{-- Divider --}}
                 <a class="dropdown-item" href="{{ config('ozsystems.url') }}/profile">OzSystems Profile</a>
                 {{-- My Feedback hidden during the VATPAC Trial - feedback goes to the VATPAC helpdesk instead, see nav CTA above --}}
                 {{-- <a class="dropdown-item" href="{{route('feedback.my.index')}}">My Feedback</a> --}}

@@ -51,10 +51,7 @@ class AirLabsClient
                 $body = json_decode($response->getBody(), true);
 
                 if (isset($body['error'])) {
-                    Log::error('AirLabs schedules request returned an error', [
-                        'icao'  => $icao,
-                        'error' => $body['error'],
-                    ]);
+                    $this->failed('schedules request returned an error', $icao, $body['error']);
 
                     return null;
                 }
@@ -69,10 +66,7 @@ class AirLabsClient
                 $offset += count($rows);
             }
         } catch (GuzzleException $e) {
-            Log::error('AirLabs schedules request failed', [
-                'icao'  => $icao,
-                'error' => $e->getMessage(),
-            ]);
+            $this->failed('schedules request failed', $icao, $e->getMessage());
 
             return null;
         }
@@ -103,7 +97,7 @@ class AirLabsClient
                 ],
             ]);
         } catch (GuzzleException $e) {
-            Log::error('AirLabs airport request failed', ['icao' => $icao, 'error' => $e->getMessage()]);
+            $this->failed('airport request failed', $icao, $e->getMessage());
 
             return null;
         }
@@ -111,7 +105,7 @@ class AirLabsClient
         $body = json_decode($response->getBody(), true);
 
         if (isset($body['error'])) {
-            Log::error('AirLabs airport request returned an error', ['icao' => $icao, 'error' => $body['error']]);
+            $this->failed('airport request returned an error', $icao, $body['error']);
 
             return null;
         }
@@ -123,5 +117,13 @@ class AirLabsClient
         }
 
         return ['name' => $airport['name'] ?? null, 'lat' => (float) $airport['lat'], 'lon' => (float) $airport['lng']];
+    }
+
+    private function failed(string $what, string $icao, array|string $error): void
+    {
+        Log::error('AirLabs '.$what, ['icao' => $icao, 'error' => $error]);
+
+        // One alert however many airports it affects
+        app(ErrorReporter::class)->send('[OzBays] AirLabs Failed', "AirLabs {$what} for {$icao}: ".(is_array($error) ? json_encode($error) : $error), $what);
     }
 }

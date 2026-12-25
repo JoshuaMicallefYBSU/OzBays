@@ -18,7 +18,7 @@ use App\Services\OzSystems\Members;
 use App\Services\OzSystems\OzSystemsClient;
 use App\Services\AircraftSizes;
 use App\Services\AirportFlightState;
-use App\Services\DiscordClient;
+use App\Services\ErrorReporter;
 use App\Services\HoppieClient;
 use Carbon\Carbon;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -55,7 +55,7 @@ class BayAllocation implements ShouldQueue
         $test = [];
 
         // Keep the OzBays Hoppie station logged in (runs every minute with this job) - Production only
-        if (env('APP_ENV') == 'production') {
+        if (config('app.env') === 'production') {
             app(HoppieClient::class)->logon();
         }
 
@@ -103,19 +103,19 @@ class BayAllocation implements ShouldQueue
 
         // Initialise all Variables
         $allFlights = Flights::with('assignedBay')->get(); // Used to check for any slots that were assigned, and then the aircraft diverted.
-        $flights = Flights::where('online', 1)->orderBy('distance', 'desc')->get();
+        $flights = Flights::where('online', 1)->with('assignedBay')->orderBy('distance', 'desc')->get();
         $airports = Airports::all()->keyBy('icao');
-        $bays = Bays::all();
 
-        $initialAssignment = false;
         $occupiedBays = []; // List of all bays currently with an Aircraft parked in them
-        $baysInside = [];
         $unscheduledArrivals = []; // List of all Arrivals within 300NM with no gate assigned
         $recomputeAircraft = []; // All Aircraft requiring Bay Recompute
 
         // # BAY OCCUPANCY CHECKER - This needs to be done first everytime.
         // Set all bays as clear (will be propogated through shortly) - one query rather than saving every bay
         Bays::query()->update(['clear' => 1]);
+
+        // Loaded after the reset above - with an old "clear" value, marking a bay as occupied would not be saved
+        $baysByAirport = Bays::all()->groupBy('airport');
 
         // dd($flights);
 
@@ -129,13 +129,9 @@ class BayAllocation implements ShouldQueue
                 $parkedBay = null; // Closest bay to the aircraft, for the flight log
                 $parkedDistance = null;
 
-                // Search through every single bay to see if there are any presently being occupied.
-                foreach ($bays as $bay) {
-
-                    // Only do calculations for bays at the airport of interest
-                    if ($bay->airport !== $dist['ICAO']) {
-                        continue;
-                    }
+                // Search through every bay at the airport to see if there are any presently being occupied.
+                $airportBays = $baysByAirport->get($dist['ICAO'], collect());
+                foreach ($airportBays as $bay) {
 
                     // Calculate Aircraft Distance from all bays at the airport
                     $distance = $this->BayDistanceChecker(
@@ -145,8 +141,6 @@ class BayAllocation implements ShouldQueue
                     // Find all bays within the
                     if ($distance <= 30) {
 
-                        $baysInside[] = $bay->bay;
-
                         if ($parkedDistance === null || $distance < $parkedDistance) {
                             $parkedBay = $bay;
                             $parkedDistance = $distance;
@@ -154,12 +148,8 @@ class BayAllocation implements ShouldQueue
 
                         $core = $this->bayCore($bay->bay);
 
-                        $acBays = Bays::where('airport', $dist['ICAO'])
-                            ->whereRaw(
-                                'bay REGEXP ?',
-                                ['^'.$core.'(?!\\d)([A-Z])?$']
-                            )
-                            ->get();
+                        // Every bay on the same stand - e.g. D55, D55A and D55B
+                        $acBays = $airportBays->filter(fn ($acb) => preg_match('/^'.$core.'[A-Z]?$/i', $acb->bay) === 1);
 
                         foreach ($acBays as $acb) {
                             $occupiedBays[$acb->id] = [
@@ -212,10 +202,7 @@ class BayAllocation implements ShouldQueue
 
             // Remove all slots for Departure - They have now left the gate
             if ($bay->FlightInfo !== null) {
-                $slotsClear = BayAllocations::where('callsign', $bay->FlightInfo->id)->get();
-                foreach ($slotsClear as $slot) {
-                    $slot->delete();
-                }
+                BayAllocations::where('callsign', $bay->FlightInfo->id)->delete();
             }
 
             // // Update the bay as available
@@ -224,16 +211,8 @@ class BayAllocation implements ShouldQueue
             $bay->save();
         }
 
-        // Bays with planned arrivals. Check Slots and update status as required
-        $bookedBays = Bays::where('status', 1)->get();
-        foreach ($bookedBays as $bay) {
-            // Any slot allocations? if not, then set bay as available
-            if (empty($bay->arrivalSlots) || $bay->arrivalSlots->isEmpty()) {
-                $bay->status = null;
-                $bay->callsign = null;
-                $bay->save();
-            }
-        }
+        // Bays with planned arrivals. Any without a slot allocation are available again
+        Bays::where('status', 1)->whereDoesntHave('arrivalSlots')->update(['status' => null, 'callsign' => null]);
 
         // Check and see if a airport Airport does not match the FlightPlan Arrival. If that is the case, delete the slot
         foreach ($allFlights as $flight) {
@@ -306,14 +285,13 @@ class BayAllocation implements ShouldQueue
         // rather than every minute the aircraft remains parked.
         $newlyOccupiedBays = [];
 
+        $existingSlots = BayAllocations::whereIn('bay', array_keys($occupiedBays))->get(['bay', 'callsign'])
+            ->mapWithKeys(fn ($slot) => [$slot->bay.'|'.$slot->callsign => true]);
+
         foreach ($occupiedBays as $bayInfo) {
 
             // Look if there is a slot for the aircraft
-            $slot = BayAllocations::where('bay', $bayInfo['bay_id'])->where('callsign', $bayInfo['callsign_id'])->get();
-
-            // dd($slot);
-
-            if ($slot->isEmpty()) {
+            if (! $existingSlots->has($bayInfo['bay_id'].'|'.$bayInfo['callsign_id'])) {
 
                 $eobt = $this->bayTimeCalcs($bayInfo['type']);
 
@@ -337,27 +315,24 @@ class BayAllocation implements ShouldQueue
 
         // Loop through each $occupiedBays and see if there are any slots that do not match the Aircraft
         // - If there are, we need to add the aircraft to the bay_conficts table, and later on do some reassignment.
-        $data = [];
+        // Every planned slot, kept in step below as slots are deleted or become occupied
+        $plannedSlots = BayAllocations::where('status', 'PLANNED')->with('FlightInfo')->get()->keyBy('id');
 
         foreach ($occupiedBays as $departure) {
 
-            // dd($occupiedBays);
-
             // Bay names repeat between airports (YMML/YSSY both have D1-D9, YBBN/YPAD/YPPH all have 15-23), so
             // only planned slots at the airport this aircraft is parked at can conflict with it
-            $futureSlots = BayAllocations::where('status', 'PLANNED')
-                ->where('airport', $departure['airport'])
-                ->where('bay_core', $departure['bay_core'])
-                ->with('BayInfo')
-                ->get();
-            if (empty($futureSlots) || $futureSlots->isEmpty()) {
+            $futureSlots = $plannedSlots->filter(
+                fn ($slot) => $slot->airport === $departure['airport'] && $slot->bay_core === $departure['bay_core']
+            );
+            if ($futureSlots->isEmpty()) {
 
                 // Aircraft has parked at bay that is either their scheduled, or a unscheduled bay
                 echo 'No Planned Slots for '.$departure['airport'].', '.$departure['bay_name'].' where '.$departure['callsign'].' is parked <br>';
 
                 // Check for any Old Planned Slots, and delete them if so
-                $oldSlots = BayAllocations::where('status', 'PLANNED')->where('callsign', $departure['callsign_id'])->get();
-                if (empty($oldSlots) || $oldSlots->isEmpty()) {
+                $oldSlots = $plannedSlots->filter(fn ($slot) => $slot->callsign == $departure['callsign_id']);
+                if ($oldSlots->isEmpty()) {
                     // Don't need to do anything. They parked and do not have an arrival slot
                     if (isset($newlyOccupiedBays[$departure['bay_id']])) {
                         AssignmentLog::record($departure['airport'], $departure['callsign'], 'parked', 'Parked on Bay '.$departure['bay_name'], [
@@ -366,9 +341,8 @@ class BayAllocation implements ShouldQueue
                     }
                 } else {
                     echo ' - Checked: Aicraft has arrived and parked on incorrect bay <br>';
-                    foreach ($oldSlots as $slots) {
-                        $slots->delete();
-                    }
+                    BayAllocations::whereIn('id', $oldSlots->keys())->delete();
+                    $plannedSlots->forget($oldSlots->keys()->all());
                     Log::channel('allocations')->error($departure['callsign'].' has parked at an incorrect bay at '.$departure['airport']);
 
                     if (isset($newlyOccupiedBays[$departure['bay_id']])) {
@@ -392,14 +366,14 @@ class BayAllocation implements ShouldQueue
 
                         $slot->status = 'OCCUPIED';
                         $slot->save();
+                        $plannedSlots->forget($slot->id);
 
                         AssignmentLog::record($departure['airport'], $departure['callsign'], 'parked', 'Parked on assigned Bay '.$departure['bay_name'], [
                             'bay' => $departure['bay_name'],
                         ], $departure['cid']);
                     } else {
                         echo ' - Aircraft has caused a conflict with an arrival aircraft! Add to be checked in 4 Minutes <br> ';
-                        $data[] = $slot;
-                        $bay = BayConflicts::updateorCreate(['bay' => $slot['bay'], 'callsign' => $slot['callsign']]);
+                        BayConflicts::updateorCreate(['bay' => $slot['bay'], 'callsign' => $slot['callsign']]);
 
                         $displacedFlight = $slot->FlightInfo;
                         if ($displacedFlight !== null) {
@@ -419,8 +393,6 @@ class BayAllocation implements ShouldQueue
             // Search through all
         }
 
-        // dd($data);
-
         // Loop through the reassignment aircraft. Waits for min 4 mins before checking
         // - Does conflict still exist (e.g. is bay occupied) - Yes, reassign | No, delete entry and continue.
         // - Set assigned bay to null, and
@@ -431,7 +403,7 @@ class BayAllocation implements ShouldQueue
                 ->orWhereHas('FlightInfo', function ($f) {
                     $f->where('distance', '<=', self::IMMEDIATE_REASSIGN_RADIUS_NM);
                 });
-        })->with('SlotInfo')->with('FlightInfo')->get();
+        })->get();
         $info2 = [];
         foreach ($conflicts as $conflict) {
 
@@ -907,11 +879,9 @@ class BayAllocation implements ShouldQueue
                     'eobt' => $eobt,
                 ]);
 
-                $markBay = Bays::where('id', $bayID->id)->first();
-
-                $markBay->status = 1;
-                $markBay->callsign = $info['cs'];
-                $markBay->save();
+                $bayID->status = 1;
+                $bayID->callsign = $info['cs'];
+                $bayID->save();
             }
 
             // Record Scheduled Bay in Flights Table
@@ -972,18 +942,11 @@ class BayAllocation implements ShouldQueue
                 'initial' => $initial,
             ], optional($info['ac_model'] ?? null)->cid);
 
-            $discord = app(DiscordClient::class);
-            try {
-                $discord->sendMessageWithEmbed(
-                    config('services.discord.'.config('app.env').'.errors'),
-                    '[OzBays] Bay Assignment Failed | '.($info['cs'] ?? 'UNKNOWN'),
-                    Str::limit("{$errorMessage}\n> ".($info['ac_model'] ?? ''), 3000),
-                    'fc0303',
-                );
-            } catch (\Exception $e) {
-                // if discord fails, log the error, but don't kill the whole job
-                Log::channel('bays')->error("Failed to send Discord message: " . $e->getMessage());
-            }
+            app(ErrorReporter::class)->send(
+                '[OzBays] Bay Assignment Failed | '.($info['cs'] ?? 'UNKNOWN'),
+                Str::limit("{$errorMessage}\n> ".($info['ac_model'] ?? ''), 3000),
+                $errorMessage,
+            );
 
             return null; // <-- This prevents the outer loop from crashing
         }
@@ -1040,7 +1003,7 @@ class BayAllocation implements ShouldQueue
         $Uplink = 'Not connected to Hoppie';
 
         // Only run the check on Production with an Active Airport
-        if (env('APP_ENV') == 'production') {
+        if (config('app.env') === 'production') {
             Log::channel('hoppie')->error('Attempting Hoppie Message for Flight '.$flight);
 
             if ($hoppie->isConnected($flight)) {

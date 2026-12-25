@@ -3,8 +3,6 @@
 namespace App\Services;
 
 use GuzzleHttp\Client;
-use App\Jobs\ProcessDiscordRoles;
-use GuzzleHttp\Exception\ClientException;
 use Carbon\Carbon;
 
 class DiscordClient
@@ -15,9 +13,12 @@ class DiscordClient
     {
         $this->client = new Client([
             'base_uri' => 'https://discord.com/api/v10/',
+            // Never hold up a page or job for long when Discord is down
+            'connect_timeout' => 3,
+            'timeout' => 5,
             'headers' => [
                 'Accept' => 'application/json',
-                'Authorization' => 'Bot '.env('DISCORD_BOT_TOKEN'),
+                'Authorization' => 'Bot '.config('services.discord.bot_token'),
             ],
         ]);
     }
@@ -40,8 +41,6 @@ class DiscordClient
 
     public function sendMessageWithEmbed($channelId, $title, $description, $color)
     {
-        sleep(0.2);
-        
         $response = $this->client->post("channels/{$channelId}/messages", [
             'json' => [
                 "tts" => false,

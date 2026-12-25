@@ -127,15 +127,8 @@ class BayAllocationHoppieTest extends TestCase
 
     private function withProductionEnv(callable $callback)
     {
-        $previous = $_ENV['APP_ENV'] ?? getenv('APP_ENV');
-        putenv('APP_ENV=production');
-        $_ENV['APP_ENV'] = 'production';
+        config(['app.env' => 'production']);
 
-        try {
-            return $callback();
-        } finally {
-            putenv("APP_ENV={$previous}");
-            $_ENV['APP_ENV'] = $previous;
-        }
+        return $callback();
     }
 }

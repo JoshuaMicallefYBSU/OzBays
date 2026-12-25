@@ -19,6 +19,11 @@ class Members
 
     private const RETRY = 'ozsystems:retry';
 
+    /** There while the copy is new enough, so that most requests need not decrypt everyone to find out. */
+    private const FRESH = 'ozsystems:fresh';
+
+    private const FRESH_MINUTES = 5.5;
+
     private const KEEP_HOURS = 24;
 
     /** @var array{fetched_at: ?int, accounts: array<int, array<string, mixed>>}|null */
@@ -139,7 +144,7 @@ class Members
     /** A backup for the scheduler, run after a page has been sent. */
     public function refreshIfDue(): void
     {
-        if (OzSystemsClient::connected() && $this->minutesOld() > 5.5) {
+        if (OzSystemsClient::connected() && ! Cache::has(self::FRESH) && $this->minutesOld() > self::FRESH_MINUTES) {
             $this->tryRefresh();
         }
     }
@@ -190,6 +195,10 @@ class Members
             $until = now()->setTimestamp($copy['fetched_at'] ?? now()->getTimestamp())->addHours(self::KEEP_HOURS);
 
             Cache::put(self::KEY, Crypt::encryptString(json_encode($copy, JSON_THROW_ON_ERROR)), $until);
+
+            if ($copy['fetched_at'] !== null) {
+                Cache::put(self::FRESH, true, now()->setTimestamp($copy['fetched_at'])->addSeconds((int) (self::FRESH_MINUTES * 60)));
+            }
 
             $this->copy = $copy;
             $this->loaded = true;

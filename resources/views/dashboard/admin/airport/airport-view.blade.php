@@ -7,7 +7,7 @@
         'message' => "NOTE: Information on this page is not yet editable. This is for viewing purposes only."
     ])
 
-    @can('import airports')
+    @can('import airports', $airport)
         @if(session('airport_file_updated') && $hasSiteFile)
             <div class="alert alert-info d-flex align-items-center justify-content-between flex-wrap">
                 <span><i class="fa-solid fa-file-code"></i> {{$airport->icao}}.json has been rebuilt with these changes. Download it to update the copy on GitHub.</span>
@@ -23,7 +23,7 @@
 
             <div class="pb-3">
                 <a href="{{route('dashboard.admin.airport.all')}}"> <i class="fas fa-arrow-left"></i> See All Airports</a>
-                @can('import airports')
+                @can('import airports', $airport)
                     <a href="{{route('dashboard.admin.airport.navigraph', $airport->icao)}}" class="ml-3"><i class="fa-solid fa-map-pin"></i> Navigraph Names</a>
                     @if($hasSiteFile)
                         <a href="{{route('dashboard.admin.airport.download', $airport->icao)}}" class="ml-3"><i class="fa-solid fa-download"></i> Download {{$airport->icao}}.json</a>
@@ -136,26 +136,26 @@
 
                 {{-- Airport Status --}}
                 @if($airport->status == 'testing')
-                    @can('update status')
+                    @can('update status', $airport)
                         <a data-target="#activateAirportModal" data-toggle="modal" style="cursor: pointer" class="btn btn-success">Activate Airport</a><br>
                     @endcan
                 @endif
 
                 @if($airport->status == 'active')
-                    @can('update status')
+                    @can('update status', $airport)
                         <a data-target="#disableAirportModal" data-toggle="modal" style="cursor: pointer" class="btn btn-danger">Disable Airport</a><br>
                     @endcan
                 @endif
 
                 {{-- Live Bays Status --}}
                 @if($airport->live_bays == 0)
-                    @can('update status')
+                    @can('update status', $airport)
                         <a data-target="#activateLiveModal" data-toggle="modal" style="cursor: pointer; margin-left: 10px;" class="btn btn-success">Activate Live Bays</a><br>
                     @endcan
                 @endif
 
                 @if($airport->live_bays == 1)
-                    @can('update status')
+                    @can('update status', $airport)
                         <a data-target="#deactivateLiveModal" data-toggle="modal" style="cursor: pointer; margin-left: 10px;" class="btn btn-danger">Deactivate Live Bays</a><br>
                     @endcan
                 @endif
@@ -168,7 +168,7 @@
             ></iframe>
 
             {{-- Delete Airport --}}
-            @can('delete airports')
+            @can('delete airports', $airport)
                 <div class="oz-danger-zone mt-4">
                     <h5><i class="fa fa-exclamation-triangle"></i> Delete Airport</h5>
                     <p>Permanently removes {{$airport->icao}}, all {{$airport->allBays->count()}} of its bays, any bay assignments and its uploaded airport file. Flight history is kept.</p>
@@ -180,7 +180,7 @@
     </div>
 
     {{-- Delete Airport Modal --}}
-    @can('delete airports')
+    @can('delete airports', $airport)
     <div class="modal fade" id="deleteAirportModal" tabindex="-1" role="dialog">
         <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content">

@@ -25,6 +25,7 @@ class Airports extends Model
         'stats_inbound_bay_assigned',
         'stats_ground_breakdown',
         'controller_prefix',
+        'division',
     ];
 
     protected $casts = [

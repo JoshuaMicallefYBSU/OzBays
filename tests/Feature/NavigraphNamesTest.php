@@ -40,7 +40,7 @@ class NavigraphNamesTest extends TestCase
     private function airport(array $parking): array
     {
         return [
-            'icao' => 'YAAA', 'name' => 'Test', 'lat' => -34.9, 'lon' => 138.5, 'settings' => ['status' => 'testing'],
+            'icao' => 'YAAA', 'division' => 'PAC', 'name' => 'Test', 'lat' => -34.9, 'lon' => 138.5, 'settings' => ['status' => 'testing'],
             'parking' => array_map(fn ($bay) => $bay + ['lat' => -34.9, 'lon' => 138.5, 'AC' => 'B738', 'Priority' => 5], $parking),
         ];
     }

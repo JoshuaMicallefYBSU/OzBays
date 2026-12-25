@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Support\DonutChart;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
 use App\Models\Airline;
 use App\Models\Airports;
@@ -46,9 +47,39 @@ class DashboardController extends Controller
     ################## ADMIN SECTION
     public function airportList()
     {
-        $airports = Airports::all();
+        $airports = Airports::whereIn('division', auth()->user()->divisionsFor('view data'))->withCount('allBays')->get();
 
         return view('dashboard.admin.airport.airport-list', compact('airports'));
+    }
+
+    // The airport, or null when there isn't one. Stops anyone who can't do this in the airport's division.
+    private function findAirport(string $ability, ?string $icao): ?Airports
+    {
+        $airport = Airports::where('icao', strtoupper((string) $icao))->first();
+        if ($airport !== null) {
+            Gate::authorize($ability, $airport);
+        }
+
+        return $airport;
+    }
+
+    // Why this person can't import this file, if they can't: it has to be for a division of theirs, and so does the
+    // airport it would replace
+    private function importProblem(array $airport): ?string
+    {
+        $division = $airport['division'] ?? null;
+        if ($division === null) {
+            return '"division" is missing. It must be one of: '.implode(', ', array_keys(config('divisions.names'))).'.';
+        }
+
+        $current = Airports::where('icao', $airport['icao'])->value('division');
+        foreach (array_unique(array_filter([$current, $division])) as $needed) {
+            if (! auth()->user()->holdsIn('import airports', $needed)) {
+                return "{$airport['icao']} is in the {$needed} division, which you can't import airports for.";
+            }
+        }
+
+        return null;
     }
 
     // New Airport Importer
@@ -69,6 +100,9 @@ class DashboardController extends Controller
         if (!empty($errors)) {
             return back()->withErrors(['airport_file' => $errors]);
         }
+        if ($problem = $this->importProblem($airport)) {
+            return back()->withErrors(['airport_file' => [$problem]]);
+        }
 
         // Nothing changes yet - the upload is held until the changes have been reviewed and confirmed
         $this->clearOldPendingImports();
@@ -87,6 +121,10 @@ class DashboardController extends Controller
             return redirect()->route('dashboard.admin.airport.import')->withErrors(['airport_file' => ['That upload has expired - please upload the file again.']]);
         }
 
+        if ($problem = $this->importProblem($airport)) {
+            return redirect()->route('dashboard.admin.airport.import')->withErrors(['airport_file' => [$problem]]);
+        }
+
         $diff = $importer->diff($airport);
         $hasChanges = $diff['new'] || $diff['airport'] || $diff['added'] || $diff['changed'] || $diff['removed'];
 
@@ -98,6 +136,11 @@ class DashboardController extends Controller
         $airport = $this->pendingImport($request, $token);
         if ($airport === null) {
             return redirect()->route('dashboard.admin.airport.import')->withErrors(['airport_file' => ['That upload has expired - please upload the file again.']]);
+        }
+
+        // Again, as the airport or their roles could have changed since the upload
+        if ($problem = $this->importProblem($airport)) {
+            return redirect()->route('dashboard.admin.airport.import')->withErrors(['airport_file' => [$problem]]);
         }
 
         $diff = $importer->diff($airport);
@@ -266,10 +309,18 @@ class DashboardController extends Controller
             return $this->noSiteFile($icao);
         }
 
-        return response()->download(AirportImporter::directory().'/'.$icao.'.json', $icao.'.json', ['Content-Type' => 'application/json']);
+        // As it is, unless it is from before divisions - without one it couldn't be uploaded again
+        $path = AirportImporter::directory().'/'.$icao.'.json';
+        if (isset(json_decode(File::get($path), true)['division'])) {
+            return response()->download($path, $icao.'.json', ['Content-Type' => 'application/json']);
+        }
+
+        $json = json_encode($this->siteAirportFile($icao), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)."\n";
+
+        return response()->streamDownload(fn () => print($json), $icao.'.json', ['Content-Type' => 'application/json']);
     }
 
-    // The airport's file as uploaded to the site, or null when there isn't one
+    // The airport's file as uploaded to the site, or null when there isn't one. Only for those who can import it.
     private function siteAirportFile(string $icao): ?array
     {
         $icao = strtoupper($icao);
@@ -279,9 +330,17 @@ class DashboardController extends Controller
             return null;
         }
 
+        $division = $this->findAirport('import airports', $icao)?->division;
         $airport = json_decode(File::get($path), true);
+        if (! is_array($airport) || empty($airport['parking'])) {
+            return null;
+        }
 
-        return is_array($airport) && ! empty($airport['parking']) ? $airport : null;
+        // In a division the site doesn't have it in yet, if someone put the file there by hand
+        $airport += ['division' => $division];
+        abort_unless(auth()->user()->holdsIn('import airports', $airport['division']), 403);
+
+        return $airport;
     }
 
     private function noSiteFile(string $icao)
@@ -322,7 +381,7 @@ class DashboardController extends Controller
 
     public function airportView($icao)
     {
-        $airport = Airports::where('icao', $icao)->first();
+        $airport = $this->findAirport('view data', $icao);
 
         if($airport == null){
             return redirect()->route('dashboard.admin.airport.all')->with('error', 'No airport definition has been made for '.$icao.'. Please select from the below airport options.');
@@ -335,10 +394,11 @@ class DashboardController extends Controller
 
     public function bayView($icao, $bay_url)
     {
-        $bay = Bays::where('bay', $bay_url)->where('airport', $icao)->first();
+        $airport = $this->findAirport('view data', $icao);
+        $bay = $airport ? Bays::where('bay', $bay_url)->where('airport', $airport->icao)->first() : null;
 
         if($bay == null){
-            return redirect()->route('dashboard.admin.airport.view', [$icao])->with('error', 'Bay '.$bay.' does not exist at '.$icao.'. Please select from the below bay options.');
+            return redirect()->route('dashboard.admin.airport.view', [$icao])->with('error', 'Bay '.$bay_url.' does not exist at '.$icao.'. Please select from the below bay options.');
         }
 
         return view('dashboard.admin.airport.bay-view', compact('bay'));
@@ -348,7 +408,7 @@ class DashboardController extends Controller
     // Permanently remove an airport - the ICAO has to be typed out to confirm
     public function deleteAirport(Request $request, AirportImporter $importer, string $icao)
     {
-        $airport = Airports::where('icao', $icao)->first();
+        $airport = $this->findAirport('delete airports', $icao);
         if ($airport === null) {
             return redirect()->route('dashboard.admin.airport.all')->with('error', $icao.' does not exist.');
         }
@@ -364,7 +424,7 @@ class DashboardController extends Controller
 
     public function disableAirport(Request $request)
     {
-        $airport = Airports::where('icao', $request->icao)->first();
+        $airport = $this->findAirport('update status', $request->icao) ?? abort(404);
 
         $airport->status = 'testing';
         $airport->save();
@@ -375,7 +435,7 @@ class DashboardController extends Controller
     // Activate Airport Function
     public function activateAirport(Request $request)
     {
-        $airport = Airports::where('icao', $request->icao)->first();
+        $airport = $this->findAirport('update status', $request->icao) ?? abort(404);
 
         $airport->status = 'active';
         $airport->save();
@@ -386,7 +446,7 @@ class DashboardController extends Controller
     // Disable Airport Function
     public function disableLiveAirport(Request $request)
     {
-        $airport = Airports::where('icao', $request->icao)->first();
+        $airport = $this->findAirport('update status', $request->icao) ?? abort(404);
 
         $airport->live_bays = 0;
         $airport->save();
@@ -397,7 +457,7 @@ class DashboardController extends Controller
     // Activate Airport Function
     public function activateLiveAirport(Request $request)
     {
-        $airport = Airports::where('icao', $request->icao)->first();
+        $airport = $this->findAirport('update status', $request->icao) ?? abort(404);
 
         $airport->live_bays = 1;
         $airport->save();

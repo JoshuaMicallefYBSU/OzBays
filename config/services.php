@@ -39,6 +39,12 @@ return [
         'token' => env('CHANGELOG_TOKEN'),
     ],
 
+    // VATSIM's datafeed as OzSystems saves it (App\Services\VatsimFeed). Unset, or out of date: this site downloads
+    // its own.
+    'vatsim' => [
+        'feed_file' => env('VATSIM_FEED_FILE'),
+    ],
+
     'airlabs' => [
         'key' => env('AIRLABS_API_KEY'),
     ],
@@ -49,6 +55,8 @@ return [
     ],
 
     'discord' => [
+        'bot_token' => env('DISCORD_BOT_TOKEN'),
+
         // Webhook for the public feedback form (posts each submission with a link to /dashboard/feedback)
         'feedback_webhook' => env('DISCORD_FEEDBACK_WEBHOOK'),
 
@@ -67,6 +75,12 @@ return [
     // VATSIM Radar back2back integration - Radar sends this as a Bearer token to set pilots' bay requests
     'radar' => [
         'token' => env('RADAR_API_TOKEN'),
+    ],
+
+    // The bearer token the OzSystems bot sends for /api/v1/pilot-stats, for its /stats command. Unset turns the
+    // endpoint off. The same value goes in the bot's OZBAYS_BOT_TOKEN.
+    'bot' => [
+        'token' => env('OZBAYS_BOT_TOKEN'),
     ],
 
     // Public (pk.) Mapbox token for the live map and the dashboard bay picker

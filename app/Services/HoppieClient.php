@@ -51,7 +51,7 @@ class HoppieClient
             $body = trim((string) $response->getBody());
 
             if (! str_starts_with($body, 'ok')) {
-                Log::channel('hoppie')->error($this->callsign.' logon failed: '.$body);
+                $this->failed('logon failed', $body);
 
                 return false;
             }
@@ -63,7 +63,7 @@ class HoppieClient
             return true;
 
         } catch (GuzzleException $e) {
-            Log::channel('hoppie')->error($this->callsign.' logon failed: '.$e->getMessage());
+            $this->failed('logon failed', $e->getMessage());
 
             return false;
         }
@@ -120,14 +120,18 @@ class HoppieClient
             return trim((string) $response->getBody()) === 'ok';
 
         } catch (GuzzleException $e) {
-            Log::error('Hoppie telex send failed', [
-                'from'  => $this->callsign,
-                'to'    => $to,
-                'error' => $e->getMessage(),
-            ]);
+            $this->failed('telex to '.$to.' failed', $e->getMessage());
 
             return false;
         }
+    }
+
+    private function failed(string $what, string $error): void
+    {
+        Log::channel('hoppie')->error($this->callsign.' '.$what.': '.$error);
+
+        // One alert while Hoppie is down, not one for every message
+        app(ErrorReporter::class)->send('[OzBays] Hoppie Failed', "{$this->callsign} {$what}: {$error}", 'hoppie');
     }
 
     /**

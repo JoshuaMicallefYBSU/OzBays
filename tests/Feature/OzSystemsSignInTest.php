@@ -179,7 +179,7 @@ class OzSystemsSignInTest extends TestCase
 
     public function test_the_sync_changes_roles_attributes_names_and_settings(): void
     {
-        $user = $this->signIn(['roles' => ['Maintainer', 'VATSIM Member'], 'attributes' => ['update status']]);
+        $user = $this->signIn(['roles' => ['OzBays: PAC Maintainer', 'VATSIM Member'], 'attributes' => ['update status'], 'divisions' => ['PAC' => ['update status']]]);
         $this->assertTrue($user->can('update status'));
 
         $this->travel(1)->minutes();

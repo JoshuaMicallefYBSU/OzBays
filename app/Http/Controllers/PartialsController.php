@@ -20,7 +20,8 @@ class PartialsController extends Controller
     public function updateLadder(Request $request, string $icao)
     {
         $icao = strtoupper(trim($icao));
-        abort_unless(Airports::where('icao', $icao)->exists(), 404);
+        $airport = Airports::where('icao', $icao)->first();
+        abort_if($airport === null, 404);
         $board = $request->query('board', 'departures');
         abort_unless(in_array($board, ['departures', 'arrivals'], true), 422);
 
@@ -30,15 +31,15 @@ class PartialsController extends Controller
                     ->from('bays')
                     ->where('status', 2)
                     ->groupBy('callsign');
-            })->with('FlightInfo')->orderBy('callsign', 'asc')->get()->keyBy('callsign');
+            })->orderBy('callsign', 'asc')->get()->keyBy('callsign');
 
-        $flights = Flights::where('online', 1)->with('mapBay')->get();
+        $flights = Flights::where('online', 1)->where($board === 'arrivals' ? 'arr' : 'dep', $icao)->with('mapBay')->get();
         $state = app(AirportFlightState::class);
         $now = Carbon::now('UTC');
-        $rows = $flights->map(function (Flights $flight) use ($board, $icao, $occupiedBays, $state, $now) {
+        $rows = $flights->map(function (Flights $flight) use ($board, $icao, $airport, $occupiedBays, $state, $now) {
             $occupiedBay = $occupiedBays->get($flight->callsign);
             $atGate = $occupiedBay !== null;
-            $local = $this->isLocalFlight($flight, $icao);
+            $local = $this->isLocalFlight($flight, $airport);
 
             if ($board === 'arrivals') {
                 if ($flight->arr !== $icao || (! $state->isAirborne($flight->speed) && ! $local && ! $atGate)) {
@@ -82,10 +83,9 @@ class PartialsController extends Controller
         return view('partials.airport-fids', compact('icao', 'board', 'rows', 'airlines'))->render();
     }
 
-    private function isLocalFlight(Flights $flight, string $icao): bool
+    private function isLocalFlight(Flights $flight, Airports $airport): bool
     {
-        $airport = Airports::where('icao', $icao)->first();
-        if ($airport === null || $flight->lat === null || $flight->lon === null) {
+        if ($flight->lat === null || $flight->lon === null) {
             return false;
         }
 

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 
 class Bays extends Model
 {
@@ -47,11 +48,20 @@ class Bays extends Model
             return collect();
         }
 
-        return self::where('airport', $airport)
-            ->whereNotNull('gate')
-            ->when($terminal, fn ($q) => $q->where(fn ($q2) => $q2->whereNull('terminal')->orWhere('terminal', 'LIKE', '%'.$terminal.'%')))
-            ->get()
-            ->filter(fn (self $bay) => in_array($gate, $bay->gates(), true))
+        return self::behindGate(self::where('airport', $airport)->whereNotNull('gate')->get(), $gate, $terminal);
+    }
+
+    // atGate() for bays at one airport that are already loaded
+    public static function behindGate(Collection $bays, ?string $gate, ?string $terminal = null)
+    {
+        $gate = strtoupper(trim((string) $gate));
+        if ($gate === '') {
+            return collect();
+        }
+
+        return $bays
+            ->filter(fn (self $bay) => in_array($gate, $bay->gates(), true)
+                && (! $terminal || $bay->terminal === null || stripos($bay->terminal, $terminal) !== false))
             ->values();
     }
 

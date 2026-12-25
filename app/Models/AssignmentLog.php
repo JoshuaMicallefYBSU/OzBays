@@ -2,10 +2,16 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\MassPrunable;
 use Illuminate\Database\Eloquent\Model;
 
 class AssignmentLog extends Model
 {
+    use MassPrunable;
+
+    public const KEEP_DAYS = 30;
+
     // Append-only audit log - there's nothing to update after the fact.
     const UPDATED_AT = null;
 
@@ -22,6 +28,12 @@ class AssignmentLog extends Model
         'payload' => 'array',
         'created_at' => 'datetime',
     ];
+
+    // Deleted by the daily model:prune in routes/console.php
+    public function prunable(): Builder
+    {
+        return static::where('created_at', '<', now()->subDays(self::KEEP_DAYS));
+    }
 
     // Convenience helper used throughout BayAllocation/FlightData so call sites
     // don't have to repeat the airport-uppercasing/array-casting boilerplate.

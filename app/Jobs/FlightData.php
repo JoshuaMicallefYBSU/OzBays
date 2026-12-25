@@ -12,12 +12,15 @@ use App\Models\FlightLogs;
 use App\Models\Flights;
 use App\Services\AirportFlightState;
 use App\Services\AirportLocations;
+use App\Services\ErrorReporter;
 use App\Services\VATSIMClient;
 use Carbon\Carbon;
 use Exception;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
+use Throwable;
 
 class FlightData implements ShouldQueue
 {
@@ -32,6 +35,9 @@ class FlightData implements ShouldQueue
     // positions actually working this airport's terminal area count.
     private const CONTROLLER_POSITIONS = ['DEL', 'GND', 'TWR', 'APP', 'DEP'];
 
+    // Tracked flights by callsign, reloaded on every update
+    private Collection $tracked;
+
     /**
      * Create a new job instance.
      */
@@ -45,12 +51,17 @@ class FlightData implements ShouldQueue
      */
     public function handle(): void
     {
-        if (env('APP_DEBUG') == true) {
+        if (config('app.debug')) {
             $this->update();
         } else {
             for ($i = 0; $i < 4; $i++) {
 
-                $this->update();
+                // One failed update (e.g. the VATSIM feed timing out) shouldn't lose the rest of the minute
+                try {
+                    $this->update();
+                } catch (Throwable $e) {
+                    report($e);
+                }
 
                 // Stop overlapping even if scheduler retries
                 if ($i < 3) {
@@ -70,6 +81,7 @@ class FlightData implements ShouldQueue
         // their bays. Skip this update instead and try again on the next one.
         if (! is_object($data) || ! isset($data->pilots) || ! is_array($data->pilots)) {
             Log::warning('FlightData: VATSIM feed missing or malformed - skipping this update');
+            app(ErrorReporter::class)->send('[OzBays] VATSIM Feed Failed', 'The VATSIM feed is missing or malformed - flights are not being updated.');
 
             return;
         }
@@ -131,6 +143,10 @@ class FlightData implements ShouldQueue
             }
         }
 
+        // Callsigns currently parked on a bay, per airport
+        $parked = Bays::whereIn('airport', $airports->keys())->where('status', 2)->whereNotNull('callsign')->get(['airport', 'callsign'])
+            ->mapWithKeys(fn (Bays $bay) => [$bay->airport.'|'.$bay->callsign => true]);
+
         foreach ($pilots as $pilot) {
 
             $airportMatch = null;
@@ -155,7 +171,7 @@ class FlightData implements ShouldQueue
             $filedEtd = $state->filedEtd(data_get($plan, 'deptime'), Carbon::now('UTC'));
 
             if ($airportMatch && ! $state->isAirborne($pilot->groundspeed)) {
-                $atGate = Bays::where('airport', $airportMatch)->where('status', 2)->where('callsign', $pilot->callsign)->exists();
+                $atGate = $parked->has($airportMatch.'|'.$pilot->callsign);
                 $phase = $state->localPhase($pilot->groundspeed, $atGate);
                 $OnGround[] = [
                     'callsign' => $pilot->callsign,
@@ -253,12 +269,15 @@ class FlightData implements ShouldQueue
         // (Marking every flight offline first left a window where BayAllocation saw no aircraft at all.)
         $seenCallsigns = [];
 
+        // Every tracked flight by callsign, kept in step as the updates below create and delete them
+        $this->tracked = Flights::orderByDesc('id')->get()->keyBy('callsign');
+
         // Update the Entries in the Database
         foreach ($OnGround as $aa) {
             $this->removeStaleCallsign($aa['cid'], $aa['callsign']);
             $seenCallsigns[] = $aa['callsign'];
 
-            $existing = Flights::where('callsign', $aa['callsign'])->first();
+            $existing = $this->tracked->get($aa['callsign']);
             $changedPlan = $existing && $this->changedPlan($existing, $aa['dep'], $aa['arr']);
             $payload = [
                 'id' => $aa['cid'],
@@ -280,7 +299,7 @@ class FlightData implements ShouldQueue
             } elseif ($aa['phase'] === 'taxiing' && $existing && $this->isDepartingFrom($existing, $aa)) {
                 $payload['departed_at'] = $existing->departed_at ?? Carbon::now('UTC');
             }
-            Flights::updateOrCreate(['callsign' => $aa['callsign']], $payload);
+            $this->saveFlight($aa['callsign'], $payload);
 
             $stats[$aa['at_airport']]['ground']++;
 
@@ -300,7 +319,7 @@ class FlightData implements ShouldQueue
                 $this->removeStaleCallsign($ac['cid'], $ac['callsign']);
                 $seenCallsigns[] = $ac['callsign'];
 
-                $existing = Flights::where('callsign', $ac['callsign'])->first();
+                $existing = $this->tracked->get($ac['callsign']);
                 $changedPlan = $existing && $this->changedPlan($existing, $ac['dep'], $ac['arr']);
                 $payload = [
                     'id' => $ac['cid'],
@@ -342,7 +361,7 @@ class FlightData implements ShouldQueue
                     ], $ac['cid']);
                 }
 
-                Flights::updateOrCreate(['callsign' => $ac['callsign']], $payload);
+                $this->saveFlight($ac['callsign'], $payload);
 
                 $stats[$ac['arr']]['inbound']++;
 
@@ -383,11 +402,12 @@ class FlightData implements ShouldQueue
                 // cleanup and stats update below. flight_recorded stays 0, so it's
                 // retried on the next scheduled tick.
                 Log::error("FlightData: failed to record flight log for {$arr->callsign}: {$e->getMessage()}");
+                app(ErrorReporter::class)->send('[OzBays] Flight Log Failed', "{$arr->callsign} could not be added to the flight logs: {$e->getMessage()}");
             }
         }
 
         // Delete entries once offline for 15 minutes
-        $offlineFlights = Flights::whereNull('online')->where('updated_at', '<', now()->subMinutes(6))->with('bayConflict')->get();
+        $offlineFlights = Flights::whereNull('online')->where('updated_at', '<', now()->subMinutes(6))->get();
 
         // dd($offlineFlights);
 
@@ -406,16 +426,10 @@ class FlightData implements ShouldQueue
             }
 
             // Clear Bay Assignments
-            $clearBays = BayAllocations::where('callsign', $flight->id)->get();
-            foreach ($clearBays as $clearBay) {
-                $clearBay->delete();
-            }
+            BayAllocations::where('callsign', $flight->id)->delete();
 
             // Clear Bay Conflicts
-            $slotConflicts = BayConflicts::where('callsign', $flight->id)->get();
-            foreach ($slotConflicts as $conflict) {
-                $conflict->delete();
-            }
+            BayConflicts::where('callsign', $flight->id)->delete();
 
             // Clear the pilot's dashboard bay requests for this flight
             BayRequest::where('user_id', (int) $flight->cid)->where('callsign', $flight->callsign)->delete();
@@ -487,13 +501,28 @@ class FlightData implements ShouldQueue
     // on their dashboard - for the 6 minutes until the offline cleanup.
     private function removeStaleCallsign($cid, string $callsign): void
     {
-        $stale = Flights::where('cid', $cid)->where('callsign', '!=', $callsign)->get();
+        $stale = $this->tracked->filter(fn (Flights $flight) => $flight->cid == $cid && $flight->callsign !== $callsign);
 
         foreach ($stale as $flight) {
             BayAllocations::where('callsign', $flight->id)->delete();
             BayConflicts::where('callsign', $flight->id)->delete();
             $flight->delete();
+            $this->tracked->forget($flight->callsign);
         }
+    }
+
+    // Only writes when something about the flight has changed
+    private function saveFlight(string $callsign, array $payload): void
+    {
+        $flight = $this->tracked->get($callsign);
+
+        if ($flight === null) {
+            $this->tracked->put($callsign, Flights::create(['callsign' => $callsign] + $payload));
+
+            return;
+        }
+
+        $flight->update($payload);
     }
 
     // Taxiing away from the airport it's departing (or, with no flight plan, from a stand it was sitting on).

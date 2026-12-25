@@ -17,9 +17,9 @@ class TeamControllerTest extends TestCase
         parent::setUp();
 
         // 'Lead Developer'/'Developer' come from the role-rename migration, but
-        // 'Maintainer'/'Contributor'/'VATSIM Member' only exist via DatabaseSeeder (which can't run
+        // 'OzBays: PAC Maintainer'/'OzBays: PAC Contributor'/'VATSIM Member' only exist via DatabaseSeeder (which can't run
         // against sqlite as-is), so a migrated-but-unseeded test DB doesn't have them yet.
-        foreach (['Maintainer', 'Contributor', 'VATSIM Member'] as $roleName) {
+        foreach (['OzBays: PAC Maintainer', 'OzBays: PAC Contributor', 'VATSIM Member'] as $roleName) {
             Role::firstOrCreate(['name' => $roleName]);
         }
     }
@@ -33,8 +33,8 @@ class TeamControllerTest extends TestCase
     {
         $leadDeveloper = $this->createUser(1, 'Lead Developer');
         $developer = $this->createUser(2, 'Developer');
-        $maintainer = $this->createUser(3, 'Maintainer');
-        $contributor = $this->createUser(4, 'Contributor');
+        $maintainer = $this->createUser(3, 'OzBays: PAC Maintainer');
+        $contributor = $this->createUser(4, 'OzBays: PAC Contributor');
         $this->createUser(5, 'VATSIM Member'); // should not appear anywhere on the page
 
         $response = $this->get(route('team.index'));

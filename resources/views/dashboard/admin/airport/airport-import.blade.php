@@ -32,10 +32,12 @@
     </form>
 
     <h4 class="mt-5">File Format</h4>
+    <p class="text-muted"><code>"division"</code> is required, and has to be one you can import airports for: {{ implode(', ', auth()->user()->divisionsFor('import airports')) }}.</p>
     <p class="text-muted"><code>"Navigraph"</code> is optional: the stand's exact Navigraph name, used by VATSIM Radar. Several bays can use the same stand (e.g. 6, 6A and 6B all on stand 6). The Navigraph Names page on each airport can fill these in for you.</p>
     <pre class="p-3" style="background: rgba(0,0,0,0.3); border-radius: 6px;"><code>{
     "icao": "YPAD",
     "name": "Adelaide",
+    "division": "PAC",
     "lat": -34.94659219,
     "lon": 138.5248029,
     "settings": {

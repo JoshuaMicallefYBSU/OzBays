@@ -42,11 +42,11 @@ class PagesController extends Controller
 
     public function AirportUpdate()
     {
-        $job = AerodromeUpdates::dispatch();
-        $result = $job->handle();
+        // Run here only - dispatching it as well left a job in a queue nothing reads
+        (new AerodromeUpdates(auth()->user()->divisionsFor('import airports')))->handle();
+
         return response()->json([
             'message' => 'Job executed successfully',
-            'data' => $result,
         ]);
     }
 

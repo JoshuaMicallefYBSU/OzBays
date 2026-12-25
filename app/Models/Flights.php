@@ -30,6 +30,7 @@ class Flights extends Model
         'landed_at',
         'departed_at',
         'arrived_at',
+        'flight_recorded',
     ];
 
     protected $casts = [
