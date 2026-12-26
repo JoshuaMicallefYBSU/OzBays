@@ -171,7 +171,7 @@ class AeroDataBoxTrialTest extends TestCase
     public function test_it_is_scheduled_only_with_a_key_and_never_on_a_local_computer(): void
     {
         $events = collect($this->app->make(Schedule::class)->events())->filter(fn ($e) => str_contains((string) $e->description, 'AeroDataBoxTrialJob'));
-        $this->assertSame(['7 */2 * * *', '7 1 * * *'], $events->pluck('expression')->values()->all());
+        $this->assertSame(['7 7,19 * * *'], $events->pluck('expression')->values()->all());
 
         $runs = fn () => $events->every(fn ($event) => $event->filtersPass($this->app));
         $this->assertTrue($runs());

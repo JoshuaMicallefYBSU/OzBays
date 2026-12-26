@@ -38,8 +38,8 @@ Schedule::job(new LiveBaysJob, null, 'sync')->cron('5 12,14,16,18 * * *')->witho
 
 ### AERODATABOX TRIAL (against AirLabs - never touches live bays or assignments)
 // 2 minutes after LiveBaysJob, to compare with the AirLabs data it just fetched. Each airport checked costs 2 units, and
-// the plan has 400 a month: YMML and YBBN have gates, so every 2 hours (48 a day). The rest had none, so once a day (6).
+// the plan has 400 a month: YMML and YBBN at 7z and 19z is 8 a day, or 248 in a 31-day month. A check covers the next 12
+// hours, so the two cover the day. YSSY, YPPH and YPAD had no gates, so they aren't checked.
 // Not on local computers, so they don't use up the live site's units.
 $aeroDataBoxTrial = fn () => filled(config('services.aerodatabox.key')) && ! app()->environment('local');
-Schedule::job(new AeroDataBoxTrialJob(['YMML', 'YBBN']), null, 'sync')->cron('7 */2 * * *')->withoutOverlapping(30)->when($aeroDataBoxTrial);
-Schedule::job(new AeroDataBoxTrialJob(['YSSY', 'YPPH', 'YPAD']), null, 'sync')->cron('7 1 * * *')->withoutOverlapping(30)->when($aeroDataBoxTrial);
+Schedule::job(new AeroDataBoxTrialJob(['YMML', 'YBBN']), null, 'sync')->cron('7 7,19 * * *')->withoutOverlapping(30)->when($aeroDataBoxTrial);
