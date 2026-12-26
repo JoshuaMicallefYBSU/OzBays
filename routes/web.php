@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AeroDataBoxTrialController;
 use App\Http\Controllers\AirportsController;
 use App\Http\Controllers\AssignmentLogController;
 use App\Http\Controllers\BayRequestController;
@@ -87,6 +88,9 @@ Route::prefix('admin')->group(function () {
     });
     // Route::post('airport/{icao}/update', [DashboardController::class, 'airportView'])->name('dashboard.admin.airport.update');
     // Route::post('airport/{icao}/approve', [DashboardController::class, 'airportView'])->name('dashboard.admin.airport.approve.change');
+
+    // AeroDataBox trial - its gates next to AirLabs', for airports in their divisions
+    Route::get('aerodatabox-trial', [AeroDataBoxTrialController::class, 'index'])->middleware(['auth', 'can:view data'])->name('dashboard.admin.aerodatabox-trial');
 
     // Aircraft Information
     Route::get('aircraft', [DashboardController::class, 'aircraftList'])->middleware(['auth', 'can:view admin'])->name('dashboard.admin.aircraft.all');

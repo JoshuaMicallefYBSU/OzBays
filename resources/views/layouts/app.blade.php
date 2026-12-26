@@ -122,6 +122,7 @@ use Carbon\Carbon;
               <div class="dropdown-menu" aria-labelledby="navbarDropdown">
                 @can('view data')
                   <a class="dropdown-item" href="{{route('dashboard.admin.airport.all')}}">View Airports</a>
+                  <a class="dropdown-item" href="{{route('dashboard.admin.aerodatabox-trial')}}">AeroDataBox Trial</a>
                 @endcan
                 <a class="dropdown-item" href="{{route('dashboard.admin.aircraft.all')}}">View Aircraft List</a>
                 @can('approve changes')

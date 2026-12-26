@@ -49,6 +49,11 @@ return [
         'key' => env('AIRLABS_API_KEY'),
     ],
 
+    // Trial against AirLabs (App\Jobs\AeroDataBoxTrialJob). No key: the trial doesn't run.
+    'aerodatabox' => [
+        'key' => env('AERODATABOX_API_KEY'),
+    ],
+
     'hoppie' => [
         'logon'    => env('HOPPIE_LOGON'),
         'callsign' => env('HOPPIE_CALLSIGN', 'OZBAYS'),

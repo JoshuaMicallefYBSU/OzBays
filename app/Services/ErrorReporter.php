@@ -161,6 +161,7 @@ class ErrorReporter
             config('database.connections.'.config('database.default').'.password'),
             config('ozsystems.client_secret'),
             config('services.airlabs.key'),
+            config('services.aerodatabox.key'),
             config('services.changelog.token'),
             config('services.discord.bot_token'),
             config('services.discord.feedback_webhook'),
